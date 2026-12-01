@@ -1,0 +1,336 @@
+{
+  "source": "optional live retrieval only; separate from the 12-question benchmark",
+  "pre_query_utc": "2026-12-01T18:27:13+00:00",
+  "model": "nomic-embed-text:latest",
+  "chroma_version": "1.5.9",
+  "size": 600,
+  "overlap": 80,
+  "k": 5,
+  "original_live_file": "live_size600_overlap80.json",
+  "original_live_sha256": "4ef07bdb2c14b74e0c1fb307d905cc0218ef1f8c92a8a06dff63b902f55cd7c5",
+  "q05": "I have just moved to Remerbaach and I own a car. What do I have to do at the commune?",
+  "gold_sections": [
+    "RB-ARRIVEE::Deadline",
+    "RB-VIGNETTE::How to apply"
+  ],
+  "fixed_manual_split": [
+    "After moving into the commune, what is the deadline to declare my arrival and how are the days counted?",
+    "I own a car. How do I apply for the resident parking vignette and what application documents are required?"
+  ],
+  "merge": "alternate first and second subquery by rank; keep the first occurrence of each chunk ID and stop after five distinct chunks",
+  "context_size": "Unicode characters including two newlines between selected chunk texts; no token or generation cost measured",
+  "held_out_prediction": {
+    "question": "While additional documents are awaited for a building permit, what happens to the three-month processing time?",
+    "gold_section": "RB-BATIR::Processing time",
+    "predicted_dense_rank": 1,
+    "predicted_keyword_rank": 1,
+    "rationale": "Its heading and the distinctive phrase about awaiting additional documents appear together in the target section.",
+    "preregistered_in_chat": true
+  },
+  "order": "build fresh index; original Q05 then both subqueries for dense, same for keyword; held-out dense then keyword. No retries or tuning.",
+  "full_indexing_seconds": 1.995999100003246,
+  "index_embedding_http_requests": 3,
+  "index_embedding_batch_sizes": [
+    32,
+    32,
+    20
+  ],
+  "dimensions": 768,
+  "chunk_count": 84,
+  "existing_q04_tie": {
+    "source": "live_size600_overlap80.json",
+    "question": "Which bin do grass and hedge cuttings go in, and when is it collected?",
+    "dense_rank": 1,
+    "keyword_rank": 1,
+    "dense_first": "RB-DECHETS/Green%20waste/0/0",
+    "keyword_first": "RB-DECHETS/Green%20waste/0/0",
+    "target_passage": "Green waste\nGarden clippings, grass, hedge cuttings, and leaves go in the green bin. The\ngreen bin is collected on the third Wednesday of the month from March to\nNovember inclusive, and it is not collected in December, January, or\nFebruary. Residents with a large garden may request a second green bin at no\nadditional charge, which is the only bin exempt from the additional bin fee.\n\nBranches thicker than eight centimetres are not accepted in the green bin\nand must be taken to the recycling centre. Soil, stones, and turf are not\ngreen waste and are refused at both the kerb and the recycling centre.\nTreated",
+    "observation": "Green waste explicitly names grass and hedge cuttings as well as garden clippings, the green bin and its collection schedule. Both meaning and literal words identify the section."
+  },
+  "q05_results": {
+    "dense": {
+      "original": {
+        "query": "I have just moved to Remerbaach and I own a car. What do I have to do at the commune?",
+        "retrieval_calls": 1,
+        "embedding_http_requests": 1,
+        "seconds": 0.05189959999916027,
+        "chunk_ids": [
+          "RB-ARRIVEE/Who%20must%20declare/0/0",
+          "RB-TRANSPORT/The%20communal%20shuttle/0/0",
+          "RB-ARRIVEE/%28intro%29/0/0",
+          "RB-TRANSPORT/%28intro%29/0/0",
+          "RB-HIVER/What%20the%20commune%20clears/0/520"
+        ],
+        "section_ids": [
+          "RB-ARRIVEE::Who must declare",
+          "RB-TRANSPORT::The communal shuttle",
+          "RB-ARRIVEE::(intro)",
+          "RB-TRANSPORT::(intro)",
+          "RB-HIVER::What the commune clears"
+        ],
+        "gold_in_returned": [],
+        "recall_at_5": 0.0,
+        "result_count": 5,
+        "context_characters": 2132,
+        "same_top5_as_core_baseline": true
+      },
+      "subquery_results": [
+        {
+          "query": "After moving into the commune, what is the deadline to declare my arrival and how are the days counted?",
+          "retrieval_calls": 1,
+          "embedding_http_requests": 1,
+          "seconds": 0.03754789999948116,
+          "chunk_ids": [
+            "RB-ARRIVEE/Deadline/0/520",
+            "RB-ARRIVEE/Deadline/0/0",
+            "RB-ARRIVEE/Who%20must%20declare/0/0",
+            "RB-TAXES/Overview/0/0",
+            "RB-ARRIVEE/Opening%20hours/0/0"
+          ],
+          "section_ids": [
+            "RB-ARRIVEE::Deadline",
+            "RB-ARRIVEE::Deadline",
+            "RB-ARRIVEE::Who must declare",
+            "RB-TAXES::Overview",
+            "RB-ARRIVEE::Opening hours"
+          ],
+          "gold_in_returned": [
+            "RB-ARRIVEE::Deadline"
+          ],
+          "recall_at_5": 0.5,
+          "result_count": 5,
+          "context_characters": 2805
+        },
+        {
+          "query": "I own a car. How do I apply for the resident parking vignette and what application documents are required?",
+          "retrieval_calls": 1,
+          "embedding_http_requests": 1,
+          "seconds": 0.035877499998605344,
+          "chunk_ids": [
+            "RB-VIGNETTE/Who%20can%20apply/0/0",
+            "RB-VIGNETTE-2024/Who%20can%20apply/0/0",
+            "RB-VIGNETTE-2024/How%20to%20apply/0/0",
+            "RB-VIGNETTE/How%20to%20apply/0/0",
+            "RB-VIGNETTE/Who%20can%20apply/0/520"
+          ],
+          "section_ids": [
+            "RB-VIGNETTE::Who can apply",
+            "RB-VIGNETTE-2024::Who can apply",
+            "RB-VIGNETTE-2024::How to apply",
+            "RB-VIGNETTE::How to apply",
+            "RB-VIGNETTE::Who can apply"
+          ],
+          "gold_in_returned": [
+            "RB-VIGNETTE::How to apply"
+          ],
+          "recall_at_5": 0.5,
+          "result_count": 5,
+          "context_characters": 2238
+        }
+      ],
+      "merged": {
+        "chunk_ids": [
+          "RB-ARRIVEE/Deadline/0/520",
+          "RB-VIGNETTE/Who%20can%20apply/0/0",
+          "RB-ARRIVEE/Deadline/0/0",
+          "RB-VIGNETTE-2024/Who%20can%20apply/0/0",
+          "RB-ARRIVEE/Who%20must%20declare/0/0"
+        ],
+        "section_ids": [
+          "RB-ARRIVEE::Deadline",
+          "RB-VIGNETTE::Who can apply",
+          "RB-ARRIVEE::Deadline",
+          "RB-VIGNETTE-2024::Who can apply",
+          "RB-ARRIVEE::Who must declare"
+        ],
+        "gold_in_returned": [
+          "RB-ARRIVEE::Deadline"
+        ],
+        "recall_at_5": 0.5,
+        "result_count": 5,
+        "context_characters": 2572,
+        "retrieval_calls": 2,
+        "embedding_http_requests": 2,
+        "raw_total_results": 10,
+        "raw_unique_results": 10,
+        "raw_total_context_characters": 5043,
+        "merge_seconds": 1.630000042496249e-05,
+        "retrieval_plus_merge_seconds": 0.07344169999851147,
+        "additional_seconds_vs_original": 0.021542099999351194,
+        "additional_context_characters_vs_original": 440
+      }
+    },
+    "keyword": {
+      "original": {
+        "query": "I have just moved to Remerbaach and I own a car. What do I have to do at the commune?",
+        "retrieval_calls": 1,
+        "embedding_http_requests": 0,
+        "seconds": 0.001229999998031417,
+        "chunk_ids": [
+          "RB-ETATCIVIL/What%20the%20office%20issues/0/0",
+          "RB-ARRIVEE/%28intro%29/0/0",
+          "RB-ARRIVEE/Documents%20to%20bring/0/520",
+          "RB-ARRIVEE/What%20happens%20next/0/0",
+          "RB-ARRIVEE/Who%20must%20declare/0/0"
+        ],
+        "section_ids": [
+          "RB-ETATCIVIL::What the office issues",
+          "RB-ARRIVEE::(intro)",
+          "RB-ARRIVEE::Documents to bring",
+          "RB-ARRIVEE::What happens next",
+          "RB-ARRIVEE::Who must declare"
+        ],
+        "gold_in_returned": [],
+        "recall_at_5": 0.0,
+        "result_count": 5,
+        "context_characters": 2517,
+        "same_top5_as_core_baseline": true
+      },
+      "subquery_results": [
+        {
+          "query": "After moving into the commune, what is the deadline to declare my arrival and how are the days counted?",
+          "retrieval_calls": 1,
+          "embedding_http_requests": 0,
+          "seconds": 0.0011849000002257526,
+          "chunk_ids": [
+            "RB-ARRIVEE/Deadline/0/0",
+            "RB-ARRIVEE/Who%20must%20declare/0/0",
+            "RB-ARRIVEE/Who%20must%20declare/0/520",
+            "RB-CSA/What%20the%20voucher%20covers/0/0",
+            "RB-CSA/What%20the%20voucher%20covers/0/520"
+          ],
+          "section_ids": [
+            "RB-ARRIVEE::Deadline",
+            "RB-ARRIVEE::Who must declare",
+            "RB-ARRIVEE::Who must declare",
+            "RB-CSA::What the voucher covers",
+            "RB-CSA::What the voucher covers"
+          ],
+          "gold_in_returned": [
+            "RB-ARRIVEE::Deadline"
+          ],
+          "recall_at_5": 0.5,
+          "result_count": 5,
+          "context_characters": 2888
+        },
+        {
+          "query": "I own a car. How do I apply for the resident parking vignette and what application documents are required?",
+          "retrieval_calls": 1,
+          "embedding_http_requests": 0,
+          "seconds": 0.0011329999979352579,
+          "chunk_ids": [
+            "RB-ARRIVEE/What%20happens%20next/0/0",
+            "RB-VIGNETTE/How%20to%20apply/0/520",
+            "RB-VIGNETTE/Who%20can%20apply/0/0",
+            "RB-BATIR/How%20to%20apply/0/0",
+            "RB-VIGNETTE-2024/%28intro%29/0/0"
+          ],
+          "section_ids": [
+            "RB-ARRIVEE::What happens next",
+            "RB-VIGNETTE::How to apply",
+            "RB-VIGNETTE::Who can apply",
+            "RB-BATIR::How to apply",
+            "RB-VIGNETTE-2024::(intro)"
+          ],
+          "gold_in_returned": [
+            "RB-VIGNETTE::How to apply"
+          ],
+          "recall_at_5": 0.5,
+          "result_count": 5,
+          "context_characters": 2665
+        }
+      ],
+      "merged": {
+        "chunk_ids": [
+          "RB-ARRIVEE/Deadline/0/0",
+          "RB-ARRIVEE/What%20happens%20next/0/0",
+          "RB-ARRIVEE/Who%20must%20declare/0/0",
+          "RB-VIGNETTE/How%20to%20apply/0/520",
+          "RB-ARRIVEE/Who%20must%20declare/0/520"
+        ],
+        "section_ids": [
+          "RB-ARRIVEE::Deadline",
+          "RB-ARRIVEE::What happens next",
+          "RB-ARRIVEE::Who must declare",
+          "RB-VIGNETTE::How to apply",
+          "RB-ARRIVEE::Who must declare"
+        ],
+        "gold_in_returned": [
+          "RB-ARRIVEE::Deadline",
+          "RB-VIGNETTE::How to apply"
+        ],
+        "recall_at_5": 1.0,
+        "result_count": 5,
+        "context_characters": 2882,
+        "retrieval_calls": 2,
+        "embedding_http_requests": 0,
+        "raw_total_results": 10,
+        "raw_unique_results": 10,
+        "raw_total_context_characters": 5553,
+        "merge_seconds": 2.9999973776284605e-06,
+        "retrieval_plus_merge_seconds": 0.002320899995538639,
+        "additional_seconds_vs_original": 0.001090899997507222,
+        "additional_context_characters_vs_original": 365
+      }
+    }
+  },
+  "held_out_results": {
+    "dense": {
+      "query": "While additional documents are awaited for a building permit, what happens to the three-month processing time?",
+      "retrieval_calls": 1,
+      "embedding_http_requests": 1,
+      "seconds": 0.051337200002308236,
+      "first_gold_rank": 1,
+      "full_ranking_count": 84,
+      "chunk_ids": [
+        "RB-BATIR/Processing%20time/0/0",
+        "RB-BATIR/How%20to%20apply/0/520",
+        "RB-BATIR/When%20a%20permit%20is%20required/0/0",
+        "RB-ARRIVEE/What%20happens%20next/0/0",
+        "RB-ARRIVEE/Deadline/0/0"
+      ],
+      "section_ids": [
+        "RB-BATIR::Processing time",
+        "RB-BATIR::How to apply",
+        "RB-BATIR::When a permit is required",
+        "RB-ARRIVEE::What happens next",
+        "RB-ARRIVEE::Deadline"
+      ],
+      "gold_in_returned": [
+        "RB-BATIR::Processing time"
+      ],
+      "recall_at_5": 1.0,
+      "result_count": 5,
+      "context_characters": 2654
+    },
+    "keyword": {
+      "query": "While additional documents are awaited for a building permit, what happens to the three-month processing time?",
+      "retrieval_calls": 1,
+      "embedding_http_requests": 0,
+      "seconds": 0.0011986000026809052,
+      "first_gold_rank": 1,
+      "full_ranking_count": 84,
+      "chunk_ids": [
+        "RB-BATIR/Processing%20time/0/0",
+        "RB-ARRIVEE/Documents%20to%20bring/0/0",
+        "RB-BATIR/When%20a%20permit%20is%20required/0/0",
+        "RB-ARRIVEE/What%20happens%20next/0/0",
+        "RB-ARRIVEE/Who%20must%20declare/0/520"
+      ],
+      "section_ids": [
+        "RB-BATIR::Processing time",
+        "RB-ARRIVEE::Documents to bring",
+        "RB-BATIR::When a permit is required",
+        "RB-ARRIVEE::What happens next",
+        "RB-ARRIVEE::Who must declare"
+      ],
+      "gold_in_returned": [
+        "RB-BATIR::Processing time"
+      ],
+      "recall_at_5": 1.0,
+      "result_count": 5,
+      "context_characters": 3034
+    }
+  },
+  "finish_utc": "2026-12-01T18:27:15+00:00"
+}

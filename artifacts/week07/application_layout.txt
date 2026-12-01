@@ -1,0 +1,94 @@
+2026-12-01 | Application layout verification | Windows, Python 3.13.2
+Root corpus and supplied corpus: ten byte-identical Markdown files. SHA-256 by filename:
+01_declaration_arrivee.md  cf56bb1352eca06cc907f0526dc3acf77b41e1ec48ed26534572af5d99753111
+02_dechets_recyclage.md  e7c1ef6c316d89b10f47da61608ed286c621790463e7734ad7055ccdf64cecf2
+03_transport_public.md  778b27787967a83e81157a475c7c7bf824ce0b8c9ac839f1635576812cd2fb8d
+04_vignette_residentielle.md  f28aecbc0a0df067a399ec4357a02b8490bddf77cf441edf3a2f4380be4941ce
+05_cheque_service_accueil.md  738ab30f7918636267382ca6c88cba1983d50ac33b6f8e82a861d408553b9b03
+06_autorisation_batir.md  78b61409caaa6617c912f0ab21466b20b5a77b187896cf9c134d3a67f6a07530
+07_etat_civil.md  8fe65611d7719c858090debbf968023cdad9bc97c52e083b2958a714c705ac6f
+08_taxes_communales.md  a331ec444ed52bf065b40a04de977f84172ab1a8ad2fed011e1abbfa56fd6364
+09_service_hivernal.md  41b09c3bc7cd4c04df5e9cfba9b043e8b6df96be15cfbcf048068d49e396f687
+10_vignette_residentielle_2024.md  9ea930bcd8f4ff011751966a3d0ab1df9e3d556172daaba57fc89d2199ec8c17
+Editable app.chunking, app.corpus_loader and app.retrieval imported. Public corpus path: corpus/
+56 sections; 57 application chunks at 1200/120.
+
+> python -m app.run --subject "A. Muller" "How do I register a new address?"
+memory.search (public synthetic corpus) hits=5
+
+[RB-VIGNETTE] How to apply
+Applications are made on form RB-1140b, available at the reception desk and
+on the communal website. The completed form RB-1140b must be submitted with
+a residence certificate issued in the last three months and a copy of the
+vehicle registration document. Applications are processed within ten working
+days and the vignette is sent by post.
+
+An application may be submitted by post or in person. It may not currently
+be submitted by electronic mail, because the form requires a signature and
+the commune has not yet joined the national electronic signature scheme.
+Incomplete applications are returned with a note listing what is missing,
+and the ten working days start again from the day the complete file arrives.
+
+A change of vehicle during the year is handled as a modification rather than
+a new application. The resident returns the old vignette with a short
+written note and receives a replacement free of charge.
+
+[RB-ARRIVEE] Who must declare
+Every person who moves their main residence to Remerbaach must declare the
+arrival in person at the Bureau de la Population. This applies to residents
+of any nationality, including people moving from another Luxembourgish
+commune, and it applies whether the dwelling is owned, rented, or occupied
+under a company arrangement. Children under eighteen are declared by the
+parent or guardian who holds the residence, and both parents must sign where
+the child arrives from a different household.
+
+A person who keeps a residence elsewhere and stays in Remerbaach for fewer
+than one hundred and eighty days in the year is considered a secondary
+resident. Secondary residents make a simplified declaration and are not
+entered in the electoral roll. A resident who is unsure which category
+applies should declare as a main resident and ask the Bureau to correct the
+entry, because a missing declaration is treated more seriously than a
+declaration in the wrong category.
+
+Students who live in the commune during term time and keep their family
+address elsewhere may choose either category. The choice affects eligibility
+for the resident parking vignette and for the childcare voucher, and it can
+be changed
+
+[RB-ARRIVEE] What happens next
+The Bureau issues a residence certificate on the spot. The certificate is
+required for a resident parking vignette, for enrolment in the communal
+school, and for the chèque-service accueil application. It is valid for
+three months from the date of issue, and a fresh certificate is issued free
+of charge on request.
+
+Within four weeks the resident receives a welcome letter listing the
+communal services, the waste collection calendar for the relevant street,
+and the bin delivery date. Residents who have not received the letter after
+five weeks should contact the Bureau, because the most common cause is a
+letter box that is not labelled with the resident's name.
+
+[RB-VIGNETTE-2024] How to apply
+Applications were made on form RB-1140a at the reception desk. The form
+required a residence certificate issued in the last six months and a copy of
+the vehicle registration document. Processing took up to twenty working days
+and the vignette was collected in person rather than sent by post.
+
+[RB-VIGNETTE-2024] Who can apply
+Any resident registered at an address inside one of the three controlled
+parking zones may apply for a resident parking vignette. A household may
+hold at most one vignette. Secondary residents were not eligible under this
+scheme, and company vehicles were accepted only with an attestation renewed
+every six months.
+Exit code: 0
+
+> python -m pytest -q -p no:cacheprovider labs/week07/tests/test_memory_integration.py labs/week06/tests
+.........                                                                [100%]
+9 passed in 9.72s
+
+> python -m pip wheel --no-deps --wheel-dir <temp>/wheels <temp>/src
+Built ai_agents_project-0.1.0-py3-none-any.whl. Both corpus directories contain the ten checked source files.
+All app modules, lab implementations and project.models resolved to the extracted wheel outside the checkout. The wheel CLI returned the same complete five passages.
+Week 6 memory SHA-256 before/after: 86a430436eeaeaac0b91408d66377989b84178c13861dc7bd32dae8211571b68
+Earlier Week 7 integration evidence SHA-256 before/after: 6afb1db8e98364cc230989bd04758e4c539a28cdbc3b5520f2685512f9373aa5
+All application layout checks passed.

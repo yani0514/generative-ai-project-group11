@@ -15,8 +15,12 @@ invalidate the gold set and the sweep in block 3 would be impossible.
 from __future__ import annotations
 
 from dataclasses import dataclass
+from urllib.parse import quote
 
-from corpus_loader import Section, load_sections
+if __package__:
+    from .corpus_loader import Section, load_sections
+else:
+    from corpus_loader import Section, load_sections
 
 
 @dataclass(frozen=True)
@@ -29,6 +33,10 @@ class Chunk:
     @property
     def key(self) -> tuple[str, str]:
         return (self.doc_id, self.section)
+
+    @property
+    def section_key(self) -> str:
+        return f"{self.doc_id}::{self.section}"
 
 
 def chunk_sections(sections: list[Section], size: int = 600,
@@ -52,7 +60,23 @@ def chunk_sections(sections: list[Section], size: int = 600,
     drop text between chunks or repeat almost all of it, and both look fine
     until a number goes missing from the middle of a section.
     """
-    raise NotImplementedError("TODO 1: chunk, keeping doc_id and section")
+    if type(size) is not int or type(overlap) is not int or not 0 <= overlap < size:
+        raise ValueError("chunking requires integer size > overlap >= 0")
+    chunks = []
+    occurrences = {}
+    for section in sections:
+        if not section.text.strip():
+            continue
+        occurrence = occurrences.get(section.key, 0)
+        occurrences[section.key] = occurrence + 1
+        identity = f"{quote(section.doc_id, safe='')}/{quote(section.section, safe='')}/{occurrence}"
+        for start in range(0, len(section.text), size - overlap):
+            body = section.text[start:start + size]
+            chunks.append(Chunk(f"{identity}/{start}", section.doc_id,
+                                section.section, f"{section.section}\n{body}"))
+            if start + size >= len(section.text):
+                break
+    return chunks
 
 
 def load_chunks(size: int = 600, overlap: int = 80) -> list[Chunk]:

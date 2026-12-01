@@ -15,4 +15,8 @@ requires-python = ">=3.10"
 dependencies = ["pydantic>=2.9,<3"]
 
 [tool.setuptools]
-packages = ["project"]
+packages = ["project", "app", "corpus", "labs.week06.starter", "labs.week07.starter", "labs.week07.corpus"]
+
+[tool.setuptools.package-data]
+"corpus" = ["*.md"]
+"labs.week07.corpus" = ["*.md"]

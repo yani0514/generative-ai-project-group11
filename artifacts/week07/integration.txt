@@ -1,0 +1,89 @@
+2026-12-01 | Live local embeddings and Chroma | Public application and authorized private MCP recall
+Embedding model nomic-embed-text:latest, chunk size 1200, overlap 120.
+Root Week 6 memory SHA-256 before: 86a430436eeaeaac0b91408d66377989b84178c13861dc7bd32dae8211571b68
+> python -m app.run --subject "A. Muller" "How do I register a new address?"
+memory.search (public synthetic corpus) hits=5
+
+[RB-VIGNETTE] How to apply
+Applications are made on form RB-1140b, available at the reception desk and
+on the communal website. The completed form RB-1140b must be submitted with
+a residence certificate issued in the last three months and a copy of the
+vehicle registration document. Applications are processed within ten working
+days and the vignette is sent by post.
+
+An application may be submitted by post or in person. It may not currently
+be submitted by electronic mail, because the form requires a signature and
+the commune has not yet joined the national electronic signature scheme.
+Incomplete applications are returned with a note listing what is missing,
+and the ten working days start again from the day the complete file arrives.
+
+A change of vehicle during the year is handled as a modification rather than
+a new application. The resident returns the old vignette with a short
+written note and receives a replacement free of charge.
+
+[RB-ARRIVEE] Who must declare
+Every person who moves their main residence to Remerbaach must declare the
+arrival in person at the Bureau de la Population. This applies to residents
+of any nationality, including people moving from another Luxembourgish
+commune, and it applies whether the dwelling is owned, rented, or occupied
+under a company arrangement. Children under eighteen are declared by the
+parent or guardian who holds the residence, and both parents must sign where
+the child arrives from a different household.
+
+A person who keeps a residence elsewhere and stays in Remerbaach for fewer
+than one hundred and eighty days in the year is considered a secondary
+resident. Secondary residents make a simplified declaration and are not
+entered in the electoral roll. A resident who is unsure which category
+applies should declare as a main resident and ask the Bureau to correct the
+entry, because a missing declaration is treated more seriously than a
+declaration in the wrong category.
+
+Students who live in the commune during term time and keep their family
+address elsewhere may choose either category. The choice affects eligibility
+for the resident parking vignette and for the childcare voucher, and it can
+be changed
+
+[RB-ARRIVEE] What happens next
+The Bureau issues a residence certificate on the spot. The certificate is
+required for a resident parking vignette, for enrolment in the communal
+school, and for the chèque-service accueil application. It is valid for
+three months from the date of issue, and a fresh certificate is issued free
+of charge on request.
+
+Within four weeks the resident receives a welcome letter listing the
+communal services, the waste collection calendar for the relevant street,
+and the bin delivery date. Residents who have not received the letter after
+five weeks should contact the Bureau, because the most common cause is a
+letter box that is not labelled with the resident's name.
+
+[RB-VIGNETTE-2024] How to apply
+Applications were made on form RB-1140a at the reception desk. The form
+required a residence certificate issued in the last six months and a copy of
+the vehicle registration document. Processing took up to twenty working days
+and the vignette was collected in person rather than sent by post.
+
+[RB-VIGNETTE-2024] Who can apply
+Any resident registered at an address inside one of the three controlled
+parking zones may apply for a resident parking vignette. A household may
+hold at most one vignette. Secondary residents were not eligible under this
+scheme, and company vehicles were accepted only with an attestation renewed
+every six months.
+Exit code: 0
+
+Private relevance check: local embeddings; synthetic facts; cosine distance (lower is closer).
+Where do I park my bike? [('fact-0', 0.28301), ('fact-1', 0.622909)]
+When do the violins rehearse? [('fact-1', 0.47829), ('fact-0', 0.678024)]
+Which instrument plays in the string quartet? [('fact-1', 0.552718), ('fact-0', 0.628057)]
+fact-0 = bicycle storage, fact-1 = appointment. Maximum accepted cosine distance: 0.35.
+
+Authenticated MCP over real loopback HTTP; isolated temporary JSON store; ephemeral bearer credentials.
+Alice paraphrase hits: ["I keep my bicycle in the garage."]
+Alice unrelated question hits: []
+Bob paraphrase hits: ["My bike is parked at the canal."]
+Bob using Alice as the subject: Error executing tool recall: Access denied
+Missing bearer: Error executing tool recall: Access denied
+Alice after same-field replacement: ["I keep my bicycle in the shed."]
+Alice after deletion: []
+Alice after MCP server restart: []
+Root Week 6 memory SHA-256 after: 86a430436eeaeaac0b91408d66377989b84178c13861dc7bd32dae8211571b68
+All integration checks passed.

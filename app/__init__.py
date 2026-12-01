@@ -1,0 +1,1 @@
+"""Municipal-desk retrieval application."""

@@ -1,0 +1,253 @@
+Week 7 verification | 2026-12-01 | Windows PowerShell | project .venv
+
+Setup (repository root)
+python --version
+python -m pip --version
+python -m pip check
+Get-Content labs/week07/starter/requirements.txt
+python -m pip list --format=freeze
+python -m pip install --dry-run chromadb
+python -m pip install chromadb
+python -m pip check
+The last two installation commands used PIP_CONSTRAINT pointing to a temporary snapshot of the 51 previously installed versions. All 51 were verified unchanged after installing Chroma.
+ollama --version
+ollama list
+Invoke-RestMethod -Uri "http://127.0.0.1:11434/api/tags"
+$body = @{model='nomic-embed-text';input=@('Register a new address','Residential parking permit')} | ConvertTo-Json
+Invoke-RestMethod -Uri "http://127.0.0.1:11434/api/embed" -Method Post -ContentType "application/json" -Body $body
+
+Python 3.13.2
+pip 26.3 from D:\Yanislav\University of Luxembourg\Semester 5\Generative AI\generative-ai-project-group11\.venv\Lib\site-packages\pip (python 3.13)
+No broken requirements found.
+[('chromadb', '1.5.9'), ('mcp', '2.0.0rc1'), ('pydantic-ai-slim', '2.66.0'), ('pydantic', '2.13.5'), ('openai', '3.46.0')]
+ollama version is 0.40.2
+NAME                       ID              SIZE      MODIFIED
+qwen3-vl:4b                1343d82ebee3    3.3 GB    2 months ago
+qwen2.5:7b                 845dbda0ea48    4.7 GB    2 months ago
+nomic-embed-text:latest    0a109f422b47    274 MB    2 months ago
+qwen3:4b-instruct          0edcdef34593    2.5 GB    2 months ago
+qwen3-vl:4b
+qwen2.5:7b
+nomic-embed-text:latest
+qwen3:4b-instruct
+Embedding vectors: 2; dimensions: 768, 768
+
+Corpus and hand calculation
+> python labs/week07/starter/goldset.py
+Convention used by this gold set, stated in advance so that a
+disagreement is visible rather than silent:
+
+1. Where a fee appears both on the service's own page and in the
+   consolidated fee table on RB-TAXES, the gold passage is the service
+   page. The fee table is treated as a near-duplicate, so retrieving it
+   costs precision but does not count as a hit.
+2. The superseded document RB-VIGNETTE-2024 is never a gold passage. It
+   is in the corpus so that you can measure what your retriever does
+   with out-of-date content.
+3. A question that the corpus cannot answer has an empty gold list. It
+   is scored on refusal, not on retrieval.
+
+You may replace this convention. If you do, say so in DECISIONS.md and
+re-score, rather than scoring against a convention you disagree with.
+
+12 gold questions, 11 answerable
+  Q01  [distractor,superseded] 1 gold section(s)
+  Q02  [rare-token    ] 1 gold section(s)
+  Q03  [easy          ] 1 gold section(s)
+  Q04  [vocabulary    ] 1 gold section(s)
+  Q05  [multi-document] 2 gold section(s)
+  Q06  [negation      ] 1 gold section(s)
+  Q07  [easy          ] 1 gold section(s)
+  Q08  [numeric       ] 1 gold section(s)
+  Q09  [distractor    ] 1 gold section(s)
+  Q10  [easy          ] 1 gold section(s)
+  Q11  [easy          ] 1 gold section(s)
+  Q12  [unanswerable  ] 0 gold section(s)
+
+missing gold sections: none, the gold set is valid
+56 sections; 10 documents; 84 chunks.
+ID: RB-ARRIVEE/Deadline/0/0
+Doc: RB-ARRIVEE
+Section: Deadline
+Text:
+Deadline
+The declaration must be made within eight days of the day you take up
+residence. The eight days are counted in calendar days and include weekends
+and public holidays, so an arrival on a Friday leaves until the following
+Saturday. Where the eighth day falls on a day the Bureau is closed, the
+declaration is accepted on the next opening day without penalty.
+
+A declaration made later than eight days is still accepted, but the Bureau
+records the delay and the resident may be asked for a written explanation.
+There is no fee for a late declaration. Repeated late declarations by the
+same household can
+Gold validator and chunk inspection exited 0. Hand calculation with two distinct gold sections: the first match is at rank 2; three chunks from that section among the first five give Recall@5 = 0.5. The other section at rank 6 gives Recall@6 = 1.0.
+
+Benchmark commands (working directory labs/week07, all exit 0)
+python starter/01_retrieve.py --replay                       -> replay.{json,txt}
+python starter/01_retrieve.py                                -> live_size600_overlap80.{json,txt}
+python starter/01_retrieve.py --size 300 --overlap 40         -> live_size300_overlap40.{json,txt}
+python starter/01_retrieve.py --size 1200 --overlap 120       -> live_size1200_overlap120.{json,txt}
+The default live command supplied the required 600/80 sweep point. A separate replay to a fresh --output path matched the saved replay. An intentional reuse of an existing output path exited 2 before overwriting it.
+chunk_sweep.json links the three live files with SHA-256 digests, per-question metrics and Q02 passage evidence.
+stretch.json records the independent optional runs, including the fixed queries, pre-query prediction, retrieval order, raw IDs and merge rule.
+
+Application (repository root)
+python -m pip install -e . --no-deps
+python -m app.run --subject "A. Muller" "How do I register a new address?"
+Exit 0. Actual output and the authenticated HTTP transcript: integration.txt. Final package layout, byte parity, wheel and CLI checks: application_layout.txt.
+The private MCP test used isolated temporary memory, generated test credentials, and localhost communication. Credentials are excluded from the saved evidence.
+
+> python -m pip check
+No broken requirements found.
+Exit code: 0
+
+> python -m pytest -q -p no:cacheprovider labs/week07/tests
+..................                                                       [100%]
+18 passed in 0.99s
+Exit code: 0
+
+> python -m pytest -q -p no:cacheprovider labs/week06/tests
+......                                                                   [100%]
+6 passed in 9.06s
+Exit code: 0
+
+> python -m pytest -q -p no:cacheprovider labs/week04/tests
+....                                                                     [100%]
+4 passed in 0.32s
+Exit code: 0
+
+> python labs/week06/mcp_smoke_test.py (isolated temporary storage)
+INFO:     127.0.0.1:62783 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62783 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62784 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62784 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62784 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62785 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62785 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62785 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62786 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62786 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62786 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62787 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62787 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62787 - "POST /mcp HTTP/1.1" 200 OK
+  tools on 8931: ['open_case', 'recall', 'remember']
+  handle minted on 8931: 'case-0001'
+  remember on 8932:      'ok, 1 note(s)'
+  recall on 8932:        'reported a broken heater'
+
+  [PASS] 1 server serves over streamable HTTP
+  [PASS] 2 client lists the catalog
+  [PASS] 3 a tool call changes state on disk
+  [PASS] 4 handle minted on A resolves on B
+  [PASS] 4b and still resolves back on A
+INFO:     Started server process [25200]
+INFO:     Waiting for application startup.
+INFO:     Started server process [18532]
+INFO:     Waiting for application startup.
+[12/01/26 19:22:00] INFO     StreamableHTTP      streamable_http_manager.py:151
+                             session manager
+                             started
+[12/01/26 19:22:00] INFO     StreamableHTTP      streamable_http_manager.pyINFO:     Application startup complete.
+:151
+                             session manager
+                             started
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8932 (Press CTRL+C to quit)
+INFO:     Uvicorn running on http://127.0.0.1:8931 (Press CTRL+C to quit)
+Exit code: 0
+
+> python -m project.verify
+Verifying artifacts under D:\Yanislav\University of Luxembourg\Semester 5\Generative AI\generative-ai-project-group11
+
+[  ok  ] traces.jsonl                 487 records
+[  ok  ] goldset.json                 valid
+[ skip ] guard_events.jsonl           not written yet
+[ skip ] findings.json                not written yet
+
+All artifacts match the contract.
+Exit code: 0
+
+> git diff --check
+warning: in the working copy of 'labs/week06/starter/mcp_server.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'labs/week06/starter/memory.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'labs/week07/checklist.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'labs/week07/starter/01_retrieve.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'labs/week07/starter/chunking.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'labs/week07/starter/goldset.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'labs/week07/starter/metrics.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'labs/week07/starter/retrieval.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'pyproject.toml', LF will be replaced by CRLF the next time Git touches it
+Exit code: 0
+
+> Integrity checks against HEAD, original fixture, corpora and saved measurements
+All 36 live rows have full rankings and internally consistent first-gold ranks and recalls. Baseline metrics reproduce all twelve course rows.
+46 original case records preserved; Q01-Q12 appended once; 58 unique cases. Q12 has empty gold and requires refusal.
+Weeks 1-6 decision bytes, original corpus, course fixtures, historical experiments and original Week 6 tests preserved. Ten root corpus copies match.
+All six Week 7 decision entries, saved evidence links, and both checkpoints checked. Commit/push remains open for manual review.
+Exit code: 0
+
+File-by-file inventory
+DECISIONS.md — Appended six decisions, both result tables, integration and stretch evidence.
+artifacts/goldset.json — Appended 12 audited Week 7 cases to the existing 46.
+labs/week06/starter/mcp_server.py — Updated recall's tool description for the integrated search contract.
+labs/week06/starter/memory.py — Preserved the search signature and added public and subject-scoped semantic retrieval.
+labs/week07/checklist.md — Recorded verified checkpoint and homework items.
+labs/week07/starter/01_retrieve.py — Recorded both full-ranking scores, per-section evidence, separate batches, and idempotent gold extension.
+labs/week07/starter/chunking.py — Implemented section-aware character windows and stable chunk identity.
+labs/week07/starter/goldset.py — Corrected the Q02 explanatory note using the local batch.
+labs/week07/starter/metrics.py — Implemented first-gold rank and distinct-section Recall@k.
+labs/week07/starter/retrieval.py — Added batched Ollama embeddings, a cosine Chroma index, and the term-overlap comparator.
+pyproject.toml — Installed the application, the shared lab modules and both corpus locations as package data.
+app/__init__.py — Declared the application package.
+app/chunking.py — Applied the shared lab chunker to the application corpus.
+app/corpus_loader.py — Loaded the root corpus using the supplied section parser.
+app/retrieval.py — Exposed the same retrieval implementation at the required application import path.
+app/run.py — Added the public, retrieval-only application entry point.
+app/search.py — Cached the public index and managed scoped, disposable private fact indexes.
+artifacts/week07/application_layout.txt — Captured final editable and wheel layout checks, corpus hashes and real CLI output.
+artifacts/week07/chunk_sweep.json — Linked all three live batches with their hashes, question movements and Q02 evidence.
+artifacts/week07/integration.txt — Captured the CLI run, authenticated HTTP recall, private cutoff controls and storage integrity.
+artifacts/week07/live_size1200_overlap120.json — Separate live measurements, per-question rankings and timings for the named window/overlap.
+artifacts/week07/live_size1200_overlap120.txt — Captured terminal output from that live run.
+artifacts/week07/live_size300_overlap40.json — Separate live measurements, per-question rankings and timings for the named window/overlap.
+artifacts/week07/live_size300_overlap40.txt — Captured terminal output from that live run.
+artifacts/week07/live_size600_overlap80.json — Separate live measurements, per-question rankings and timings for the named window/overlap.
+artifacts/week07/live_size600_overlap80.txt — Captured terminal output from that live run.
+artifacts/week07/replay.json — Preserved the supplied reference rows and metadata as a labeled replay.
+artifacts/week07/replay.txt — Captured the replay terminal output.
+artifacts/week07/stretch.json — Recorded optional fixed query decomposition, prospectively predicted tie, counts, latency and context size.
+corpus/01_declaration_arrivee.md — Byte-identical application copy of the corresponding supplied synthetic document.
+corpus/02_dechets_recyclage.md — Byte-identical application copy of the corresponding supplied synthetic document.
+corpus/03_transport_public.md — Byte-identical application copy of the corresponding supplied synthetic document.
+corpus/04_vignette_residentielle.md — Byte-identical application copy of the corresponding supplied synthetic document.
+corpus/05_cheque_service_accueil.md — Byte-identical application copy of the corresponding supplied synthetic document.
+corpus/06_autorisation_batir.md — Byte-identical application copy of the corresponding supplied synthetic document.
+corpus/07_etat_civil.md — Byte-identical application copy of the corresponding supplied synthetic document.
+corpus/08_taxes_communales.md — Byte-identical application copy of the corresponding supplied synthetic document.
+corpus/09_service_hivernal.md — Byte-identical application copy of the corresponding supplied synthetic document.
+corpus/10_vignette_residentielle_2024.md — Byte-identical application copy of the corresponding supplied synthetic document.
+labs/week07/tests/test_chunking_metrics.py — Tested source coverage, identities, overlap, manual ranks and recall.
+labs/week07/tests/test_memory_integration.py — Tested corpus byte parity, shared algorithms, privacy, cache behavior, replacement and deletion.
+labs/week07/tests/test_retrieval.py — Tested embedding batches, errors, cosine order, complete rankings and keyword ties.
+artifacts/week07/verification.txt — Recorded environment, commands, regression outputs, integrity checks and complete file inventory.
+
+> git status --short
+
+ M DECISIONS.md
+ M artifacts/goldset.json
+ M labs/week06/starter/mcp_server.py
+ M labs/week06/starter/memory.py
+ M labs/week07/checklist.md
+ M labs/week07/starter/01_retrieve.py
+ M labs/week07/starter/chunking.py
+ M labs/week07/starter/goldset.py
+ M labs/week07/starter/metrics.py
+ M labs/week07/starter/retrieval.py
+ M pyproject.toml
+?? app/
+?? artifacts/week07/
+?? corpus/
+?? labs/week07/tests/
+Exit code: 0

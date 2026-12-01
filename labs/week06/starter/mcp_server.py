@@ -104,10 +104,11 @@ def remember(subject: str, kind: str, fact: str, *, ctx: Context) -> str:
 
 @app.tool()
 def recall(subject: str, query: str, k: int = 3, *, ctx: Context) -> list[str]:
-    """Find up to k facts for your authorized subject by keywords in their text or field.
+    """Find up to k remembered facts for your authorized subject by field or meaning.
 
     Use this for remembered details, never for another resident or general
-    policy. An empty list means no positive match or a nonpositive limit.
+    policy. Single words look up a field or term. Use a phrase for semantic
+    recall. An empty list means no relevant match or a nonpositive limit.
     Ask the resident for missing information. Access denied means no read.
     """
     _require_subject(ctx, subject)

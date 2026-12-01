@@ -70,10 +70,10 @@ GOLD: list[GoldQuestion] = [
         "I have been asked to fill in form RB-1140b. What is it for?",
         ("RB-VIGNETTE::How to apply",),
         ("rare-token",),
-        "The query carries the string RB-1140b. Rare, exact, and "
-        "semantically empty, so dense retrieval is the wrong tool for it "
-        "and keyword search is the right one. Note that a superseded page "
-        "carries the near-identical string RB-1140a.",
+        "At 600/80, nomic-embed-text ranked the current application section "
+        "first and term overlap ranked it 14th. The Visitors section also "
+        "names RB-1140b. The ranking gives common words the same weight "
+        "as the form ID. The superseded page names a different ID, RB-1140a.",
     ),
     GoldQuestion(
         "Q03",

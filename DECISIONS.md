@@ -584,3 +584,130 @@ try {
 ```
 
 For another live memory measurement, run `python labs/week06/starter/memory_experiments.py --output <new-file.json>` from the root with a fresh output filename. The driver refuses to overwrite a saved batch. The remaining demonstrations need no resident credential.
+
+## Week 7
+
+**Run conditions.** 2026-12-01, Windows 11 build 26300, Python 3.13.2, Ollama 0.40.2, local `nomic-embed-text:latest` (768 dimensions), Chroma 1.5.9 with cosine distance. Entries 1–6 use the original live **600-character window, 80-character overlap, k = 5** unless a different batch is named. Both retrievers ranked all chunks before scoring. Keyword ties used chunk ID, including zero-overlap candidates at the tail. The benchmark made embedding calls and generated no answers.
+
+### 1. The chunker
+
+Each window stays within one Markdown section, moves forward 520 body characters, and stops when it first reaches the end. Each chunk carries its document ID, heading and source offset. The heading also appears in the embedded text, so a passage under “Fees” retains that cue. The 600/80 baseline yielded 84 chunks. The course recording reports 95. The supplied probe continues stepping while an offset exists and can emit a final window wholly contained in the preceding one.
+
+I inspected `RB-ARRIVEE/Deadline/0/0`. It states the fictional commune's eight-calendar-day deadline and the rule for an office closure. It answers Q03 on its own, although its last sentence about late declarations is cut mid-thought. A fixed window can be adequate for one question and incomplete for another. [Chunker](labs/week07/starter/chunking.py)
+
+### 2. The index
+
+Ten documents produced 56 sections, including introductions. The endpoint returned two vectors of 768 values in the setup probe. The live baseline took **10.762 s** from loading the corpus to a populated Chroma collection. The twelve dense queries then took **9.615 s** in total. Keyword ranking took **0.013 s**. Each sweep run built a fresh collection and embedded its own chunks. These are single-run wall-clock observations. [Live baseline and per-query timings](artifacts/week07/live_size600_overlap80.json)
+
+### 3. The table
+
+The original live 600/80 index and the **2026-08-11 course replay** agree in every cell below. The recording used 95 chunks, `nomic-embed-text:latest`, Chroma in memory and an Apple M4 with 16 GB. It supplies both recalls and the dense top five. Keyword IDs, indexing time, Chroma version and vector dimensionality are absent from its recorded metadata. The live artifact includes IDs for both retrievers. [Replay](artifacts/week07/replay.json) · [Local transcript](artifacts/week07/live_size600_overlap80.txt)
+
+| Question | Dense rank | Keyword rank | Dense Recall@5 | Keyword Recall@5 | Tags |
+| --- | ---: | ---: | ---: | ---: | --- |
+| Q01 · Parking fee | 1 | 3 | 1 | 1 | distractor, superseded |
+| Q02 · Form RB-1140b | 1 | 14 | 1 | 0 | rare-token |
+| Q03 · Arrival deadline | 1 | 1 | 1 | 1 | easy |
+| Q04 · Grass and hedge cuttings | 1 | 1 | 1 | 1 | vocabulary |
+| Q05 · Moving with a car | 22 | 17 | 0 | 0 | multi-document |
+| Q06 · Shuttle fare | 1 | 5 | 1 | 1 | negation |
+| Q07 · Childcare income proof | 1 | 3 | 1 | 1 | easy |
+| Q08 · Garden shed permit | 1 | 1 | 1 | 1 | numeric |
+| Q09 · Birth certificate fee | 1 | 2 | 1 | 1 | distractor |
+| Q10 · Clearing snow | 1 | 1 | 1 | 1 | easy |
+| Q11 · Dog declaration | 1 | 12 | 1 | 0 | easy |
+| Q12 · Park Wi-Fi | — | — | — | — | unanswerable |
+
+Recall counts distinct `(doc_id, section)` pairs. In the hand-worked test, the first relevant chunk ranked second. Three top-five chunks covered the same one of two required sections, giving 0.5 recall. The other section at rank six raised Recall@6 to 1. Q12 has no gold section. The artifact stores null ranks and numeric recall 0.0 by convention. It is excluded from answerable-question counts. Returning five passages provides no evidence that an agent would refuse. [Scoring tests](labs/week07/tests/test_chunking_metrics.py)
+
+### 4. Good pipeline or easy task?
+
+Ten of eleven answerable questions had a first-ranked dense hit. On ten short, labeled service pages, many questions ask for one distinctive rule. Q04 even repeats “grass” and “hedge cuttings” from the green-waste passage, so both retrievers ranked it first. These results establish that the pipeline locates those sections on this corpus. They give little evidence about larger collections with competing sources or multi-part questions.
+
+### 5. The question that fails on both
+
+Q05 asks, “I have just moved to Remerbaach and I own a car. What do I have to do at the commune?” It needs both `RB-ARRIVEE::Deadline` and `RB-VIGNETTE::How to apply`. The two sections appeared at dense ranks **22 and 24**, and keyword ranks **17 and 38**, respectively. Both scored 0 at five. The top dense hit identified who must declare an arrival. Other top hits concerned the shuttle and general introductions. The wording implies parking paperwork and a deadline without naming either.
+
+Different window sizes moved those sections up or down. None of the three put either in the top five. Boundaries within one document cannot combine two documents' obligations, and a single query still has to surface both. [Section positions for all sizes](artifacts/week07/chunk_sweep.json)
+
+### 6. The gold-set correction
+
+Q02 asks, “I have been asked to fill in form RB-1140b. What is it for?” The original note predicted a keyword win on a rare identifier. This was the **largest dense advantage**, rank 1 against 14. The correct application section and the Visitors section each matched two distinct terms, `form` and `rb-1140b`. The top keyword hit matched three common words, `for`, `have` and `what`. Repetition of the form number earned no extra weight. The superseded page uses `RB-1140a`, a different token. It ranked 57th by keyword and second by dense retrieval.
+
+I corrected only Q02's explanatory note. One measured comparison avoided designing a keyword fallback around an unsupported premise. The older findings note gives Q02 keyword rank 12 and Q05 keyword rank 30. The saved course rows and this live baseline give 14 and 17. The labels, questions and corpus used for scoring stayed fixed. [Corrected note](labs/week07/starter/goldset.py) · [Passages and overlapping terms](artifacts/week07/chunk_sweep.json)
+
+### Homework · Chunk-size sweep
+
+Ranks are in 300/40, 600/80, 1200/120 order. Every answerable question whose rank changed appears below. Q04, Q08 and Q10 stayed at 1 for both retrievers. Q12 remained unanswerable.
+
+| Question | Dense ranks | Keyword ranks |
+| --- | --- | --- |
+| Q01 · Parking fee | 1 / 1 / 1 | 3 / 3 / 4 |
+| Q02 · Form RB-1140b | 1 / 1 / 1 | 15 / 14 / 4 |
+| Q03 · Arrival deadline | 1 / 1 / 1 | 1 / 1 / 2 |
+| Q05 · Moving with a car | 30 / 22 / 20 | 44 / 17 / 13 |
+| Q06 · Shuttle fare | 1 / 1 / 1 | 5 / 5 / 1 |
+| Q07 · Childcare income proof | 1 / 1 / 1 | 2 / 3 / 2 |
+| Q09 · Birth certificate fee | 1 / 1 / 1 | 2 / 2 / 4 |
+| Q11 · Dog declaration | 1 / 1 / 1 | 14 / 12 / 14 |
+
+| Window / overlap | Chunks | Indexing seconds | Dense query seconds, all 12 | Keyword query seconds, all 12 |
+| --- | ---: | ---: | ---: | ---: |
+| 300 / 40 | 145 | 4.524 | 0.682 | 0.014 |
+| 600 / 80 | 84 | 10.762 | 9.615 | 0.013 |
+| 1200 / 120 | 57 | 1.923 | 0.613 | 0.014 |
+
+Only Q02 keyword Recall@5 changed, from 0 to 0 to 1. For the public application I chose **dense 1200/120**. It kept the same ten first-rank hits, indexed just 57 chunks, and divided only one of 56 sections. The trade-off is longer context. Across the eleven answerable questions, the median combined length of the five dense hits grew from 2,548 characters at 600/80 to 3,681 at 1200/120. The baseline ran first. Cache state and machine load were uncontrolled, so these timings cannot establish a speed ratio. The worksheet's `05_stretch.py` is absent. The existing driver's size and overlap flags produced the three independent batches with the current README's metrics. [300/40](artifacts/week07/live_size300_overlap40.json) · [600/80](artifacts/week07/live_size600_overlap80.json) · [1200/120](artifacts/week07/live_size1200_overlap120.json)
+
+### Local reproduction
+
+The independent 2026-12-01 runs reproduced all twelve questions' ranks and Recall@5 values at each size. Each index used 768-dimensional embeddings and placed a gold section first on 10 of 11 answerable questions. The local replay is byte-identical to the original replay output, and its rows and metadata match the course fixture. [Local replay](artifacts/week07/local_replay.json)
+
+| Size / overlap | Chunks | Full indexing (s) | Dense retrieval (s) | Keyword retrieval (s) | Q05 dense rank | Q05 keyword rank |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 300 / 40 | 145 | 2.890 | 0.653 | 0.014 | 30 | 44 |
+| 600 / 80 | 84 | 6.273 | 0.706 | 0.014 | 22 | 17 |
+| 1200 / 120 | 57 | 1.707 | 0.626 | 0.012 | 20 | 13 |
+
+Retrieval times sum the twelve queries in each run. Q05 had Recall@5 of 0 for both retrievers at all three sizes. Q02 stayed first for dense retrieval. Its keyword ranks were 15, 14 and 4, giving Recall@5 of 0, 0 and 1. [300/40](artifacts/week07/local_300.json) · [600/80](artifacts/week07/local_600.json) · [1200/120](artifacts/week07/local_1200.json)
+
+### Homework · Week 6 integration
+
+The checkout had no `app/` or root corpus. The new `app.run` entry point calls the existing `MemoryStore.search(subject, query, k=3)`. The public application reads the ten Markdown files copied to the root corpus directory. The application modules share the lab's chunking, corpus parsing and Chroma implementation. An integration check compares the copy with the original corpus byte for byte. An editable install (`python -m pip install -e . --no-deps`) makes those packages available to the standalone Week 6 MCP server. Install the Week 7 requirements for Chroma.
+
+**Public search.** The CLI treats the subject as an unauthenticated label and reuses a 1200/120 dense index of public documents. The independent run of `python -m app.run --subject "A. Muller" "How do I register a new address?"` printed `memory.search (public synthetic corpus) hits=5`. The saved transcript confirms the order. [CLI output](artifacts/week07/application_layout.txt)
+
+1. `RB-VIGNETTE` — How to apply
+2. `RB-ARRIVEE` — Who must declare
+3. `RB-ARRIVEE` — What happens next
+4. `RB-VIGNETTE-2024` — How to apply
+5. `RB-VIGNETTE-2024` — Who can apply
+
+The parking application is indirectly relevant. The address-registration guidance ranked second and third, and both final hits came from the same superseded parking document. The command demonstrates a working retrieval path. Five hits alone cannot establish that the ranking selects current, appropriate evidence or that a future answer will be correct.
+
+**Private recall.** The MCP tool authenticates the caller and scopes facts to that subject before scoring. A one-term query, or a query whose terms all occur in one fact's field and text combined, uses keyword overlap with newest-first ties. This preserves Week 6 lookup behavior, including an empty result for a one-word synonym with no literal match. Other multiword queries use the selected 1200/120 dense retriever on the resident's current facts. The temporary index is removed after returning up to `k` distinct facts by handle.
+
+The selected retriever runs behind the unchanged `MemoryStore.search(subject, query, k=3)` interface, as the README requires. Public search uses it throughout. Private recall retains the lexical branch, a qualification to a literal reading that every query should use the chosen retriever. [Week 7 README](labs/week07/README.md#wire-it-in)
+
+A synthetic bike-storage paraphrase had cosine distance 0.283. Two unrelated questions had nearest distances 0.478 and 0.553. The private cutoff of 0.35 separated these examples. It has not been validated as a general relevance threshold. In live MCP calls, Alice retrieved her garage and Bob retrieved his canal. A cross-subject call and a missing bearer were denied. Replacing Alice's fact returned the shed. After forgetting, the result was empty, including after a server restart. The root Week 6 store and its historical keyword measurements were preserved. [MCP transcript](artifacts/week07/integration.txt) · [Integration tests](labs/week07/tests/test_memory_integration.py)
+
+### Evidence and handover
+
+Retrieval scoring establishes whether the annotated sources reached the requested ranks. It cannot establish that a future generator will interpret them correctly, cite them faithfully, or refuse Q12. Those need separate generation and refusal evaluations.
+
+The twelve Week 7 cases were appended once to the project's own gold set. The earlier 46 records compare equal field for field. Q12 has empty gold and requires refusal. The verifier accepted **58 distinct cases** and the existing 487 traces. Week 7 tests passed (18), as did the Week 6 regressions (6), Week 4 regressions (4) and all five supplementary MCP smoke checks. The version and retrieval probes used local inference. No historical generation experiment was rerun.
+
+The original replay and each original live configuration have a separate JSON and terminal transcript. The independent reproduction is recorded in the four local JSON files above. The driver refuses an existing output path. Use `--output` with a fresh filename for another run. [Sweep and batch hashes](artifacts/week07/chunk_sweep.json) · [Terminal verification](artifacts/week07/verification.txt)
+
+### Optional retrieval checks
+
+I split Q05 once into an arrival-deadline question and a parking-application question. On a separate 600/80 index, each retriever returned five candidates per subquery. The merge alternated the two lists, discarded repeated chunk IDs and stopped at five. Dense Recall@5 went from **0 to 0.5**. Both gold sections were in the ten candidates, but the fourth-ranked parking hit missed the merged five. Keyword Recall@5 went from **0 to 1**. The baseline and its gold labels were unchanged.
+
+| Q05 condition | Retrieval calls | Query embedding requests | Measured latency | Returned chunks | Context characters |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Dense, original | 1 | 1 | 51.90 ms | 5 | 2,132 |
+| Dense, split | 2 | 2 | 73.44 ms | 5 | 2,572 |
+| Keyword, original | 1 | 0 | 1.230 ms | 5 | 2,517 |
+| Keyword, split | 2 | 0 | 2.321 ms | 5 | 2,882 |
+
+These single-query timings exclude indexing and include merging for the split. Context length includes the separators between passages. After inspecting the Q04 tie, I predicted that a new question about building-permit processing time while documents are awaited would rank `RB-BATIR::Processing time` first for both retrievers. Both returned it first. This held-out check is separate from the twelve benchmark questions and the 58-case gold set. [Prediction, exact queries and raw results](artifacts/week07/stretch.json)

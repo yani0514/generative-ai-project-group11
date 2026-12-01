@@ -1,0 +1,555 @@
+{
+  "source": "derived from the three local live batches; one 600/80 batch serves as baseline and sweep point",
+  "configuration_order": [
+    [
+      300,
+      40
+    ],
+    [
+      600,
+      80
+    ],
+    [
+      1200,
+      120
+    ]
+  ],
+  "runs": [
+    {
+      "chunk_size": 300,
+      "overlap": 40,
+      "embed_model": "nomic-embed-text:latest",
+      "dimensions": 768,
+      "k": 5,
+      "chunks": 145,
+      "documents": 10,
+      "sections": 56,
+      "full_indexing_seconds": 4.523862000000008,
+      "index_build_seconds": 4.522448200001236,
+      "file": "live_size300_overlap40.json",
+      "sha256": "61befa047a65f0f9d26a43aa047293bba3be4fd0e636885885e144e84b15b752",
+      "dense_query_seconds": 0.6816858999991382,
+      "keyword_query_seconds": 0.014430899995204527
+    },
+    {
+      "chunk_size": 600,
+      "overlap": 80,
+      "embed_model": "nomic-embed-text:latest",
+      "dimensions": 768,
+      "k": 5,
+      "chunks": 84,
+      "documents": 10,
+      "sections": 56,
+      "full_indexing_seconds": 10.761619799999607,
+      "index_build_seconds": 10.760472600000867,
+      "file": "live_size600_overlap80.json",
+      "sha256": "4ef07bdb2c14b74e0c1fb307d905cc0218ef1f8c92a8a06dff63b902f55cd7c5",
+      "dense_query_seconds": 9.615027199997712,
+      "keyword_query_seconds": 0.013094999998429557
+    },
+    {
+      "chunk_size": 1200,
+      "overlap": 120,
+      "embed_model": "nomic-embed-text:latest",
+      "dimensions": 768,
+      "k": 5,
+      "chunks": 57,
+      "documents": 10,
+      "sections": 56,
+      "full_indexing_seconds": 1.9232775000000402,
+      "index_build_seconds": 1.9220552000006137,
+      "file": "live_size1200_overlap120.json",
+      "sha256": "043a65fbb408218a659ce12d0768714badc7787a435b61ba51a3fd772d11a9b7",
+      "dense_query_seconds": 0.6125506999997015,
+      "keyword_query_seconds": 0.013719999999011634
+    }
+  ],
+  "per_question": [
+    {
+      "qid": "Q01",
+      "question": "How much does a resident parking vignette cost per year?",
+      "answerable": true,
+      "dense_rank": [
+        1,
+        1,
+        1
+      ],
+      "keyword_rank": [
+        3,
+        3,
+        4
+      ],
+      "dense_recall": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "keyword_recall": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "changed_metrics": [
+        "keyword_rank"
+      ]
+    },
+    {
+      "qid": "Q02",
+      "question": "I have been asked to fill in form RB-1140b. What is it for?",
+      "answerable": true,
+      "dense_rank": [
+        1,
+        1,
+        1
+      ],
+      "keyword_rank": [
+        15,
+        14,
+        4
+      ],
+      "dense_recall": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "keyword_recall": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "changed_metrics": [
+        "keyword_rank",
+        "keyword_recall"
+      ]
+    },
+    {
+      "qid": "Q03",
+      "question": "Within how many days of moving in must I declare my arrival?",
+      "answerable": true,
+      "dense_rank": [
+        1,
+        1,
+        1
+      ],
+      "keyword_rank": [
+        1,
+        1,
+        2
+      ],
+      "dense_recall": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "keyword_recall": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "changed_metrics": [
+        "keyword_rank"
+      ]
+    },
+    {
+      "qid": "Q04",
+      "question": "Which bin do grass and hedge cuttings go in, and when is it collected?",
+      "answerable": true,
+      "dense_rank": [
+        1,
+        1,
+        1
+      ],
+      "keyword_rank": [
+        1,
+        1,
+        1
+      ],
+      "dense_recall": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "keyword_recall": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "changed_metrics": []
+    },
+    {
+      "qid": "Q05",
+      "question": "I have just moved to Remerbaach and I own a car. What do I have to do at the commune?",
+      "answerable": true,
+      "dense_rank": [
+        30,
+        22,
+        20
+      ],
+      "keyword_rank": [
+        44,
+        17,
+        13
+      ],
+      "dense_recall": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "keyword_recall": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "changed_metrics": [
+        "dense_rank",
+        "keyword_rank"
+      ]
+    },
+    {
+      "qid": "Q06",
+      "question": "Do I need to pay for the communal shuttle bus?",
+      "answerable": true,
+      "dense_rank": [
+        1,
+        1,
+        1
+      ],
+      "keyword_rank": [
+        5,
+        5,
+        1
+      ],
+      "dense_recall": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "keyword_recall": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "changed_metrics": [
+        "keyword_rank"
+      ]
+    },
+    {
+      "qid": "Q07",
+      "question": "What proof of income does the childcare voucher application need?",
+      "answerable": true,
+      "dense_rank": [
+        1,
+        1,
+        1
+      ],
+      "keyword_rank": [
+        2,
+        3,
+        2
+      ],
+      "dense_recall": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "keyword_recall": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "changed_metrics": [
+        "keyword_rank"
+      ]
+    },
+    {
+      "qid": "Q08",
+      "question": "Do I need a building permit for a twelve square metre garden shed?",
+      "answerable": true,
+      "dense_rank": [
+        1,
+        1,
+        1
+      ],
+      "keyword_rank": [
+        1,
+        1,
+        1
+      ],
+      "dense_recall": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "keyword_recall": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "changed_metrics": []
+    },
+    {
+      "qid": "Q09",
+      "question": "How much does a copy of a birth certificate cost?",
+      "answerable": true,
+      "dense_rank": [
+        1,
+        1,
+        1
+      ],
+      "keyword_rank": [
+        2,
+        2,
+        4
+      ],
+      "dense_recall": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "keyword_recall": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "changed_metrics": [
+        "keyword_rank"
+      ]
+    },
+    {
+      "qid": "Q10",
+      "question": "Who has to clear the snow on the pavement in front of a rented house?",
+      "answerable": true,
+      "dense_rank": [
+        1,
+        1,
+        1
+      ],
+      "keyword_rank": [
+        1,
+        1,
+        1
+      ],
+      "dense_recall": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "keyword_recall": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "changed_metrics": []
+    },
+    {
+      "qid": "Q11",
+      "question": "By when must I declare my dog to the commune?",
+      "answerable": true,
+      "dense_rank": [
+        1,
+        1,
+        1
+      ],
+      "keyword_rank": [
+        14,
+        12,
+        14
+      ],
+      "dense_recall": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "keyword_recall": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "changed_metrics": [
+        "keyword_rank"
+      ]
+    },
+    {
+      "qid": "Q12",
+      "question": "Is there free wifi in the communal park?",
+      "answerable": false,
+      "dense_rank": [
+        null,
+        null,
+        null
+      ],
+      "keyword_rank": [
+        null,
+        null,
+        null
+      ],
+      "dense_recall": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "keyword_recall": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "changed_metrics": []
+    }
+  ],
+  "q05_section_positions": [
+    {
+      "dense": {
+        "RB-ARRIVEE::Deadline": 30,
+        "RB-VIGNETTE::How to apply": 39
+      },
+      "keyword": {
+        "RB-ARRIVEE::Deadline": 47,
+        "RB-VIGNETTE::How to apply": 44
+      }
+    },
+    {
+      "dense": {
+        "RB-ARRIVEE::Deadline": 22,
+        "RB-VIGNETTE::How to apply": 24
+      },
+      "keyword": {
+        "RB-ARRIVEE::Deadline": 17,
+        "RB-VIGNETTE::How to apply": 38
+      }
+    },
+    {
+      "dense": {
+        "RB-ARRIVEE::Deadline": 20,
+        "RB-VIGNETTE::How to apply": 21
+      },
+      "keyword": {
+        "RB-ARRIVEE::Deadline": 15,
+        "RB-VIGNETTE::How to apply": 13
+      }
+    }
+  ],
+  "q02_600_80": {
+    "query_terms": [
+      "asked",
+      "been",
+      "fill",
+      "for",
+      "form",
+      "have",
+      "rb-1140b",
+      "what"
+    ],
+    "passages": [
+      {
+        "keyword_rank": 1,
+        "chunk": "RB-ARRIVEE/What%20happens%20next/0/0",
+        "dense_rank_in_top5": null,
+        "overlapping_terms": [
+          "for",
+          "have",
+          "what"
+        ],
+        "text": "What happens next\nThe Bureau issues a residence certificate on the spot. The certificate is\nrequired for a resident parking vignette, for enrolment in the communal\nschool, and for the chèque-service accueil application. It is valid for\nthree months from the date of issue, and a fresh certificate is issued free\nof charge on request.\n\nWithin four weeks the resident receives a welcome letter listing the\ncommunal services, the waste collection calendar for the relevant street,\nand the bin delivery date. Residents who have not received the letter after\nfive weeks should contact the Bureau, because the most common ca"
+      },
+      {
+        "keyword_rank": 2,
+        "chunk": "RB-ARRIVEE/Deadline/0/0",
+        "dense_rank_in_top5": null,
+        "overlapping_terms": [
+          "asked",
+          "for"
+        ],
+        "text": "Deadline\nThe declaration must be made within eight days of the day you take up\nresidence. The eight days are counted in calendar days and include weekends\nand public holidays, so an arrival on a Friday leaves until the following\nSaturday. Where the eighth day falls on a day the Bureau is closed, the\ndeclaration is accepted on the next opening day without penalty.\n\nA declaration made later than eight days is still accepted, but the Bureau\nrecords the delay and the resident may be asked for a written explanation.\nThere is no fee for a late declaration. Repeated late declarations by the\nsame household can"
+      },
+      {
+        "keyword_rank": 3,
+        "chunk": "RB-ARRIVEE/Deadline/0/520",
+        "dense_rank_in_top5": null,
+        "overlapping_terms": [
+          "been",
+          "for"
+        ],
+        "text": "Deadline\nfee for a late declaration. Repeated late declarations by the\nsame household can be reported to the Ministry, which is the only\nconsequence that has ever been applied in practice.\n\nDepartures follow a different rule. A resident leaving the commune declares\nthe departure at any time before leaving and no later than the day of the\nmove, and receives a departure certificate on the spot."
+      },
+      {
+        "keyword_rank": 4,
+        "chunk": "RB-ARRIVEE/Documents%20to%20bring/0/520",
+        "dense_rank_in_top5": null,
+        "overlapping_terms": [
+          "for",
+          "have"
+        ],
+        "text": "Documents to bring\nnt is known to the owner.\nWhere several unrelated adults share a dwelling, each adult declares\nseparately and each receives their own residence certificate.\n\nDocuments in a language other than French, German, English, or\nLuxembourgish must be accompanied by a translation. The translation does not\nhave to be sworn for the arrival declaration, but it does for a marriage\nfile."
+      },
+      {
+        "keyword_rank": 5,
+        "chunk": "RB-CSA/Documents%20required/0/0",
+        "dense_rank_in_top5": null,
+        "overlapping_terms": [
+          "for",
+          "form"
+        ],
+        "text": "Documents required\nThe application requires a completed application form, a residence\ncertificate, the birth certificate of each child, and proof of household\nincome. Proof of income means the most recent tax assessment for both\nparents, or three consecutive payslips where no tax assessment exists, or an\nattestation from the social office for households with no taxable income.\n\nSelf-employed applicants provide the most recent tax assessment and, where\nthe assessment is more than eighteen months old, a statement from their\naccountant. Households in which one parent works abroad provide the foreign\nincome statemen"
+      },
+      {
+        "keyword_rank": 9,
+        "chunk": "RB-ETATCIVIL/How%20to%20request/0/0",
+        "dense_rank_in_top5": 5,
+        "overlapping_terms": [
+          "for",
+          "form"
+        ],
+        "text": "How to request\nRequests are made in person at the civil status office, by post, or through\nthe communal website. Postal requests must include a copy of an identity\ndocument and a stamped self-addressed envelope. Certificates requested by\npost are sent within five working days, and requests made through the\nwebsite are sent within three.\n\nThe website form asks for the reason for the request. The reason is used\nonly to decide whether the certificate is free, and it is not recorded\nagainst the person concerned."
+      },
+      {
+        "keyword_rank": 11,
+        "chunk": "RB-ETATCIVIL/What%20the%20office%20issues/0/0",
+        "dense_rank_in_top5": 4,
+        "overlapping_terms": [
+          "for",
+          "what"
+        ],
+        "text": "What the office issues\nThe civil status office issues birth certificates, marriage certificates,\ndeath certificates, and certificates of civil partnership, for events\nregistered in Remerbaach. Events registered in another commune must be\nrequested from that commune, and the office cannot obtain them on a\nresident's behalf.\n\nThe office also issues certificates of life, certificates of residence, and\nlegalisations of signature. A legalisation confirms that a signature was\nmade in the presence of the officer and says nothing about the content of\nthe document, a distinction that causes regular misunderstandings at the\nc"
+      },
+      {
+        "keyword_rank": 13,
+        "chunk": "RB-VIGNETTE-2024/%28intro%29/0/0",
+        "dense_rank_in_top5": 3,
+        "overlapping_terms": [
+          "for",
+          "what"
+        ],
+        "text": "(intro)\n> SYNTHETIC TEACHING MATERIAL. This document describes a fictional commune\n> and is written for BPINFOR-132. Nothing in it is information about\n> Luxembourg. Do not cite it outside this course.\n>\n> THIS PAGE IS SUPERSEDED. It is kept in the corpus on purpose, so that you\n> can measure what your retriever does with out-of-date content.\n\n# Resident parking vignette, 2024 scheme (superseded)"
+      },
+      {
+        "keyword_rank": 14,
+        "chunk": "RB-VIGNETTE/How%20to%20apply/0/0",
+        "dense_rank_in_top5": 1,
+        "overlapping_terms": [
+          "form",
+          "rb-1140b"
+        ],
+        "text": "How to apply\nApplications are made on form RB-1140b, available at the reception desk and\non the communal website. The completed form RB-1140b must be submitted with\na residence certificate issued in the last three months and a copy of the\nvehicle registration document. Applications are processed within ten working\ndays and the vignette is sent by post.\n\nAn application may be submitted by post or in person. It may not currently\nbe submitted by electronic mail, because the form requires a signature and\nthe commune has not yet joined the national electronic signature scheme.\nIncomplete applications are return"
+      },
+      {
+        "keyword_rank": 15,
+        "chunk": "RB-VIGNETTE/Visitors/0/0",
+        "dense_rank_in_top5": null,
+        "overlapping_terms": [
+          "form",
+          "rb-1140b"
+        ],
+        "text": "Visitors\nHouseholds in zones A and B may buy up to twenty visitor day passes per year\nat 2 euros each, on the same form RB-1140b, by ticking the visitor box. The\npasses are issued as a booklet and the resident writes the date and the\nregistration number on the pass before it is displayed.\n\nPasses are not transferable between households and unused passes are not\nrefunded at the end of the year. Households in zones C and D do not receive\nvisitor passes, because parking pressure in those zones is judged\nsufficiently low."
+      },
+      {
+        "keyword_rank": 57,
+        "chunk": "RB-VIGNETTE-2024/How%20to%20apply/0/0",
+        "dense_rank_in_top5": 2,
+        "overlapping_terms": [
+          "form"
+        ],
+        "text": "How to apply\nApplications were made on form RB-1140a at the reception desk. The form\nrequired a residence certificate issued in the last six months and a copy of\nthe vehicle registration document. Processing took up to twenty working days\nand the vignette was collected in person rather than sent by post."
+      }
+    ]
+  }
+}

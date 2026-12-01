@@ -4,16 +4,16 @@
 
 Six items. Do not move to block 2 until all six are true.
 
-- [ ] The corpus is chunked, and one chunk printed by hand looks like
+- [x] The corpus is chunked, and one chunk printed by hand looks like
       something that could answer a question on its own
-- [ ] Every chunk still carries its doc_id and its section. Check one.
-- [ ] The index is built, and you recorded the embedding model, its
+- [x] Every chunk still carries its doc_id and its section. Check one.
+- [x] The index is built, and you recorded the embedding model, its
       dimensionality, and the chunker settings
-- [ ] `rank_of_first_gold` and `recall_at_k` are written by you and agree
+- [x] `rank_of_first_gold` and `recall_at_k` are written by you and agree
       with one example you worked out by hand
-- [ ] `recall_at_k` counts SECTIONS, not chunks, so a long answer split into
+- [x] `recall_at_k` counts SECTIONS, not chunks, so a long answer split into
       three chunks does not score triple
-- [ ] All twelve questions retrieve, with results stored to disk rather than
+- [x] All twelve questions retrieve, with results stored to disk rather than
       printed
 
 **If your metrics return the same value on every question**, they are not
@@ -24,29 +24,29 @@ used to ask for.
 
 Six items. Names and ranks, never averages.
 
-- [ ] The table reported per question: rank of the first gold chunk for both
+- [x] The table reported per question: rank of the first gold chunk for both
       retrievers, and recall at 5
-- [ ] One sentence saying whether rank one on ten of eleven means the
+- [x] One sentence saying whether rank one on ten of eleven means the
       pipeline is good or the task is easy
-- [ ] The question that fails on **both** retrievers named, with a diagnosis
-- [ ] One sentence on whether any chunk size would fix that question
-- [ ] The question where dense beats keyword by the most, named, with what
+- [x] The question that fails on **both** retrievers named, with a diagnosis
+- [x] One sentence on whether any chunk size would fix that question
+- [x] The question where dense beats keyword by the most, named, with what
       about it makes meaning beat words
-- [ ] The gold-set note corrected in `goldset.py`, and the correction
+- [x] The gold-set note corrected in `goldset.py`, and the correction
       recorded in `DECISIONS.md`
 
 ## Before you leave
 
-- [ ] Code committed and pushed
-- [ ] `python -m project.verify` passes, gold set at 58 cases
-- [ ] `DECISIONS.md` has all six entries, each carrying the chunker, the
+- [ ] Code committed and pushed (reserved for manual review)
+- [x] `python -m project.verify` passes, gold set at 58 cases
+- [x] `DECISIONS.md` has all six entries, each carrying the chunker, the
       embedding model, k, and the date
 
 ## Homework, before week 8
 
-- [ ] The chunk sweep at 300, 600, 1200, reported by question name
-- [ ] This retriever wired into your week 6 memory store's `search`
-- [ ] One sentence on what your retrieval measurement still cannot tell you
+- [x] The chunk sweep at 300, 600, 1200, reported by question name
+- [x] This retriever wired into your week 6 memory store's `search`
+- [x] One sentence on what your retrieval measurement still cannot tell you
 
 ## What "done" means here
 

@@ -1,0 +1,48 @@
+57 chunks, 768 dimensions
+
+Sample chunk RB-ARRIVEE/Who%20must%20declare/0/0
+RB-ARRIVEE | Who must declare
+Who must declare
+Every person who moves their main residence to Remerbaach must declare the
+arrival in person at the Bureau de la Population. This applies to residents
+of any nationality, including people moving from another Luxembourgish
+commune, and it applies whether the dwelling is owned, rented, or occupied
+under a company arrangement. Children under eighteen are declared by the
+parent or guardian who holds the residence, and both parents must sign where
+the child arrives from a different household.
+
+A person who keeps a residence elsewhere and stays in Remerbaach for fewer
+than one hundred and eighty days in the year is considered a secondary
+resident. Secondary residents make a simplified declaration and are not
+entered in the electoral roll. A resident who is unsure which category
+applies should declare as a main resident and ask the Bureau to correct the
+entry, because a missing declaration is treated more seriously than a
+declaration in the wrong category.
+
+Students who live in the commune during term time and keep their family
+address elsewhere may choose either category. The choice affects eligibility
+for the resident parking vignette and for the childcare voucher, and it can
+be changed
+
+Full indexing: 1.923s (index build: 1.922s); 12 queries: dense 0.613s, keyword 0.014s.
+qid    dense rank  kw rank dense R@5   kw R@5   tags
+--------------------------------------------------------------
+Q01             1        4      1.00     1.00   distractor,superseded
+Q02             1        4      1.00     1.00   rare-token
+Q03             1        2      1.00     1.00   easy
+Q04             1        1      1.00     1.00   vocabulary
+Q05            20       13      0.00     0.00   multi-document
+Q06             1        1      1.00     1.00   negation
+Q07             1        2      1.00     1.00   easy
+Q08             1        1      1.00     1.00   numeric
+Q09             1        4      1.00     1.00   distractor
+Q10             1        1      1.00     1.00   easy
+Q11             1       14      1.00     0.00   easy
+Q12  unanswerable        -         -        -   unanswerable
+
+  dense: gold chunk in the top 5 on 10/11 questions
+  dense beats keyword on 6, keyword beats dense on 1
+Results: D:\Yanislav\University of Luxembourg\Semester 5\Generative AI\generative-ai-project-group11\artifacts\week07\live_size1200_overlap120.json
+
+gold set loaded from: own
+gold set now holds 58 cases

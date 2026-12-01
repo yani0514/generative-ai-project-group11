@@ -38,16 +38,14 @@ class Fact:
 
 @dataclass
 class MemoryStore:
-    """A file-backed store. Deliberately not a database and not a vector store.
-
-    Week 7 replaces `search` with real retrieval over embeddings. Keep the
-    keyword version behind this one method and next week costs you ten lines
-    instead of a refactor.
+    """Keep resident facts and case handles in JSON; search current facts by
+    field, term or meaning. Public-corpus mode searches municipal documents.
     """
 
     path: Path = DEFAULT_PATH
     facts: list[Fact] = field(default_factory=list)
     cases: dict[str, str] = field(default_factory=dict)
+    public_corpus: bool = False
 
     # ----------------------------------------------------------------
     # TODO 1. Writing, and the handle it returns.
@@ -84,35 +82,37 @@ class MemoryStore:
     # ----------------------------------------------------------------
 
     def search(self, subject: str, query: str, k: int = 3) -> list[str]:
-        """TODO 2. Return at most k remembered facts about ONE subject.
+        """Return at most k private facts, or public passages in public-corpus mode.
 
-        Scope to the subject BEFORE you score anything. That is not an
-        optimization, it is the boundary that stops one resident's memory
-        leaking into another's conversation, and it belongs here rather than
-        in a sentence asking the model not to do it.
-
-        Keyword overlap is fine. Week 7 replaces the body of this method
-        with embeddings and the signature does not change, so keep the
-        matching inside this one method.
-
-        Then answer, at the checkpoint: what does k cost you in tokens per
-        call, and what happens when the store holds four hundred facts?
+        For private recall, scope to this subject before any scoring. Single-term
+        lookups and full lexical matches retain their overlap and recency order.
+        Other phrases use local embeddings and a relevance cutoff. Public queries
+        use the shared corpus index independently of the resident's facts.
         """
         if type(k) is not int or k <= 0:
             return []
         terms = set(re.findall(r"\w+", query.casefold()))
         if not terms:
             return []
+        if self.public_corpus:
+            from app.search import public_search
+            return public_search(query, k)
+
+        facts = [fact for fact in reversed(self.facts) if fact.subject == subject]
+        if not facts:
+            return []
         ranked = []
-        for fact in reversed(self.facts):  # Stable sort keeps the latest write first on ties.
-            if fact.subject != subject:
-                continue
+        for fact in facts:
             words = re.findall(r"\w+", (fact.kind + " " + fact.text).casefold())
             score = len(terms.intersection(words))
             if score:
                 ranked.append((score, fact.text))
-        ranked.sort(key=lambda hit: hit[0], reverse=True)
-        return [text for _, text in ranked[:k]]
+        if len(terms) == 1 or any(score == len(terms) for score, _ in ranked):
+            # Preserve single-term field lookups and full lexical matches, newest first on ties.
+            ranked.sort(key=lambda hit: hit[0], reverse=True)
+            return [text for _, text in ranked[:k]]
+        from app.search import private_search
+        return private_search(facts, query, k)
 
     # ----------------------------------------------------------------
     # TODO 3. Forgetting, which is not optional.
