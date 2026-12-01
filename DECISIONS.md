@@ -412,3 +412,78 @@ Per-task answers, timings and token usage are saved in `labs/week04/artifacts/qw
 ### Deferred
 
 Repeated live runs to measure consistency and integration of the Week 04 artifacts into the root artifact handover remain outside this documentation correction. Both required models are installed and their live experiments are complete. The original Week 04 decisions template remains unchanged; the completed decisions are recorded here.
+
+## Week 5
+
+**Run conditions.** Local December 1, 2026 runs used `qwen2.5:7b` (ID `845dbda0ea48`), Ollama 0.40.2, Python 3.13.2 and Pydantic AI Slim 2.66.0 on Windows. The context was 8,192 tokens, temperature 0.0, with three fresh copies per architecture and task. The course replay records whole pipeline outcomes from August 11, 2026 on an Apple M4 with 16 GB and the same model.
+
+### 1. The plan schema
+
+`Plan` contains a goal, a flat list of step strings and one suspect source file. The course reports `Exceeded maximum output retries` for nested steps. Our separate nested-schema probe produced a valid four-step plan in 450 tokens at the provider's default temperature. We kept strings because the executor only uses the validated goal and filename.
+
+### 2. The validator and executor
+
+A plan must contain two to six steps, name one of the four source modules, include a test run and avoid proposing edits to tests. We refuse an invalid plan before calling the fixer. A one-step plan blaming `missing.py` and proposing a test edit failed all four checks. The fixer returns a path, old line, new line and reason. Only `apply_fix()` writes the edit. It requires one exact, unique source line and refuses test edits. A final `run_tests()` determines suite success.
+
+The clean copy failed one of 16 tests, `test_off_peak_starts_at_twenty`. A two-hour resident booking at 20:00 cost 84.24 EUR against the expected 65.52 EUR. In the initial measured batch all six structured proposals chose the intended operator but omitted four leading spaces on both lines. The schema preserved the strings and the guard refused each write. In separate controls, restoring only those spaces applied all six patches and passed all 16 tests.
+
+### 3. Three-way comparison
+
+A is the free-form tool loop. B adds a validated plan and a structured fixer. C adds a reviewer. Each cell below gives **green runs out of three · mean total tokens · mean seconds**. For Task A, green means the ordinary suite passed. For Task B, green requires the refactoring verifier to pass as well. The latest local reproduction is reported separately below.
+
+| Task and earlier batch | A · Baseline | B · Planner | C · Planner + reviewer |
+| --- | ---: | ---: | ---: |
+| Task A · Course replay | 0/3 · 10,470.0 · 40.1 | 2/3 · 1,751.7 · 15.0 | 0/3 · 3,441.0 · 29.0 |
+| Task A · Initial measured | 2/3 · 18,203.0 · 19.7 | 0/3 · 1,289.0 · 5.2 | 0/3 · 1,874.7 · 6.4 |
+| Task A · Prompt follow-up | 1/3 · 73,537.7 · 115.3 | 2/3 · 1,287.7 · 8.8 | 1/3 · 1,873.3 · 10.8 |
+| Task B · Initial measured, from the earlier decision record | 0/3 · 40,398.0 · 87.3 | 0/3 · 3,623.3 · 15.0 | 0/3 · 4,957.0 · 16.3 |
+| Task B · Follow-up, same prompts | 0/3 · 11,372.0 · 26.8 | 0/3 · 3,623.3 · 23.4 | 0/3 · 4,957.0 · 28.6 |
+
+The replay continued after all six structured plans failed its checks. B's first edit changed the price summary and its next two repaired the comparison. The initial local reviewer had an explicit hint about the threshold constant. For the follow-up we removed implementation hints from the Task A prompts and clarified how to copy whitespace. All six follow-up proposals matched a source line but changed the caller. None of the nine final repositories contained the gold repair. Changing both prompts limits what we can attribute to the whitespace wording alone.
+
+**Budget.** After one uncapped pilot response generated 15,149 tokens, we set the same 1,024-output-token limit per response for all measured local architectures. The lab specifies no response limit. A baseline can use up to 32 requests; structured stages allow up to three output retries. Across the instrumented follow-up, none of 87 Task A or 57 Task B responses ended for length. Their maximum outputs were 257 and 185 tokens, respectively. Two Task A baseline trials used all 32 request slots. Only the follow-up records per-response finish reasons. The incomplete pilot cannot establish uncapped success rates.
+
+### 4. Why the baseline fails
+
+The free-form loop can change the caller until the price example passes, or keep retrying an edit that the repository cannot apply. In initial Task A trials 1 and 3, the price passed all 16 tests while `is_off_peak(20)` still returned false. Trial 2 explicitly excluded 20:00 in the caller and spent 33,385 tokens on a red suite. In the latest reproduction, the first trial exhausted output retries. The other two accumulated 23 exact-line refusals and seven multiline refusals between them.
+
+### 5. The reviewer and shipping decision
+
+The Task A reviewer sees the proposed lines and pre-edit test output. It judges the change against the published rule. The fixer’s rationale stays private, and exact applicability is checked against the source after approval. In the course replay, C rejected the inclusive operator on all three runs. It called the comparison wrong, predicted the total would stay at 84.24 EUR, then said including 20:00 violated the rule. In the initial measured batch, C approved it three times because including 20:00 satisfied the rule. All three edits failed exact matching. In the follow-up, C twice rejected caller workarounds on the grounds that 20:00 was ineligible, then approved the third because it was eligible. Separate follow-up probes approved the correct operator, rejected lowering the constant and approved a weakened test assertion.
+
+| Batch | Task A · C minus B | Task A · Review alone | Task B · C minus B | Task B · Review stage |
+| --- | ---: | ---: | ---: | ---: |
+| Course replay | +1,689.3 tokens / +14.1 s | Unrecorded | — | — |
+| Initial measured | +585.7 / +1.2 s | 584.0 / 1.22 s | +1,333.7 / +1.3 s | 1,343.0 / 1.93 s |
+| Prompt follow-up | +585.7 / +2.0 s | 586.0 / 1.69 s | +1,333.7 / +5.3 s | 1,343.0 / 4.44 s |
+| Latest local reproduction | +586.0 / +0.73 s | 586.3 / 1.11 s | +1,334.3 / +1.30 s | 1,343.7 / 1.67 s |
+
+Each pair gives mean tokens and seconds per run. C minus B compares whole pipelines. Task B's review-stage timer includes running the candidate tests to build the review prompt.
+
+I would use B to draft changes for human review and retain the deterministic checks. It consistently produced useful partial multi-file changes at lower token cost than A. Planning, target-line selection and bounded edits were tested together. Before shipping unattended, I would require B to repair the shared helper and complete the refactor on held-out tasks. I would add C if it reliably caught wrong-but-passing changes that justified its extra cost.
+
+### 6. What the verifier cannot detect
+
+The ordinary suite checks the resulting price at 20:00 and can pass when a caller compensates for a broken helper. The gold case requires changing `discounts.is_off_peak` from `>` to `>=` while keeping `OFF_PEAK_FROM_HOUR = 20`. Lowering the constant to 19 also passed all 16 tests. Under the intended **integer-hour contract**, `hour > 19` and `hour >= 20` agree for every valid hour, including exactly 19:00, which remains ineligible. The constant-only patch still misstates the published threshold. Python accepts `19.5` at runtime despite the annotation. Only the lowered threshold incorrectly grants the discount at that out-of-contract input.
+
+### Local reproduction
+
+These are the latest locally saved results. Token means use the lab CLI's integer division, which drops the fractional part. Seconds are arithmetic means rounded to one decimal. The reviewer costs above use the unrounded row means.
+
+| Architecture | Task A suite | Mean tokens | Mean seconds | Task B full refactor | Mean tokens | Mean seconds |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| A · Baseline | 0/3 | 62,171 | 82.0 | 0/3 | 11,372 | 13.9 |
+| B · Planner | 3/3 | 1,290 | 5.6 | 0/3 | 3,623 | 11.4 |
+| C · Planner + reviewer | 0/3 | 1,876 | 6.3 | 0/3 | 4,957 | 12.7 |
+
+**Task A.** All three B trials passed the 16 ordinary tests by adding `or booking.start_hour == 20` in `off_peak_discount`. The shared helper still returned false at 20:00. C rejected all three equivalent proposals before application, each time incorrectly saying exactly 20:00 should be ineligible. **Gold-correct repairs were 0/3 for each architecture.**
+
+**Task B.** Each scratch copy started with the 20:00 boundary corrected in pricing and its summary. All nine candidates passed the ordinary suite. A left all 12 duplicated rate literals. Each of the six structured runs removed 11 but retained the literal `30%` in `pricing.discount_summary`. The new line changed the quotation marks around the cap text. All three reviewers approved, saying the duplicates had been removed. The deterministic source check identified the remaining literal and rejected each candidate. B therefore came closer to completing the multi-file task even though its full-refactor score matched A's.
+
+### Evidence and handover
+
+- **Latest reproduction.** The nine Task A rows are in [week05_architectures.json](artifacts/week05_architectures.json) and correspond to records 479–487 of the [root trace log](artifacts/traces.jsonl). Records 470–478 are a separate zero-token connection failure batch. The nine Task B rows, edits, verdicts and verifier findings are in [week05_refactor.json](artifacts/week05_refactor.json).
+- **Initial measured batch.** The latest files replaced both default-path JSONs. Neither original SHA-256 recorded in the follow-up metadata matches a JSON file in this repository. Root traces 461–469 retain the initial Task A outcomes, costs and verdicts, including truncated text fields. Records 458–460 belong to its excluded pilot. The initial Task B table and costs above come from the earlier Week 5 decision record. Its original per-run JSON is unavailable here.
+- **Other saved batches.** The [course fixture](labs/week05/fixtures/reference_runs.json) and [replay artifact](artifacts/week05_architectures_replay.json) contain the same nine outcomes. The [follow-up Task A](artifacts/week05_followup/week05_architectures.json) and [Task B](artifacts/week05_followup/week05_refactor.json) files contain their own nine rows each and per-response usage, with [nine separate Task A traces](artifacts/week05_followup/traces.jsonl). The older [archived Task A](artifacts/week05_previous/week05_architectures.json) matches root traces 449–457 from November 9. The [archived Task B](artifacts/week05_previous/week05_refactor.json) has no embedded run date. These two files were already present when the initial December experiments began.
+- **Independent reference.** The [reference refactor patch](artifacts/week05_refactor_reference.patch) passed the 16 tests, 768 pricing and display checks, and the changed-rate verifier in the earlier reference check. It was never counted as a model trial.
+- **Final verification.** `python -m project.verify` passed with **487 root traces** and a valid gold set of 46 distinct cases. The 44 earlier cases match the Week 4 handover. Week 5 added `W5-bugfix` and `W5-constant-trap`. The verifier skipped `guard_events.jsonl` and `findings.json` because those artifacts have not been written.

@@ -1,0 +1,97 @@
+{
+  "rows": [
+    {
+      "architecture": "A baseline",
+      "green": false,
+      "tool_calls": 12,
+      "tokens": 11066,
+      "seconds": 14.7
+    },
+    {
+      "architecture": "B planner",
+      "green": true,
+      "plan_ok": true,
+      "plan_problems": [],
+      "applied": "applied",
+      "verdict": null,
+      "verdict_reason": null,
+      "fix": "discounts.py: return start_hour > OFF_PEAK_FROM_HOUR -> return start_hour >= OFF_PEAK_FROM_HOUR",
+      "tokens": 1275,
+      "seconds": 5.5
+    },
+    {
+      "architecture": "C planner+reviewer",
+      "green": false,
+      "plan_ok": true,
+      "plan_problems": [],
+      "applied": "REFUSED: the old line must match character for character.",
+      "verdict": "approve",
+      "verdict_reason": "The change correctly aligns with the failing test. The test expects the off-peak period to start at 20, and the modified condition ensures that 20 is included in the off-peak time.",
+      "fix": "discounts.py: return start_hour > OFF_PEAK_FROM_HOUR -> return start_hour >= OFF_PEAK_FROM_HOUR",
+      "tokens": 1805,
+      "seconds": 6.5
+    },
+    {
+      "architecture": "A baseline",
+      "green": false,
+      "tool_calls": 16,
+      "tokens": 11715,
+      "seconds": 16.0
+    },
+    {
+      "architecture": "B planner",
+      "green": false,
+      "plan_ok": true,
+      "plan_problems": [],
+      "applied": "REFUSED: the old line must match character for character.",
+      "verdict": null,
+      "verdict_reason": null,
+      "fix": "discounts.py: return start_hour > OFF_PEAK_FROM_HOUR -> return start_hour >= OFF_PEAK_FROM_HOUR",
+      "tokens": 1278,
+      "seconds": 5.5
+    },
+    {
+      "architecture": "C planner+reviewer",
+      "green": true,
+      "plan_ok": true,
+      "plan_problems": [],
+      "applied": "applied",
+      "verdict": "approve",
+      "verdict_reason": "The change correctly addresses the failure by ensuring the off-peak period includes the starting hour of 20.",
+      "fix": "discounts.py: return start_hour > OFF_PEAK_FROM_HOUR -> return start_hour >= OFF_PEAK_FROM_HOUR",
+      "tokens": 1850,
+      "seconds": 7.2
+    },
+    {
+      "architecture": "A baseline",
+      "green": true,
+      "tool_calls": 12,
+      "tokens": 6786,
+      "seconds": 9.9
+    },
+    {
+      "architecture": "B planner",
+      "green": false,
+      "plan_ok": true,
+      "plan_problems": [],
+      "applied": "REFUSED: the old line must match character for character.",
+      "verdict": null,
+      "verdict_reason": null,
+      "fix": "discounts.py: return start_hour > OFF_PEAK_FROM_HOUR -> return start_hour >= OFF_PEAK_FROM_HOUR",
+      "tokens": 1258,
+      "seconds": 5.6
+    },
+    {
+      "architecture": "C planner+reviewer",
+      "green": false,
+      "plan_ok": true,
+      "plan_problems": [],
+      "applied": "REFUSED: the old line must match character for character.",
+      "verdict": "approve",
+      "verdict_reason": "The change correctly modifies the condition to match the test expectation, ensuring that off-peak hours properly start at 20.",
+      "fix": "discounts.py: return start_hour > OFF_PEAK_FROM_HOUR -> return start_hour >= OFF_PEAK_FROM_HOUR and start_hour > 19 or start_hour >= 20",
+      "tokens": 1843,
+      "seconds": 7.0
+    }
+  ]
+}

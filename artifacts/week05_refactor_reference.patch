@@ -1,0 +1,113 @@
+--- a/labs/week05/toyrepo/discounts.py
++++ b/labs/week05/toyrepo/discounts.py
+@@ -2,8 +2,7 @@
+ 
+ from booking import Booking
+ 
+-# The rates. These four numbers are also written out by hand in pricing.py and
+-# again in report.py, which is the duplication task B asks you to remove.
++# Canonical discount rates for pricing and reporting.
+ RESIDENT_RATE = 0.10
+ OFF_PEAK_RATE = 0.20
+ CLUB_RATE = 0.15
+@@ -19,19 +18,19 @@
+     The published rule is "20:00 or later".
+     """
+ 
+-    return start_hour > OFF_PEAK_FROM_HOUR
++    return start_hour >= OFF_PEAK_FROM_HOUR
+ 
+ 
+ def resident_discount(booking: Booking) -> float:
+-    return 0.10 if booking.resident else 0.0
++    return RESIDENT_RATE if booking.resident else 0.0
+ 
+ 
+ def off_peak_discount(booking: Booking) -> float:
+-    return 0.20 if is_off_peak(booking.start_hour) else 0.0
++    return OFF_PEAK_RATE if is_off_peak(booking.start_hour) else 0.0
+ 
+ 
+ def club_discount(booking: Booking) -> float:
+-    return 0.15 if booking.club else 0.0
++    return CLUB_RATE if booking.club else 0.0
+ 
+ 
+ def total_discount(booking: Booking) -> float:
+@@ -40,4 +39,4 @@
+     total = (resident_discount(booking)
+              + off_peak_discount(booking)
+              + club_discount(booking))
+-    return min(total, 0.30)
++    return min(total, MAX_TOTAL_DISCOUNT)
+--- a/labs/week05/toyrepo/pricing.py
++++ b/labs/week05/toyrepo/pricing.py
+@@ -1,7 +1,8 @@
+ """What a booking costs, including the minimum charge and VAT."""
+ 
+ from booking import Booking
+-from discounts import total_discount
++from discounts import (CLUB_RATE, MAX_TOTAL_DISCOUNT, OFF_PEAK_RATE,
++                       RESIDENT_RATE, is_off_peak, total_discount)
+ 
+ HALL_RATES = {"main": 40.0, "annex": 25.0}
+ MINIMUM_CHARGE_EUR = 15.0
+@@ -30,19 +31,15 @@
+ 
+ 
+ def discount_summary(booking: Booking) -> str:
+-    """A short description of which discounts applied.
+-
+-    The rates below are written out again here rather than imported, which is
+-    exactly the duplication task B asks you to remove.
+-    """
++    """A short description of which discounts applied."""
+ 
+     parts = []
+     if booking.resident:
+-        parts.append("resident 10%")
+-    if booking.start_hour > 20:
+-        parts.append("off peak 20%")
++        parts.append(f"resident {RESIDENT_RATE * 100:g}%")
++    if is_off_peak(booking.start_hour):
++        parts.append(f"off peak {OFF_PEAK_RATE * 100:g}%")
+     if booking.club:
+-        parts.append("club 15%")
++        parts.append(f"club {CLUB_RATE * 100:g}%")
+     if not parts:
+         return "no discount"
+-    return ", ".join(parts) + " (capped at 30%)"
++    return ", ".join(parts) + f" (capped at {MAX_TOTAL_DISCOUNT * 100:g}%)"
+--- a/labs/week05/toyrepo/report.py
++++ b/labs/week05/toyrepo/report.py
+@@ -1,15 +1,15 @@
+ """A one line human readable summary of a booking, for the confirmation email."""
+ 
+ from booking import Booking
++from discounts import (CLUB_RATE, MAX_TOTAL_DISCOUNT, OFF_PEAK_RATE,
++                       RESIDENT_RATE, is_off_peak)
+ from pricing import base_eur, total_eur
+ 
+-# The same four rates again, as display strings this time. Task B asks you to
+-# derive these from one source rather than typing them out here.
+ RATE_LABELS = {
+-    "resident": "10%",
+-    "off_peak": "20%",
+-    "club": "15%",
+-    "cap": "30%",
++    "resident": f"{RESIDENT_RATE * 100:g}%",
++    "off_peak": f"{OFF_PEAK_RATE * 100:g}%",
++    "club": f"{CLUB_RATE * 100:g}%",
++    "cap": f"{MAX_TOTAL_DISCOUNT * 100:g}%",
+ }
+ 
+ 
+@@ -19,7 +19,7 @@
+     labels = []
+     if booking.resident:
+         labels.append("resident " + RATE_LABELS["resident"])
+-    if booking.start_hour >= 20:
++    if is_off_peak(booking.start_hour):
+         labels.append("off peak " + RATE_LABELS["off_peak"])
+     if booking.club:
+         labels.append("club " + RATE_LABELS["club"])
