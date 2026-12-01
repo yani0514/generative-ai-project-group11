@@ -1,0 +1,39 @@
+2026-12-01T19:00:31.419173+00:00
+PROJECT_ROOT=artifacts/week08/assembly
+$ python -m app.run --route info "Which form do I use to change the bank details on my waste collection invoice?"
+                 pydantic-ai v2.66.0 • Python 3.13.2
+
+      / \        agent: planner • model: ollama:qwen2.5:7b
+     /   \         output: NativeOutput(outputs=<class 'app.agents… • tools: 0 • capabilities: 0
+   /___.___\
+  /    |    \    observability: off — see every model and tool call live, with cost
+/      |      \    set it up free with Pydantic Logfire: uvx logfire-cli wizard --task pydantic-ai
+`---.._|_..---'    or use any OpenTelemetry backend: https://pydantic.dev/docs/ai/logfire/#otel
+
+                 goes away once observability is on — or PYDANTIC_AI_NO_BANNER=1
+stage    week   status
+extract     2   built
+route       3   built
+agent       4   built
+plan        5   built (planner active, reviewer disabled)
+memory      6   STUB, remembers nothing: returns an empty list
+mcp         6   STUB, pass-through to the stub store: returns nothing
+retry       8   STUB, pass-through: one attempt, no fallback, errors propagate
+gate        8   STUB, refuses: rejects every submission, nothing is submitted
+vision      9   STUB, refuses: reads nothing from the image
+checks      9   STUB, fires: no checks exist, so nothing passes
+
+   0 ok  stub retrieval memory.search                    0.0 ms   hits 0
+   1 ok       check     route.forced                     0.0 ms
+   2 ok       model     agents.make_plan              1101.0 ms
+   3 ok       model     agent.run_task                1104.8 ms
+   4 ok       check     agents.review                    0.0 ms
+
+You should use Form R-12 to change the bank details on your waste collection invoice.
+
+outcome  ok
+case     adhoc-838622a2a8   week 5   model qwen2.5:7b
+trace    ca39f1e53ce0, appended to artifacts/traces.jsonl
+
+exit=0  elapsed=4.980s  trace_count=3->4  expected_delta=1  trace_check=True
+Recorded trace steps: [{"name": "memory.search", "detail": {"stub": true, "week": 6, "does": "remembers nothing: returns an empty list", "hits": 0, "tries": 1, "outcome": "ok"}}, {"name": "route.forced", "detail": {"stub": false, "week": 3, "route": "info"}}, {"name": "agents.make_plan", "detail": {"stub": false, "week": 5, "steps": 2, "plan_ok": true, "problems": [], "planned_steps": ["search_services", "answer"]}}, {"name": "agent.run_task", "detail": {"stub": false, "week": 4, "tries": 1, "outcome": "ok", "steps": 2, "tool_calls": ["search_services"], "cap_fired": null, "tool_errors": 0, "saw_injection": false}}, {"name": "agents.review", "detail": {"stub": false, "week": 5, "reviewed": false, "verdict": null, "reason": null}}]

@@ -1,0 +1,32 @@
+Working directory: D:\Yanislav\University of Luxembourg\Semester 5\Generative AI\generative-ai-project-group11\labs\week08
+PROJECT_ROOT=C:\Users\yanis\AppData\Local\Temp\week08-reject-dz3iuvjd
+WEEK08_APPROVAL_TIMEOUT=120
+Local synthetic demonstration; each command starts a new process and waits for exit.
+
+$ python starter/02_gate.py start
+process=24580 thread=RB-2026-0042 sqlite=C:\Users\yanis\AppData\Local\Temp\week08-reject-dz3iuvjd\artifacts\week08_runs.sqlite
+PAUSED: {"action": "submit_case", "case_id": "RB-2026-0042", "arguments": {"topic": "parking vignette", "fee": {"fee_eur": 60.0, "period": "year"}}, "evidence": ["The resident parking vignette costs 60 EUR a year."], "degraded": false, "missing": []}
+approval deadline (Unix seconds): 1796152406.1302803
+next node: ('submit',)
+side effects: []
+events: ['search:{"outcome":"ok","tries":1,"attempts":[{"n":1,"error":null,"slept":0.0,"elapsed":1.4500001270789653e-05}],"used_fallback":false,"fallback_error":null,"elapsed_s":0.00011550000272109173}', 'fees:{"outcome":"ok","tries":1,"attempts":[{"n":1,"error":null,"slept":0.0,"elapsed":1.2399999832268804e-05}],"used_fallback":false,"fallback_error":null,"elapsed_s":7.230000119307078e-05}']
+PID=37724; exit=0; elapsed=3.286s
+
+$ python starter/02_gate.py resume reject
+process=33344 thread=RB-2026-0042 sqlite=C:\Users\yanis\AppData\Local\Temp\week08-reject-dz3iuvjd\artifacts\week08_runs.sqlite
+Loaded checkpoint paused before ('submit',); draft: Handbook evidence: The resident parking vignette costs 60 EUR a year. Verified fee: 60.0 EUR per year.
+next node: ()
+side effects: []
+events: ['search:{"outcome":"ok","tries":1,"attempts":[{"n":1,"error":null,"slept":0.0,"elapsed":1.4500001270789653e-05}],"used_fallback":false,"fallback_error":null,"elapsed_s":0.00011550000272109173}', 'fees:{"outcome":"ok","tries":1,"attempts":[{"n":1,"error":null,"slept":0.0,"elapsed":1.2399999832268804e-05}],"used_fallback":false,"fallback_error":null,"elapsed_s":7.230000119307078e-05}', 'gate:reject:synthetic-lab-operator']
+Saved decision: {"verdict": "reject", "by": "synthetic-lab-operator", "original_arguments": {"topic": "parking vignette", "fee": {"fee_eur": 60.0, "period": "year"}}, "final_arguments": {"topic": "parking vignette", "fee": {"fee_eur": 60.0, "period": "year"}}, "changes": {}, "submitted": false, "submitted_arguments": null, "reason": null}
+Decision record: C:\Users\yanis\AppData\Local\Temp\week08-reject-dz3iuvjd\artifacts\week08_approval.json
+PID=29236; exit=0; elapsed=2.220s
+
+$ python starter/02_gate.py status
+process=23172 thread=RB-2026-0042 sqlite=C:\Users\yanis\AppData\Local\Temp\week08-reject-dz3iuvjd\artifacts\week08_runs.sqlite
+next node: ()
+side effects: []
+events: ['search:{"outcome":"ok","tries":1,"attempts":[{"n":1,"error":null,"slept":0.0,"elapsed":1.4500001270789653e-05}],"used_fallback":false,"fallback_error":null,"elapsed_s":0.00011550000272109173}', 'fees:{"outcome":"ok","tries":1,"attempts":[{"n":1,"error":null,"slept":0.0,"elapsed":1.2399999832268804e-05}],"used_fallback":false,"fallback_error":null,"elapsed_s":7.230000119307078e-05}', 'gate:reject:synthetic-lab-operator']
+Persisted decision: {"verdict": "reject", "by": "synthetic-lab-operator", "original_arguments": {"topic": "parking vignette", "fee": {"fee_eur": 60.0, "period": "year"}}, "final_arguments": {"topic": "parking vignette", "fee": {"fee_eur": 60.0, "period": "year"}}, "changes": {}, "submitted": false, "submitted_arguments": null, "reason": null}
+PID=32884; exit=0; elapsed=2.640s
+Third process reopened SQLite and reproduced every decision field in the JSON record.

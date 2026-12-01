@@ -1,0 +1,30 @@
+python -m app.run --route request "The badge reader at the town hall is broken."
+[12/01/26 20:09:31] INFO     HTTP Request: POST                 _client.py:1085
+                             http://127.0.0.1:11434/v1/chat/com                
+                             pletions "HTTP/1.1 200 OK"                        
+{"action": "submit_case", "case_id": "adhoc-d9dd696921", "arguments": {"category": "access", "urgency": "standard", "due_date": null, "quote": "The badge reader at the town hall is broken."}, "evidence": ["The badge reader at the town hall is broken.", "[RB-ARRIVEE] What happens next\nThe Bureau issues a residence certificate on the spot. The certificate is\nrequired for a resident parking vignette, for enrolment in the communal\nschool, and for the chèque-service accueil application. It is valid for\nthree months from the date of issue, and a fresh certificate is issued free\nof charge on request.\n\nWithin four weeks the resident receives a welcome letter listing the\ncommunal services, the waste collection calendar for the relevant street,\nand the bin delivery date. Residents who have not received the letter after\nfive weeks should contact the Bureau, because the most common cause is a\nletter box that is not labelled with the resident's name.", "[RB-ETATCIVIL] What the office issues\nThe civil status office issues birth certificates, marriage certificates,\ndeath certificates, and certificates of civil partnership, for events\nregistered in Remerbaach. Events registered in another commune must be\nrequested from that commune, and the office cannot obtain them on a\nresident's behalf.\n\nThe office also issues certificates of life, certificates of residence, and\nlegalisations of signature. A legalisation confirms that a signature was\nmade in the presence of the officer and says nothing about the content of\nthe document, a distinction that causes regular misunderstandings at the\ncounter.\n\nRecords held by the office begin in 1796 for births and 1804 for marriages.\nEarlier records are held by the national archives and are consulted there.", "[RB-BATIR] Processing time\nThe college of the mayor and aldermen decides within three months of a\ncomplete file. The period is suspended while additional documents are\nawaited, and it restarts in full rather than continuing where it stopped. A\ndecision may be appealed within forty days.\n\nAn applicant who has received no decision after three months and no request\nfor documents may write to ask for confirmation that the file is complete.\nSilence is not an authorisation, and starting work without a decision is the\nmost expensive mistake in this document."], "degraded": false, "missing": []}
+Enter approve, reject, or {"verdict":"edit","arguments":{...}}:
+stage    week   status
+extract     2   built
+route       3   built
+agent       4   built
+plan        5   built (planner active, reviewer disabled)
+memory      6   built
+mcp         6   built
+retry       8   built
+gate        8   built
+vision      9   STUB, refuses: reads nothing from the image
+checks      9   STUB, fires: no checks exist, so nothing passes
+
+   0 ok       retrieval memory.search                 2223.0 ms   hits 3
+   1 ok       check     route.forced                     0.0 ms
+   2 ok       model     extractor.extract             1354.3 ms
+   3 ok       approval  graph.request_approval         100.2 ms
+
+Not submitted: the approval gate answered reject (synthetic-local-operator).
+
+outcome  blocked
+case     adhoc-d9dd696921   week 8   model nomic-embed-text:latest+qwen3:4b-instruct
+trace    f4692a7cb13d, appended to artifacts/traces.jsonl
+
+exit=0 wall_seconds=11.601

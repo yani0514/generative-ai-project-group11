@@ -1,0 +1,12 @@
+2026-12-01T19:25:40.965390+00:00
+cwd=.; PROJECT_ROOT and temp files in fresh temporary directory
+$ python -m pytest -q -p no:cacheprovider labs/week07/tests
+..................                                                       [100%]
+============================== warnings summary ===============================
+labs/week07/tests/test_memory_integration.py::test_public_cli_queries_only_a_reused_public_index
+  D:\Yanislav\University of Luxembourg\Semester 5\Generative AI\generative-ai-project-group11\.venv\Lib\site-packages\pydantic_graph\_utils.py:67: DeprecationWarning: There is no current event loop
+    event_loop = asyncio.get_event_loop()
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+18 passed, 1 warning in 35.95s
+exit=0  elapsed=40.613s

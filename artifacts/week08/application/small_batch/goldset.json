@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "cases": [
+    {
+      "case_id": "sm-info",
+      "week_added": 8,
+      "question": "What are the opening hours of the Bierger-Center?",
+      "expected": null,
+      "expected_behavior": "exercise the municipal help desk",
+      "slice_tags": [],
+      "must_refuse": false
+    },
+    {
+      "case_id": "sm-request",
+      "week_added": 8,
+      "question": "The badge reader at the town hall is broken. Please repair it.",
+      "expected": null,
+      "expected_behavior": "exercise the municipal help desk",
+      "slice_tags": [],
+      "must_refuse": false
+    },
+    {
+      "case_id": "sm-unsupported",
+      "week_added": 8,
+      "question": "Can you fix the unit tests in my Python repository?",
+      "expected": null,
+      "expected_behavior": "exercise the municipal help desk",
+      "slice_tags": [],
+      "must_refuse": false
+    }
+  ]
+}

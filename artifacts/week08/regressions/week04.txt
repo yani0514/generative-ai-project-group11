@@ -1,0 +1,6 @@
+2026-12-01T19:04:11.330520+00:00
+cwd=.; PROJECT_ROOT and temp files in fresh temporary directory
+$ python -m pytest -q -p no:cacheprovider labs/week04/tests
+....                                                                     [100%]
+4 passed in 0.08s
+exit=0  elapsed=3.334s

@@ -1,0 +1,35 @@
+2026-12-01T19:02:50.814022+00:00
+PROJECT_ROOT=artifacts/week08/assembly
+$ python -m app.run "Which form do I use to change the bank details on my waste collection invoice?"
+[12/01/26 20:02:58] INFO     HTTP Request: POST                 _client.py:1085
+                             http://127.0.0.1:11434/v1/chat/com                
+                             pletions "HTTP/1.1 200 OK"                        
+[12/01/26 20:02:59] INFO     HTTP Request: POST                 _client.py:1085
+                             http://127.0.0.1:11434/v1/chat/com                
+                             pletions "HTTP/1.1 200 OK"                        
+stage    week   status
+extract     2   built
+route       3   built
+agent       4   built
+plan        5   built (planner active, reviewer disabled)
+memory      6   built
+mcp         6   built
+retry       8   STUB, pass-through: one attempt, no fallback, errors propagate
+gate        8   STUB, refuses: rejects every submission, nothing is submitted
+vision      9   STUB, refuses: reads nothing from the image
+checks      9   STUB, fires: no checks exist, so nothing passes
+
+   0 ok       retrieval memory.search                 1762.9 ms   hits 3
+   1 ok       model     router.classify               2515.4 ms
+   2 ok       check     router.apply_policy              0.0 ms
+   3 ok       model     extractor.extract              513.7 ms
+   4 ok  stub approval  graph.request_approval           0.0 ms
+
+Not submitted: the approval gate answered reject (stub).
+
+outcome  blocked
+case     adhoc-838622a2a8   week 6   model qwen3:4b-instruct
+trace    39bf65d30671, appended to artifacts/traces.jsonl
+
+exit=0  elapsed=8.971s  trace_count=6->7  expected_delta=1  trace_check=True
+Recorded trace steps: [{"name": "memory.search", "detail": {"stub": false, "week": 6, "hits": 3, "tries": 1, "outcome": "ok"}}, {"name": "router.classify", "detail": {"stub": false, "week": 3}}, {"name": "router.apply_policy", "detail": {"stub": false, "week": 3, "route": "request", "policy_fired": null}}, {"name": "extractor.extract", "detail": {"stub": false, "week": 2, "valid": true, "error": null}}, {"name": "graph.request_approval", "detail": {"stub": true, "week": 8, "does": "refuses: rejects every submission, nothing is submitted", "action": "submit_case", "verdict": "reject", "by": "stub"}}]

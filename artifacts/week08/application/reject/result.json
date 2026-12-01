@@ -1,0 +1,37 @@
+{
+  "command": [
+    "-m",
+    "app.run",
+    "--route",
+    "request",
+    "The badge reader at the town hall is broken."
+  ],
+  "exit": 0,
+  "seconds": 11.601,
+  "outcomes": {
+    "blocked": 1
+  },
+  "gate_verdicts": {
+    "reject": 1
+  },
+  "trace_ids": {
+    "adhoc-d9dd696921": "f4692a7cb13d"
+  },
+  "routes": {
+    "request": 1
+  },
+  "prior_records": 0,
+  "read_back": 1,
+  "unchanged_log_prefix": true,
+  "settings_keys": [
+    "evidence_k",
+    "planner_max_tokens",
+    "retrieval",
+    "reviewer",
+    "skeleton",
+    "stubbed"
+  ],
+  "models": [
+    "nomic-embed-text:latest+qwen3:4b-instruct"
+  ]
+}

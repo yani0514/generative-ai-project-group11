@@ -1,7 +1,8 @@
-# Week 8. Two new dependencies: the graph, and somewhere to checkpoint it.
+# Week 8 graph execution, SQLite checkpoints and local telemetry.
 
 langgraph>=1.2
 langgraph-checkpoint-sqlite>=3.1
+opentelemetry-sdk>=1.20
 pydantic-ai-slim[openai]>=2.27
 openai>=1.60
 pydantic>=2.9

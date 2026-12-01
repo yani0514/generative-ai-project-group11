@@ -1,0 +1,25 @@
+2026-12-01T19:04:11.314243+00:00
+cwd=.; PROJECT_ROOT and temp files in fresh temporary directory
+$ python labs/week08/interrupt_smoke_test.py
+      [side effect ABOVE the interrupt executed]
+  run paused. state now:
+    __interrupt__ present: True
+    payload action: submit_case
+    payload reason: irreversible and externally visible
+    next node: ('submit',)
+    side effects so far: ['prepared']
+
+  now run:  python interrupt_smoke_test.py resume approve
+exit=0  elapsed=2.765s
+
+2026-12-01T19:04:14.079076+00:00
+cwd=.; PROJECT_ROOT and temp files in fresh temporary directory
+$ python labs/week08/interrupt_smoke_test.py resume approve
+  resuming a run this process did not create
+    next node was: ('submit',)
+      [side effect ABOVE the interrupt executed]
+    submitted: True
+    decision:  approve
+    side effects: ['prepared', 'WROTE_ABOVE_INTERRUPT', 'SUBMITTED']
+    duplicated side effects: none
+exit=0  elapsed=2.630s

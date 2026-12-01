@@ -1,0 +1,142 @@
+WEEK 8 COMMAND RECORD — 1 December 2026
+Commands use the project's editable .venv. The standalone request, replay, smoke and gate evidence used separate project roots or SQLite files. The final official batch used artifacts/goldset.json and appended directly to the root artifacts/traces.jsonl. Elapsed times include startup when captured by the command wrapper.
+
+Installation and reference
+python -m pip install -e . — success
+python -m pip install "langgraph>=1.2" "langgraph-checkpoint-sqlite>=3.1" — success, existing versions constrained; see environment_smoke.txt
+cd app_skeleton
+python -m pytest tests -q — 24 passed; PYTEST_ADDOPTS disabled the cache
+python -m app.run --stages — ten stubs
+python -m app.run "My heating has been broken for three weeks." — refused; one validated reference trace
+python -m project.verify — one reference trace, exit 0
+
+Application assembly (see assembly/ for stage-by-stage transcripts)
+python -m app.run --route request "The badge reader at the town hall is broken." — valid extraction; stub gate blocked
+python -m app.run "My bin was not collected." — classified request; stub gate blocked
+python -m app.run --route info "Which form do I use to change the bank details on my waste collection invoice?" — forced information route, R-12; repeated with the validated planner
+python -m app.mcp_server — two isolated loopback servers launched by the integration test; catalog and bearer authorization verified
+python -m app.run --subject "A. Muller" "When is my bin collected?" — once at Week 6, again at Week 7; public evidence consumed 0 then 3
+python -m app.run --stages — six built stage rows, four pending
+python -m app.run "Which form do I use to change the bank details on my waste collection invoice?" — unforced request route; blocked
+python -m project.verify — all seven isolated assembly traces valid
+
+Week 8 practical (matrix and gate commands from labs/week08)
+python starter/01_survive.py --baseline — untouched starter exit 1, NotImplementedError; direct single-attempt observation before recovery exit 0, eight rows
+python starter/01_survive.py — hardened eight-row matrix, exit 0
+python starter/02_gate.py start — each experiment paused in a fresh SQLite store; first process exited
+python starter/02_gate.py resume approve — one local submission at 60 EUR/year
+python starter/02_gate.py resume reject — no submission
+python starter/02_gate.py resume edit — one local submission at 55 EUR/year
+python starter/02_gate.py wait — unanswered, timed out and recorded no submission
+python starter/02_gate.py status — independent third-process readback of durable decisions
+python tests/side_effect_probe.py start
+python tests/side_effect_probe.py resume approve — two external writes, one state marker
+python labs/week08/starter/03_telemetry.py (from root) — local OpenTelemetry export, 9 spans under one trace ID
+
+Integrated application and regressions (from root unless specified)
+python -m app.run --route request "The badge reader at the town hall is broken." — one programmed approve and one reject, each in its own root
+python -m app.run --batch --goldset artifacts/week08/application/small_batch/goldset.json — three traces, two blocked, one ok
+python -m app.run --batch — full result and ordered case-to-trace map in application/full_batch/result.json
+python -m pytest -q -p no:cacheprovider labs/week08/tests — 37 passed
+python -m pytest -q -p no:cacheprovider tests — 20 passed
+python -m pytest -q -p no:cacheprovider labs/week07/tests — 18 passed; one upstream event-loop deprecation warning (regressions/week07.txt)
+python -m pytest -q -p no:cacheprovider labs/week06/tests — 6 passed
+python -m pytest -q -p no:cacheprovider labs/week04/tests — 4 passed
+python labs/week06/mcp_smoke_test.py — five checks passed
+python labs/week08/interrupt_smoke_test.py, followed by python labs/week08/interrupt_smoke_test.py resume approve — exited at pause, second process resumed and submitted once
+
+Full batch measured wall clock: 905.346 s; 40 ok, 10 blocked, 7 refused, 1 degraded, 0 error; 10 unattended timeout decisions; 58 unique traces read back.
+
+python -m app.run --stages
+==========================
+stage    week   status
+extract     2   built
+route       3   built
+agent       4   built
+plan        5   built (planner active, reviewer disabled)
+memory      6   built
+mcp         6   built
+retry       8   built
+gate        8   built
+vision      9   STUB, refuses: reads nothing from the image
+checks      9   STUB, fires: no checks exist, so nothing passes
+exit=0
+
+python -m project.verify
+========================
+Verifying artifacts under D:\Yanislav\University of Luxembourg\Semester 5\Generative AI\generative-ai-project-group11
+
+[  ok  ] traces.jsonl                 545 records
+[  ok  ] goldset.json                 valid
+[ skip ] guard_events.jsonl           not written yet
+[ skip ] findings.json                not written yet
+
+All artifacts match the contract.
+exit=0
+
+python -m pip check
+===================
+No broken requirements found.
+exit=0
+
+git diff --check
+================
+warning: in the working copy of 'app/run.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'labs/week08/starter/01_survive.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'labs/week08/starter/02_gate.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'labs/week08/starter/graph.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'labs/week08/starter/requirements.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'labs/week08/starter/retry.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'labs/week08/starter/tools.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'pyproject.toml', LF will be replaced by CRLF the next time Git touches it
+exit=0
+
+git status --short
+==================
+ M DECISIONS.md
+ M app/run.py
+ M artifacts/traces.jsonl
+ M labs/week08/interrupt_smoke_test.py
+ M labs/week08/starter/01_survive.py
+ M labs/week08/starter/02_gate.py
+ M labs/week08/starter/graph.py
+ M labs/week08/starter/requirements.txt
+ M labs/week08/starter/retry.py
+ M labs/week08/starter/tools.py
+ M pyproject.toml
+?? app/agent.py
+?? app/agents.py
+?? app/approval.py
+?? app/checks.py
+?? app/extractor.py
+?? app/faults.py
+?? app/graph.py
+?? app/handbook.py
+?? app/mcp_server.py
+?? app/memory.py
+?? app/pipeline.py
+?? app/retry.py
+?? app/router.py
+?? app/routes.py
+?? app/stub.py
+?? app/tools.py
+?? app/vision.py
+?? artifacts/week08/
+?? artifacts/week08_faults_baseline.json
+?? artifacts/week08_faults_hardened.json
+?? labs/week08/starter/03_telemetry.py
+?? labs/week08/tests/
+?? tests/
+exit=0
+
+Historical and experimental evidence audit
+==========================================
+Gold set: 58 distinct IDs; original bytes SHA256 e86b9ff983027808e07bb4578336a9a267c475ff58aff8fd669f4ba614bdf3f2
+Weeks 1-7 decision prefix: 62179 bytes, SHA256 4b1ef45c4f30a3f5cf1ee0e7a57dd6878bc0399a6d94655ff20ae9e289b0b12a
+Original 487 trace records: 553120 bytes, SHA256 f43473bfccf574f01d97b9f512326b31b461628e47445adf9d170fb601050709
+Previous labs, corpus, project, skeleton, Week 8 fixtures, and tracked experimental artifacts match HEAD (except appended root trace stream).
+58 new app traces validated in gold-set order; unique IDs disjoint from history; unattended, source=app, consistent settings keys, stubs=vision,checks.
+All retained Week 8 JSON parses and JSONL traces validate. One OTel parent, three timeout attempts, two waits, one fallback and one approval.
+Gate records confirm approve, edited fee 55, reject, timeout and one recorded duplicate marker.
+Week 8 evidence directory: no SQLite/WAL, private-key or bearer credential material detected.
+exit=0

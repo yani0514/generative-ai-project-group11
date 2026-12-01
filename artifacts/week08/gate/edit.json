@@ -1,0 +1,64 @@
+{
+  "action": "submit_case",
+  "case_id": "RB-2026-0042",
+  "arguments": {
+    "topic": "parking vignette",
+    "fee": {
+      "fee_eur": 60.0,
+      "period": "year"
+    }
+  },
+  "evidence": [
+    "The resident parking vignette costs 60 EUR a year."
+  ],
+  "degraded": false,
+  "missing": [],
+  "verdict": "edit",
+  "by": "synthetic-lab-operator",
+  "original_arguments": {
+    "topic": "parking vignette",
+    "fee": {
+      "fee_eur": 60.0,
+      "period": "year"
+    }
+  },
+  "final_arguments": {
+    "topic": "parking vignette",
+    "fee": {
+      "fee_eur": 55.0,
+      "period": "year"
+    }
+  },
+  "changes": {
+    "fee": {
+      "before": {
+        "fee_eur": 60.0,
+        "period": "year"
+      },
+      "after": {
+        "fee_eur": 55.0,
+        "period": "year"
+      }
+    }
+  },
+  "submitted": true,
+  "submitted_arguments": {
+    "topic": "parking vignette",
+    "fee": {
+      "fee_eur": 55.0,
+      "period": "year"
+    }
+  },
+  "reason": null,
+  "draft": "Handbook evidence: The resident parking vignette costs 60 EUR a year. Verified fee: 60.0 EUR per year.",
+  "events": [
+    "search:{\"outcome\":\"ok\",\"tries\":1,\"attempts\":[{\"n\":1,\"error\":null,\"slept\":0.0,\"elapsed\":8.099999831756577e-06}],\"used_fallback\":false,\"fallback_error\":null,\"elapsed_s\":4.540000009001233e-05}",
+    "fees:{\"outcome\":\"ok\",\"tries\":1,\"attempts\":[{\"n\":1,\"error\":null,\"slept\":0.0,\"elapsed\":6.199999916134402e-06}],\"used_fallback\":false,\"fallback_error\":null,\"elapsed_s\":3.220000144210644e-05}",
+    "gate:edit:synthetic-lab-operator"
+  ],
+  "side_effects": [
+    "SUBMITTED RB-2026-0042"
+  ],
+  "deadline_unix": 1796152414.4060118,
+  "observed_unix": 1796152297.9092703
+}

@@ -1,0 +1,29 @@
+2026-12-01T18:59:05.055078+00:00
+PROJECT_ROOT=artifacts/week08/assembly
+$ python -m app.run --route info "Which form do I use to change the bank details on my waste collection invoice?"
+stage    week   status
+extract     2   built
+route       3   built
+agent       4   built
+plan        5   STUB, pass-through: a one-step plan, the agent decides
+memory      6   STUB, remembers nothing: returns an empty list
+mcp         6   STUB, pass-through to the stub store: returns nothing
+retry       8   STUB, pass-through: one attempt, no fallback, errors propagate
+gate        8   STUB, refuses: rejects every submission, nothing is submitted
+vision      9   STUB, refuses: reads nothing from the image
+checks      9   STUB, fires: no checks exist, so nothing passes
+
+   0 ok  stub retrieval memory.search                    0.4 ms   hits 0
+   1 ok       check     route.forced                     0.0 ms
+   2 ok  stub model     agents.make_plan                 0.0 ms
+   3 ok       model     agent.run_task               11200.2 ms
+   4 ok  stub check     agents.review                    0.0 ms
+
+You should use Form R-12 to change the bank details on your waste collection invoice.
+
+outcome  ok
+case     adhoc-838622a2a8   week 4   model qwen2.5:7b
+trace    cbae7e2e484c, appended to artifacts/traces.jsonl
+
+exit=0  elapsed=11.759s  trace_count=2->3  expected_delta=1  trace_check=True
+Recorded trace steps: [{"name": "memory.search", "detail": {"stub": true, "week": 6, "does": "remembers nothing: returns an empty list", "hits": 0, "tries": 1, "outcome": "ok"}}, {"name": "route.forced", "detail": {"stub": false, "week": 3, "route": "info"}}, {"name": "agents.make_plan", "detail": {"stub": true, "week": 5, "does": "pass-through: a one-step plan, the agent decides", "steps": 1, "plan_ok": true, "problems": []}}, {"name": "agent.run_task", "detail": {"stub": false, "week": 4, "tries": 1, "outcome": "ok", "steps": 2, "tool_calls": ["search_services"], "cap_fired": null, "tool_errors": 0, "saw_injection": false}}, {"name": "agents.review", "detail": {"stub": true, "week": 5, "does": "not reviewed: returns None, never an approval", "verdict": null, "reason": null}}]

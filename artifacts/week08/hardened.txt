@@ -1,0 +1,18 @@
+PROJECT_ROOT=C:\Users\yanis\AppData\Local\Temp\week08-hardened-6b74c5e985724e33af76f8663e3add69
+cd labs/week08
+python starter/01_survive.py
+fault                       search                fees     verdict
+----------------------------------------------------------------------
+timeout                fallback x3         degraded x3    degraded
+rate_limit             fallback x3         degraded x3    degraded
+server_error           fallback x3         degraded x3    degraded
+malformed              fallback x1         degraded x1    degraded
+empty                        ok x1         degraded x1      failed
+slow                         ok x1               ok x1     correct
+drift                        ok x1         degraded x1    degraded
+flaky                        ok x2               ok x2     correct
+
+  hardened: correct 2, WRONG 0, degraded 5, failed 1  (out of 8)
+  The number that matters is WRONG: an answer that is confidently
+  incorrect is worse than one that admits it is incomplete.
+Exit 0. Hardened JSON SHA256=2B052B4492BE1B39A8F027E255CA6C3F07CC86DD245B99055495643C71E94F4B

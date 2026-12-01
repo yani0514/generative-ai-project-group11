@@ -1,0 +1,39 @@
+python -m app.run --batch --goldset "D:\Yanislav\University of Luxembourg\Semester 5\Generative AI\generative-ai-project-group11\artifacts\week08\application\small_batch\goldset.json"
+[12/01/26 20:09:44] INFO     HTTP Request: POST                 _client.py:1085
+                             http://127.0.0.1:11434/v1/chat/com                
+                             pletions "HTTP/1.1 200 OK"                        
+                 pydantic-ai v2.66.0 • Python 3.13.2
+
+      / \        agent: planner • model: ollama:qwen2.5:7b
+     /   \         output: NativeOutput(outputs=<class 'app.agents… • tools: 0 • capabilities: 0
+   /___.___\
+  /    |    \    observability: off — see every model and tool call live, with cost
+/      |      \    set it up free with Pydantic Logfire: uvx logfire-cli wizard --task pydantic-ai
+`---.._|_..---'    or use any OpenTelemetry backend: https://pydantic.dev/docs/ai/logfire/#otel
+
+                 goes away once observability is on — or PYDANTIC_AI_NO_BANNER=1
+[12/01/26 20:09:55] INFO     HTTP Request: POST                 _client.py:1923
+                             http://127.0.0.1:11434/v1/chat/com                
+                             pletions "HTTP/1.1 200 OK"                        
+[12/01/26 20:10:02] INFO     HTTP Request: POST                 _client.py:1085
+                             http://127.0.0.1:11434/v1/chat/com                
+                             pletions "HTTP/1.1 200 OK"                        
+[12/01/26 20:10:12] INFO     HTTP Request: POST                 _client.py:1085
+                             http://127.0.0.1:11434/v1/chat/com                
+                             pletions "HTTP/1.1 200 OK"                        
+[12/01/26 20:10:14] INFO     HTTP Request: POST                 _client.py:1085
+                             http://127.0.0.1:11434/v1/chat/com                
+                             pletions "HTTP/1.1 200 OK"                        
+[12/01/26 20:10:15] INFO     HTTP Request: POST                 _client.py:1085
+                             http://127.0.0.1:11434/v1/chat/com                
+                             pletions "HTTP/1.1 200 OK"                        
+[12/01/26 20:10:16] INFO     HTTP Request: POST                 _client.py:1085
+                             http://127.0.0.1:11434/v1/chat/com                
+                             pletions "HTTP/1.1 200 OK"                        
+gold set: 3 cases, D:\Yanislav\University of Luxembourg\Semester 5\Generative AI\generative-ai-project-group11\artifacts\week08\application\small_batch\goldset.json, run 1 time(s), unattended
+
+blocked 2  ok 1
+stubs: vision, checks
+3 traces appended to artifacts/traces.jsonl
+
+exit=0 wall_seconds=44.416

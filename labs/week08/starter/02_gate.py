@@ -1,92 +1,86 @@
-"""Block 3. The gate, and what the state will not tell you. TODO 7.
+"""Pause and resume an independent SQLite-backed case from separate processes.
 
-Run it as TWO separate invocations. That is the whole exercise: if the pause
-only survives inside one script, it is a session variable with extra steps.
-
-    python 02_gate.py start
-    python 02_gate.py resume approve      # or reject, or edit
-
-The written answer is at the bottom, and the second half of it is the part
-that is not on any slide.
+Run `python starter/02_gate.py start`, then `resume approve|reject|edit`,
+`wait` for bounded operator input, or `status` to inspect the saved decision.
+Use a fresh PROJECT_ROOT per demonstration to retain the fixed case's history.
 """
 
 from __future__ import annotations
 
-import sys
-from pathlib import Path
+import argparse
+import json
+import os
+import time
 
-from faults import FaultPlan
-from graph import build, initial
 from langgraph.checkpoint.sqlite import SqliteSaver
 from langgraph.types import Command
 
+from app import approval
+from faults import FaultPlan
+from graph import build, initial
 from project.trace import repo_root, write_json
 
-DB = repo_root() / "artifacts" / "week08_runs.sqlite"
 CASE = "RB-2026-0042"
+DB = repo_root() / "artifacts" / "week08_runs.sqlite"
+RECORD = repo_root() / "artifacts" / "week08_approval.json"
 
 
 def show(graph, cfg) -> None:
     snap = graph.get_state(cfg)
-    print(f"    next node:     {snap.next}")
-    print(f"    side effects:  {snap.values.get('side_effects')}")
-    print(f"    events:        {snap.values.get('events')}")
+    print(f"next node: {snap.next}")
+    print(f"side effects: {snap.values.get('side_effects')}")
+    print(f"events: {snap.values.get('events')}")
 
 
 def main() -> int:
-    mode = sys.argv[1] if len(sys.argv) > 1 else "start"
-    verdict = sys.argv[2] if len(sys.argv) > 2 else "approve"
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("mode", choices=("start", "resume", "wait", "status"),
+                        default="start", nargs="?")
+    parser.add_argument("verdict", choices=("approve", "reject", "edit", "timeout"),
+                        nargs="?")
+    args = parser.parse_args()
+    if args.verdict and args.mode != "resume":
+        parser.error("Only resume takes a verdict")
+    if args.mode == "resume" and not args.verdict:
+        parser.error("Supply an explicit verdict")
     cfg = {"configurable": {"thread_id": CASE}}
-    plan = FaultPlan.parse("")          # no faults, the gate is the subject
-
     DB.parent.mkdir(parents=True, exist_ok=True)
-    if mode == "start":
-        DB.unlink(missing_ok=True)
-
+    print(f"process={os.getpid()} thread={CASE} sqlite={DB}")
     with SqliteSaver.from_conn_string(str(DB)) as saver:
-        graph = build(plan, saver)
-
-        if mode == "start":
-            out = graph.invoke(initial(CASE, "parking vignette"), cfg)
-            payload = out["__interrupt__"][0].value
-            print("  the run has PAUSED at the gate\n")
-            print(f"    action:    {payload['action']}")
-            print(f"    arguments: {payload['arguments']}")
-            print(f"    evidence:  {payload['evidence']}")
-            print(f"    degraded:  {payload['degraded']}")
-            show(graph, cfg)
-            print("\n  This process can now exit, or be killed. Then run:")
-            print("    python 02_gate.py resume approve")
-            return 0
-
+        graph = build(FaultPlan.parse(""), saver)
         before = graph.get_state(cfg)
-        if not before.next:
-            raise SystemExit("Nothing is paused. Run `start` first.")
-        print(f"  resuming a run this process did not create")
-        print(f"    it was paused before: {before.next}\n")
-
-        resume = {"verdict": verdict, "by": "a.muller"}
-        if verdict == "edit":
-            # The approver's most common response is neither approve nor
-            # reject: it is approve with one field changed. A gate with no
-            # edit path throws away correct work and trains the approver to
-            # approve rather than to correct.
-            resume["arguments"] = {"fee": {"fee_eur": 55.0, "period": "year"}}
-
-        out = graph.invoke(Command(resume=resume), cfg)
-        print(f"    submitted: {out.get('submitted')}")
-        print(f"    decision:  {out.get('decision')}")
-        print(f"    fee now:   {out.get('fee')}")
+        if args.mode == "start":
+            if before.values or RECORD.exists():
+                parser.exit(1, "This run already exists. Use a fresh PROJECT_ROOT.\n")
+            out = graph.invoke(initial(CASE, "parking vignette"), cfg)
+            print("PAUSED:", json.dumps(out["__interrupt__"][0].value, ensure_ascii=False))
+            print(f"approval deadline (Unix seconds): {out['expires']}")
+            show(graph, cfg)
+            return 0
+        if args.mode == "status":
+            show(graph, cfg)
+            if before.values.get("approval_record"):
+                print("Persisted decision:", json.dumps(before.values["approval_record"]))
+            return 0
+        if not before.interrupts:
+            parser.exit(1, "Nothing is paused.\n")
+        payload = before.interrupts[0].value
+        expires = before.values["expires"]
+        print(f"Loaded checkpoint paused before {before.next}; draft: {before.values['draft']}")
+        if args.mode == "wait":
+            response = approval.read_operator(payload, expires)
+        else:
+            response = {"verdict": args.verdict, "by": "synthetic-lab-operator"}
+            if args.verdict == "edit":
+                response["arguments"] = {"fee": {"fee_eur": 55.0, "period": "year"}}
+        out = graph.invoke(Command(resume=response), cfg)
         show(graph, cfg)
-
-        record = {"case_id": CASE, "verdict": verdict,
-                  "by": "a.muller", "submitted": out.get("submitted"),
-                  "decision": out.get("decision"),
-                  "arguments": out.get("fee"),
-                  "evidence": out.get("passages"),
-                  "events": out.get("events")}
-        write_json("artifacts/week08_approval.json", record)
-        print("\n  decision record written to artifacts/week08_approval.json")
+        record = {**payload, **out["approval_record"], "draft": out["draft"],
+                  "events": out["events"], "side_effects": out["side_effects"],
+                  "deadline_unix": expires, "observed_unix": time.time()}
+        write_json(RECORD, record)
+        print("Saved decision:", json.dumps(out["approval_record"]))
+        print("Decision record:", RECORD)
     return 0
 
 

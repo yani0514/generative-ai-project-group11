@@ -1,0 +1,9 @@
+2026-12-01T19:03:12.875314+00:00
+PROJECT_ROOT=artifacts/week08/assembly
+$ python -m pytest -q -s -p no:cacheprovider tests/test_application_stages.py
+..Catalog over HTTP: case_subject, forget, open_case, recall, remember
+Authorized cross-server recall returned 'Use the blue desk'. Anonymous and foreign recall were denied. Owner deletion was visible on both servers.
+.
+3 passed in 7.73s
+
+exit=0  elapsed=10.905s  trace_count=7->7  expected_delta=0  trace_check=True

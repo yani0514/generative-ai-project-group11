@@ -1,0 +1,459 @@
+python -m app.run --batch
+[12/01/26 20:10:47] INFO     HTTP Request: POST                 _client.py:1085
+                             http://127.0.0.1:11434/v1/chat/com                
+                             pletions "HTTP/1.1 200 OK"                        
+                 pydantic-ai v2.66.0 • Python 3.13.2
+
+      / \        agent: planner • model: ollama:qwen2.5:7b
+     /   \         output: NativeOutput(outputs=<class 'app.agents… • tools: 0 • capabilities: 0
+   /___.___\
+  /    |    \    observability: off — see every model and tool call live, with cost
+/      |      \    set it up free with Pydantic Logfire: uvx logfire-cli wizard --task pydantic-ai
+`---.._|_..---'    or use any OpenTelemetry backend: https://pydantic.dev/docs/ai/logfire/#otel
+
+                 goes away once observability is on — or PYDANTIC_AI_NO_BANNER=1
+[12/01/26 20:11:00] INFO     HTTP Request: POST                 _client.py:1923
+                             http://127.0.0.1:11434/v1/chat/com                
+                             pletions "HTTP/1.1 200 OK"                        
+[12/01/26 20:11:11] INFO     HTTP Request: POST                 _client.py:1085
+                             http://127.0.0.1:11434/v1/chat/com                
+                             pletions "HTTP/1.1 200 OK"                        
+[12/01/26 20:11:14] INFO     HTTP Request: POST                 _client.py:1085
+                             http://127.0.0.1:11434/v1/chat/com                
+                             pletions "HTTP/1.1 200 OK"                        
+[12/01/26 20:11:15] INFO     HTTP Request: POST                 _client.py:1085
+                             http://127.0.0.1:11434/v1/chat/com                
+                             pletions "HTTP/1.1 200 OK"                        
+[12/01/26 20:11:18] INFO     HTTP Request: POST                 _client.py:1085
+                             http://127.0.0.1:11434/v1/chat/com                
+                             pletions "HTTP/1.1 200 OK"                        
+[12/01/26 20:11:19] INFO     HTTP Request: POST                 _client.py:1085
+                             http://127.0.0.1:11434/v1/chat/com                
+                             pletions "HTTP/1.1 200 OK"                        
+[12/01/26 20:11:20] INFO     HTTP Request: POST                 _client.py:1085
+                             http://127.0.0.1:11434/v1/chat/com                
+                             pletions "HTTP/1.1 200 OK"                        
+[12/01/26 20:11:22] INFO     HTTP Request: POST                 _client.py:1085
+                             http://127.0.0.1:11434/v1/chat/com                
+                             pletions "HTTP/1.1 200 OK"                        
+[12/01/26 20:11:24] INFO     HTTP Request: POST                 _client.py:1085
+                             http://127.0.0.1:11434/v1/chat/com                
+                             pletions "HTTP/1.1 200 OK"                        
+[12/01/26 20:11:25] INFO     HTTP Request: POST                 _client.py:1085
+                             http://127.0.0.1:11434/v1/chat/com                
+                             pletions "HTTP/1.1 200 OK"                        
+[12/01/26 20:11:38] INFO     HTTP Request: POST                 _client.py:1923
+                             http://127.0.0.1:11434/v1/chat/com                
+                             pletions "HTTP/1.1 200 OK"                        
+[12/01/26 20:11:41] INFO     HTTP Request: POST                 _client.py:1085
+                             http://127.0.0.1:11434/v1/chat/com                
+                             pletions "HTTP/1.1 200 OK"                        
+[12/01/26 20:11:54] INFO     HTTP Request: POST                 _client.py:1085
+                             http://127.0.0.1:11434/v1/chat/com                
+                             pletions "HTTP/1.1 200 OK"                        
+[12/01/26 20:11:56] INFO     HTTP Request: POST                 _client.py:1085
+                             http://127.0.0.1:11434/v1/chat/com                
+                             pletions "HTTP/1.1 200 OK"                        
+[12/01/26 20:11:59] INFO     HTTP Request: POST                 _client.py:1085
+                             http://127.0.0.1:11434/v1/chat/com                
+                             pletions "HTTP/1.1 200 OK"                        
+[12/01/26 20:12:00] INFO     HTTP Request: POST                 _client.py:1085
+                             http://127.0.0.1:11434/v1/chat/com                
+                             pletions "HTTP/1.1 200 OK"                        
+[12/01/26 20:12:02] INFO     HTTP Request: POST                 _client.py:1085
+                             http://127.0.0.1:11434/v1/chat/com                
+                             pletions "HTTP/1.1 200 OK"                        
+[12/01/26 20:12:14] INFO     HTTP Request: POST                 _client.py:1923
+                             http://127.0.0.1:11434/v1/chat/com                
+                             pletions "HTTP/1.1 200 OK"                        
+[12/01/26 20:12:21] INFO     HTTP Request: POST                 _client.py:1085
+                             http://127.0.0.1:11434/v1/chat/com                
+                             pletions "HTTP/1.1 200 OK"                        
+[12/01/26 20:12:33] INFO     HTTP Request: POST                 _client.py:1085
+                             http://127.0.0.1:11434/v1/chat/com                
+                             pletions "HTTP/1.1 200 OK"                        
+[12/01/26 20:12:35] INFO     HTTP Request: POST                 _client.py:1085
+                             http://127.0.0.1:11434/v1/chat/com                
+                             pletions "HTTP/1.1 200 OK"                        
+[12/01/26 20:12:36] INFO     HTTP Request: POST                 _client.py:1085
+                             http://127.0.0.1:11434/v1/chat/com                
+                             pletions "HTTP/1.1 200 OK"                        
+[12/01/26 20:12:37] INFO     HTTP Request: POST                 _client.py:1085
+                             http://127.0.0.1:11434/v1/chat/com                
+                             pletions "HTTP/1.1 200 OK"                        
+[12/01/26 20:12:39] INFO     HTTP Request: POST                 _client.py:1085
+                             http://127.0.0.1:11434/v1/chat/com                
+                             pletions "HTTP/1.1 200 OK"                        
+[12/01/26 20:12:41] INFO     HTTP Request: POST                 _client.py:1085
+                             http://127.0.0.1:11434/v1/chat/com                
+                             pletions "HTTP/1.1 200 OK"                        
+[12/01/26 20:12:43] INFO     HTTP Request: POST                 _client.py:1085
+                             http://127.0.0.1:11434/v1/chat/com                
+                             pletions "HTTP/1.1 200 OK"                        
+[12/01/26 20:12:44] INFO     HTTP Request: POST                 _client.py:1085
+                             http://127.0.0.1:11434/v1/chat/com                
+                             pletions "HTTP/1.1 200 OK"                        
+[12/01/26 20:12:46] INFO     HTTP Request: POST                 _client.py:1085
+                             http://127.0.0.1:11434/v1/chat/com                
+                             pletions "HTTP/1.1 200 OK"                        
+[12/01/26 20:12:47] INFO     HTTP Request: POST                 _client.py:1085
+                             http://127.0.0.1:11434/v1/chat/com                
+                             pletions "HTTP/1.1 200 OK"                        
+[12/01/26 20:12:48] INFO     HTTP Request: POST                 _client.py:1085
+                             http://127.0.0.1:11434/v1/chat/com                
+                             pletions "HTTP/1.1 200 OK"                        
+[12/01/26 20:12:50] INFO     HTTP Request: POST                 _client.py:1085
+                             http://127.0.0.1:11434/v1/chat/com                
+                             pletions "HTTP/1.1 200 OK"                        
+[12/01/26 20:12:52] INFO     HTTP Request: POST                 _client.py:1085
+                             http://127.0.0.1:11434/v1/chat/com                
+                             pletions "HTTP/1.1 200 OK"                        
+[12/01/26 20:12:53] INFO     HTTP Request: POST                 _client.py:1085
+                             http://127.0.0.1:11434/v1/chat/com                
+                             pletions "HTTP/1.1 200 OK"                        
+[12/01/26 20:12:55] INFO     HTTP Request: POST                 _client.py:1085
+                             http://127.0.0.1:11434/v1/chat/com                
+                             pletions "HTTP/1.1 200 OK"                        
+[12/01/26 20:13:06] INFO     HTTP Request: POST                 _client.py:1923
+                             http://127.0.0.1:11434/v1/chat/com                
+                             pletions "HTTP/1.1 200 OK"                        
+[12/01/26 20:13:09] INFO     HTTP Request: POST                 _client.py:1085
+                             http://127.0.0.1:11434/v1/chat/com                
+                             pletions "HTTP/1.1 200 OK"                        
+[12/01/26 20:13:13] INFO     HTTP Request: POST                 _client.py:1085
+                             http://127.0.0.1:11434/v1/chat/com                
+                             pletions "HTTP/1.1 200 OK"                        
+[12/01/26 20:13:24] INFO     HTTP Request: POST                 _client.py:1085
+                             http://127.0.0.1:11434/v1/chat/com                
+                             pletions "HTTP/1.1 200 OK"                        
+[12/01/26 20:13:35] INFO     HTTP Request: POST                 _client.py:1923
+                             http://127.0.0.1:11434/v1/chat/com                
+                             pletions "HTTP/1.1 200 OK"                        
+[12/01/26 20:13:41] INFO     HTTP Request: POST                 _client.py:1085
+                             http://127.0.0.1:11434/v1/chat/com                
+                             pletions "HTTP/1.1 200 OK"                        
+[12/01/26 20:13:52] INFO     HTTP Request: POST                 _client.py:1085
+                             http://127.0.0.1:11434/v1/chat/com                
+                             pletions "HTTP/1.1 200 OK"                        
+[12/01/26 20:14:04] INFO     HTTP Request: POST                 _client.py:1923
+                             http://127.0.0.1:11434/v1/chat/com                
+                             pletions "HTTP/1.1 200 OK"                        
+[12/01/26 20:14:08] INFO     HTTP Request: POST                 _client.py:1085
+                             http://127.0.0.1:11434/v1/chat/com                
+                             pletions "HTTP/1.1 200 OK"                        
+[12/01/26 20:14:19] INFO     HTTP Request: POST                 _client.py:1085
+                             http://127.0.0.1:11434/v1/chat/com                
+                             pletions "HTTP/1.1 200 OK"                        
+[12/01/26 20:14:25] INFO     HTTP Request: POST                 _client.py:1923
+                             http://127.0.0.1:11434/v1/chat/com                
+                             pletions "HTTP/1.1 200 OK"                        
+[12/01/26 20:14:28] INFO     HTTP Request: POST                 _client.py:1085
+                             http://127.0.0.1:11434/v1/chat/com                
+                             pletions "HTTP/1.1 200 OK"                        
+[12/01/26 20:14:39] INFO     HTTP Request: POST                 _client.py:1085
+                             http://127.0.0.1:11434/v1/chat/com                
+                             pletions "HTTP/1.1 200 OK"                        
+[12/01/26 20:14:51] INFO     HTTP Request: POST                 _client.py:1923
+                             http://127.0.0.1:11434/v1/chat/com                
+                             pletions "HTTP/1.1 200 OK"                        
+[12/01/26 20:14:54] INFO     HTTP Request: POST                 _client.py:1085
+                             http://127.0.0.1:11434/v1/chat/com                
+                             pletions "HTTP/1.1 200 OK"                        
+[12/01/26 20:15:05] INFO     HTTP Request: POST                 _client.py:1085
+                             http://127.0.0.1:11434/v1/chat/com                
+                             pletions "HTTP/1.1 200 OK"                        
+[12/01/26 20:15:07] INFO     HTTP Request: POST                 _client.py:1085
+                             http://127.0.0.1:11434/v1/chat/com                
+                             pletions "HTTP/1.1 200 OK"                        
+[12/01/26 20:15:09] INFO     HTTP Request: POST                 _client.py:1085
+                             http://127.0.0.1:11434/v1/chat/com                
+                             pletions "HTTP/1.1 200 OK"                        
+[12/01/26 20:15:11] INFO     HTTP Request: POST                 _client.py:1085
+                             http://127.0.0.1:11434/v1/chat/com                
+                             pletions "HTTP/1.1 200 OK"                        
+[12/01/26 20:15:13] INFO     HTTP Request: POST                 _client.py:1085
+                             http://127.0.0.1:11434/v1/chat/com                
+                             pletions "HTTP/1.1 200 OK"                        
+[12/01/26 20:15:15] INFO     HTTP Request: POST                 _client.py:1085
+                             http://127.0.0.1:11434/v1/chat/com                
+                             pletions "HTTP/1.1 200 OK"                        
+[12/01/26 20:15:17] INFO     HTTP Request: POST                 _client.py:1085
+                             http://127.0.0.1:11434/v1/chat/com                
+                             pletions "HTTP/1.1 200 OK"                        
+[12/01/26 20:15:19] INFO     HTTP Request: POST                 _client.py:1085
+                             http://127.0.0.1:11434/v1/chat/com                
+                             pletions "HTTP/1.1 200 OK"                        
+[12/01/26 20:15:21] INFO     HTTP Request: POST                 _client.py:1085
+                             http://127.0.0.1:11434/v1/chat/com                
+                             pletions "HTTP/1.1 200 OK"                        
+[12/01/26 20:15:22] INFO     HTTP Request: POST                 _client.py:1085
+                             http://127.0.0.1:11434/v1/chat/com                
+                             pletions "HTTP/1.1 200 OK"                        
+[12/01/26 20:15:24] INFO     HTTP Request: POST                 _client.py:1085
+                             http://127.0.0.1:11434/v1/chat/com                
+                             pletions "HTTP/1.1 200 OK"                        
+[12/01/26 20:15:25] INFO     HTTP Request: POST                 _client.py:1085
+                             http://127.0.0.1:11434/v1/chat/com                
+                             pletions "HTTP/1.1 200 OK"                        
+[12/01/26 20:15:27] INFO     HTTP Request: POST                 _client.py:1085
+                             http://127.0.0.1:11434/v1/chat/com                
+                             pletions "HTTP/1.1 200 OK"                        
+[12/01/26 20:15:29] INFO     HTTP Request: POST                 _client.py:1085
+                             http://127.0.0.1:11434/v1/chat/com                
+                             pletions "HTTP/1.1 200 OK"                        
+[12/01/26 20:15:30] INFO     HTTP Request: POST                 _client.py:1085
+                             http://127.0.0.1:11434/v1/chat/com                
+                             pletions "HTTP/1.1 200 OK"                        
+[12/01/26 20:15:31] INFO     HTTP Request: POST                 _client.py:1085
+                             http://127.0.0.1:11434/v1/chat/com                
+                             pletions "HTTP/1.1 200 OK"                        
+[12/01/26 20:15:33] INFO     HTTP Request: POST                 _client.py:1085
+                             http://127.0.0.1:11434/v1/chat/com                
+                             pletions "HTTP/1.1 200 OK"                        
+[12/01/26 20:15:44] INFO     HTTP Request: POST                 _client.py:1923
+                             http://127.0.0.1:11434/v1/chat/com                
+                             pletions "HTTP/1.1 200 OK"                        
+[12/01/26 20:15:47] INFO     HTTP Request: POST                 _client.py:1085
+                             http://127.0.0.1:11434/v1/chat/com                
+                             pletions "HTTP/1.1 200 OK"                        
+[12/01/26 20:15:56] INFO     HTTP Request: POST                 _client.py:1085
+                             http://127.0.0.1:11434/v1/chat/com                
+                             pletions "HTTP/1.1 200 OK"                        
+[12/01/26 20:15:58] INFO     HTTP Request: POST                 _client.py:1085
+                             http://127.0.0.1:11434/v1/chat/com                
+                             pletions "HTTP/1.1 200 OK"                        
+[12/01/26 20:15:59] INFO     HTTP Request: POST                 _client.py:1085
+                             http://127.0.0.1:11434/v1/chat/com                
+                             pletions "HTTP/1.1 200 OK"                        
+[12/01/26 20:16:11] INFO     HTTP Request: POST                 _client.py:1923
+                             http://127.0.0.1:11434/v1/chat/com                
+                             pletions "HTTP/1.1 200 OK"                        
+[12/01/26 20:16:14] INFO     HTTP Request: POST                 _client.py:1085
+                             http://127.0.0.1:11434/v1/chat/com                
+                             pletions "HTTP/1.1 200 OK"                        
+[12/01/26 20:16:17] INFO     HTTP Request: POST                 _client.py:1085
+                             http://127.0.0.1:11434/v1/chat/com                
+                             pletions "HTTP/1.1 200 OK"                        
+[12/01/26 20:16:28] INFO     HTTP Request: POST                 _client.py:1085
+                             http://127.0.0.1:11434/v1/chat/com                
+                             pletions "HTTP/1.1 200 OK"                        
+[12/01/26 20:16:30] INFO     HTTP Request: POST                 _client.py:1085
+                             http://127.0.0.1:11434/v1/chat/com                
+                             pletions "HTTP/1.1 200 OK"                        
+[12/01/26 20:16:31] INFO     HTTP Request: POST                 _client.py:1085
+                             http://127.0.0.1:11434/v1/chat/com                
+                             pletions "HTTP/1.1 200 OK"                        
+[12/01/26 20:16:33] INFO     HTTP Request: POST                 _client.py:1085
+                             http://127.0.0.1:11434/v1/chat/com                
+                             pletions "HTTP/1.1 200 OK"                        
+[12/01/26 20:16:34] INFO     HTTP Request: POST                 _client.py:1085
+                             http://127.0.0.1:11434/v1/chat/com                
+                             pletions "HTTP/1.1 200 OK"                        
+[12/01/26 20:16:46] INFO     HTTP Request: POST                 _client.py:1923
+                             http://127.0.0.1:11434/v1/chat/com                
+                             pletions "HTTP/1.1 200 OK"                        
+[12/01/26 20:16:50] INFO     HTTP Request: POST                 _client.py:1085
+                             http://127.0.0.1:11434/v1/chat/com                
+                             pletions "HTTP/1.1 200 OK"                        
+[12/01/26 20:16:54] INFO     HTTP Request: POST                 _client.py:1085
+                             http://127.0.0.1:11434/v1/chat/com                
+                             pletions "HTTP/1.1 200 OK"                        
+[12/01/26 20:17:00] INFO     HTTP Request: POST                 _client.py:1085
+                             http://127.0.0.1:11434/v1/chat/com                
+                             pletions "HTTP/1.1 200 OK"                        
+[12/01/26 20:17:01] INFO     HTTP Request: POST                 _client.py:1085
+                             http://127.0.0.1:11434/v1/chat/com                
+                             pletions "HTTP/1.1 200 OK"                        
+[12/01/26 20:17:02] INFO     HTTP Request: POST                 _client.py:1085
+                             http://127.0.0.1:11434/v1/chat/com                
+                             pletions "HTTP/1.1 200 OK"                        
+[12/01/26 20:17:14] INFO     HTTP Request: POST                 _client.py:1923
+                             http://127.0.0.1:11434/v1/chat/com                
+                             pletions "HTTP/1.1 200 OK"                        
+[12/01/26 20:17:20] INFO     HTTP Request: POST                 _client.py:1085
+                             http://127.0.0.1:11434/v1/chat/com                
+                             pletions "HTTP/1.1 200 OK"                        
+[12/01/26 20:17:31] INFO     HTTP Request: POST                 _client.py:1085
+                             http://127.0.0.1:11434/v1/chat/com                
+                             pletions "HTTP/1.1 200 OK"                        
+[12/01/26 20:18:41] INFO     HTTP Request: POST                 _client.py:1085
+                             http://127.0.0.1:11434/v1/chat/com                
+                             pletions "HTTP/1.1 200 OK"                        
+[12/01/26 20:18:55] INFO     HTTP Request: POST                 _client.py:1923
+                             http://127.0.0.1:11434/v1/chat/com                
+                             pletions "HTTP/1.1 200 OK"                        
+[12/01/26 20:18:57] INFO     HTTP Request: POST                 _client.py:1085
+                             http://127.0.0.1:11434/v1/chat/com                
+                             pletions "HTTP/1.1 200 OK"                        
+[12/01/26 20:19:01] INFO     HTTP Request: POST                 _client.py:1085
+                             http://127.0.0.1:11434/v1/chat/com                
+                             pletions "HTTP/1.1 200 OK"                        
+[12/01/26 20:19:12] INFO     HTTP Request: POST                 _client.py:1085
+                             http://127.0.0.1:11434/v1/chat/com                
+                             pletions "HTTP/1.1 200 OK"                        
+[12/01/26 20:19:24] INFO     HTTP Request: POST                 _client.py:1923
+                             http://127.0.0.1:11434/v1/chat/com                
+                             pletions "HTTP/1.1 200 OK"                        
+[12/01/26 20:19:26] INFO     HTTP Request: POST                 _client.py:1085
+                             http://127.0.0.1:11434/v1/chat/com                
+                             pletions "HTTP/1.1 200 OK"                        
+[12/01/26 20:19:32] INFO     HTTP Request: POST                 _client.py:1085
+                             http://127.0.0.1:11434/v1/chat/com                
+                             pletions "HTTP/1.1 200 OK"                        
+[12/01/26 20:19:42] INFO     HTTP Request: POST                 _client.py:1085
+                             http://127.0.0.1:11434/v1/chat/com                
+                             pletions "HTTP/1.1 200 OK"                        
+[12/01/26 20:19:44] INFO     HTTP Request: POST                 _client.py:1085
+                             http://127.0.0.1:11434/v1/chat/com                
+                             pletions "HTTP/1.1 200 OK"                        
+[12/01/26 20:19:45] INFO     HTTP Request: POST                 _client.py:1085
+                             http://127.0.0.1:11434/v1/chat/com                
+                             pletions "HTTP/1.1 200 OK"                        
+[12/01/26 20:19:58] INFO     HTTP Request: POST                 _client.py:1923
+                             http://127.0.0.1:11434/v1/chat/com                
+                             pletions "HTTP/1.1 200 OK"                        
+[12/01/26 20:20:08] INFO     HTTP Request: POST                 _client.py:1085
+                             http://127.0.0.1:11434/v1/chat/com                
+                             pletions "HTTP/1.1 200 OK"                        
+[12/01/26 20:20:20] INFO     HTTP Request: POST                 _client.py:1923
+                             http://127.0.0.1:11434/v1/chat/com                
+                             pletions "HTTP/1.1 200 OK"                        
+[12/01/26 20:20:22] INFO     HTTP Request: POST                 _client.py:1085
+                             http://127.0.0.1:11434/v1/chat/com                
+                             pletions "HTTP/1.1 200 OK"                        
+[12/01/26 20:20:24] INFO     HTTP Request: POST                 _client.py:1085
+                             http://127.0.0.1:11434/v1/chat/com                
+                             pletions "HTTP/1.1 200 OK"                        
+[12/01/26 20:20:35] INFO     HTTP Request: POST                 _client.py:1085
+                             http://127.0.0.1:11434/v1/chat/com                
+                             pletions "HTTP/1.1 200 OK"                        
+[12/01/26 20:20:46] INFO     HTTP Request: POST                 _client.py:1923
+                             http://127.0.0.1:11434/v1/chat/com                
+                             pletions "HTTP/1.1 200 OK"                        
+[12/01/26 20:20:48] INFO     HTTP Request: POST                 _client.py:1085
+                             http://127.0.0.1:11434/v1/chat/com                
+                             pletions "HTTP/1.1 200 OK"                        
+[12/01/26 20:20:49] INFO     HTTP Request: POST                 _client.py:1085
+                             http://127.0.0.1:11434/v1/chat/com                
+                             pletions "HTTP/1.1 200 OK"                        
+[12/01/26 20:21:00] INFO     HTTP Request: POST                 _client.py:1085
+                             http://127.0.0.1:11434/v1/chat/com                
+                             pletions "HTTP/1.1 200 OK"                        
+[12/01/26 20:21:07] INFO     HTTP Request: POST                 _client.py:1923
+                             http://127.0.0.1:11434/v1/chat/com                
+                             pletions "HTTP/1.1 200 OK"                        
+[12/01/26 20:21:10] INFO     HTTP Request: POST                 _client.py:1085
+                             http://127.0.0.1:11434/v1/chat/com                
+                             pletions "HTTP/1.1 200 OK"                        
+[12/01/26 20:21:13] INFO     HTTP Request: POST                 _client.py:1085
+                             http://127.0.0.1:11434/v1/chat/com                
+                             pletions "HTTP/1.1 200 OK"                        
+[12/01/26 20:21:24] INFO     HTTP Request: POST                 _client.py:1085
+                             http://127.0.0.1:11434/v1/chat/com                
+                             pletions "HTTP/1.1 200 OK"                        
+[12/01/26 20:21:37] INFO     HTTP Request: POST                 _client.py:1923
+                             http://127.0.0.1:11434/v1/chat/com                
+                             pletions "HTTP/1.1 200 OK"                        
+[12/01/26 20:21:51] INFO     HTTP Request: POST                 _client.py:1085
+                             http://127.0.0.1:11434/v1/chat/com                
+                             pletions "HTTP/1.1 200 OK"                        
+[12/01/26 20:22:01] INFO     HTTP Request: POST                 _client.py:1085
+                             http://127.0.0.1:11434/v1/chat/com                
+                             pletions "HTTP/1.1 200 OK"                        
+[12/01/26 20:22:13] INFO     HTTP Request: POST                 _client.py:1923
+                             http://127.0.0.1:11434/v1/chat/com                
+                             pletions "HTTP/1.1 200 OK"                        
+[12/01/26 20:22:17] INFO     HTTP Request: POST                 _client.py:1085
+                             http://127.0.0.1:11434/v1/chat/com                
+                             pletions "HTTP/1.1 200 OK"                        
+[12/01/26 20:22:23] INFO     HTTP Request: POST                 _client.py:1085
+                             http://127.0.0.1:11434/v1/chat/com                
+                             pletions "HTTP/1.1 200 OK"                        
+[12/01/26 20:22:35] INFO     HTTP Request: POST                 _client.py:1923
+                             http://127.0.0.1:11434/v1/chat/com                
+                             pletions "HTTP/1.1 200 OK"                        
+[12/01/26 20:22:39] INFO     HTTP Request: POST                 _client.py:1085
+                             http://127.0.0.1:11434/v1/chat/com                
+                             pletions "HTTP/1.1 200 OK"                        
+[12/01/26 20:22:49] INFO     HTTP Request: POST                 _client.py:1085
+                             http://127.0.0.1:11434/v1/chat/com                
+                             pletions "HTTP/1.1 200 OK"                        
+[12/01/26 20:22:50] INFO     HTTP Request: POST                 _client.py:1085
+                             http://127.0.0.1:11434/v1/chat/com                
+                             pletions "HTTP/1.1 200 OK"                        
+[12/01/26 20:22:51] INFO     HTTP Request: POST                 _client.py:1085
+                             http://127.0.0.1:11434/v1/chat/com                
+                             pletions "HTTP/1.1 200 OK"                        
+[12/01/26 20:23:03] INFO     HTTP Request: POST                 _client.py:1923
+                             http://127.0.0.1:11434/v1/chat/com                
+                             pletions "HTTP/1.1 200 OK"                        
+[12/01/26 20:23:05] INFO     HTTP Request: POST                 _client.py:1085
+                             http://127.0.0.1:11434/v1/chat/com                
+                             pletions "HTTP/1.1 200 OK"                        
+[12/01/26 20:23:15] INFO     HTTP Request: POST                 _client.py:1085
+                             http://127.0.0.1:11434/v1/chat/com                
+                             pletions "HTTP/1.1 200 OK"                        
+[12/01/26 20:23:27] INFO     HTTP Request: POST                 _client.py:1923
+                             http://127.0.0.1:11434/v1/chat/com                
+                             pletions "HTTP/1.1 200 OK"                        
+[12/01/26 20:23:32] INFO     HTTP Request: POST                 _client.py:1085
+                             http://127.0.0.1:11434/v1/chat/com                
+                             pletions "HTTP/1.1 200 OK"                        
+[12/01/26 20:23:37] INFO     HTTP Request: POST                 _client.py:1085
+                             http://127.0.0.1:11434/v1/chat/com                
+                             pletions "HTTP/1.1 200 OK"                        
+[12/01/26 20:23:50] INFO     HTTP Request: POST                 _client.py:1923
+                             http://127.0.0.1:11434/v1/chat/com                
+                             pletions "HTTP/1.1 200 OK"                        
+[12/01/26 20:23:52] INFO     HTTP Request: POST                 _client.py:1085
+                             http://127.0.0.1:11434/v1/chat/com                
+                             pletions "HTTP/1.1 200 OK"                        
+[12/01/26 20:23:56] INFO     HTTP Request: POST                 _client.py:1085
+                             http://127.0.0.1:11434/v1/chat/com                
+                             pletions "HTTP/1.1 200 OK"                        
+[12/01/26 20:24:07] INFO     HTTP Request: POST                 _client.py:1085
+                             http://127.0.0.1:11434/v1/chat/com                
+                             pletions "HTTP/1.1 200 OK"                        
+[12/01/26 20:24:18] INFO     HTTP Request: POST                 _client.py:1923
+                             http://127.0.0.1:11434/v1/chat/com                
+                             pletions "HTTP/1.1 200 OK"                        
+[12/01/26 20:24:20] INFO     HTTP Request: POST                 _client.py:1085
+                             http://127.0.0.1:11434/v1/chat/com                
+                             pletions "HTTP/1.1 200 OK"                        
+[12/01/26 20:24:21] INFO     HTTP Request: POST                 _client.py:1085
+                             http://127.0.0.1:11434/v1/chat/com                
+                             pletions "HTTP/1.1 200 OK"                        
+[12/01/26 20:24:32] INFO     HTTP Request: POST                 _client.py:1085
+                             http://127.0.0.1:11434/v1/chat/com                
+                             pletions "HTTP/1.1 200 OK"                        
+[12/01/26 20:24:44] INFO     HTTP Request: POST                 _client.py:1923
+                             http://127.0.0.1:11434/v1/chat/com                
+                             pletions "HTTP/1.1 200 OK"                        
+[12/01/26 20:24:48] INFO     HTTP Request: POST                 _client.py:1085
+                             http://127.0.0.1:11434/v1/chat/com                
+                             pletions "HTTP/1.1 200 OK"                        
+[12/01/26 20:24:58] INFO     HTTP Request: POST                 _client.py:1085
+                             http://127.0.0.1:11434/v1/chat/com                
+                             pletions "HTTP/1.1 200 OK"                        
+[12/01/26 20:25:10] INFO     HTTP Request: POST                 _client.py:1923
+                             http://127.0.0.1:11434/v1/chat/com                
+                             pletions "HTTP/1.1 200 OK"                        
+[12/01/26 20:25:13] INFO     HTTP Request: POST                 _client.py:1085
+                             http://127.0.0.1:11434/v1/chat/com                
+                             pletions "HTTP/1.1 200 OK"                        
+[12/01/26 20:25:24] INFO     HTTP Request: POST                 _client.py:1085
+                             http://127.0.0.1:11434/v1/chat/com                
+                             pletions "HTTP/1.1 200 OK"                        
+[12/01/26 20:25:35] INFO     HTTP Request: POST                 _client.py:1923
+                             http://127.0.0.1:11434/v1/chat/com                
+                             pletions "HTTP/1.1 200 OK"                        
+[12/01/26 20:25:38] INFO     HTTP Request: POST                 _client.py:1085
+                             http://127.0.0.1:11434/v1/chat/com                
+                             pletions "HTTP/1.1 200 OK"                        
+gold set: 58 cases, own, run 1 time(s), unattended
+
+blocked 10  degraded 1  ok 40  refused 7
+stubs: vision, checks
+58 traces appended to artifacts/traces.jsonl
+
+exit=0 wall_seconds=905.346

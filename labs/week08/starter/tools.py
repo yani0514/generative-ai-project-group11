@@ -11,7 +11,10 @@ harness gets to break it.
 
 from __future__ import annotations
 
-from faults import FaultPlan
+if __package__:
+    from .faults import FaultPlan
+else:
+    from faults import FaultPlan
 
 CASES = {
     "RB-2026-0042": {"subject": "A. Muller", "topic": "parking vignette"},

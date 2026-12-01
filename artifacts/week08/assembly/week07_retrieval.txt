@@ -1,0 +1,55 @@
+2026-12-01T19:02:25.393722+00:00
+PROJECT_ROOT=artifacts/week08/assembly
+$ python -m app.run --subject "A. Muller" "When is my bin collected?"
+[12/01/26 20:02:41] INFO     HTTP Request: POST                 _client.py:1085
+                             http://127.0.0.1:11434/v1/chat/com                
+                             pletions "HTTP/1.1 200 OK"                        
+                 pydantic-ai v2.66.0 • Python 3.13.2
+
+      / \        agent: planner • model: ollama:qwen2.5:7b
+     /   \         output: NativeOutput(outputs=<class 'app.agents… • tools: 0 • capabilities: 0
+   /___.___\
+  /    |    \    observability: off — see every model and tool call live, with cost
+/      |      \    set it up free with Pydantic Logfire: uvx logfire-cli wizard --task pydantic-ai
+`---.._|_..---'    or use any OpenTelemetry backend: https://pydantic.dev/docs/ai/logfire/#otel
+
+                 goes away once observability is on — or PYDANTIC_AI_NO_BANNER=1
+[12/01/26 20:02:44] INFO     HTTP Request: POST                 _client.py:1923
+                             http://127.0.0.1:11434/v1/chat/com                
+                             pletions "HTTP/1.1 200 OK"                        
+[12/01/26 20:02:46] INFO     HTTP Request: POST                 _client.py:1085
+                             http://127.0.0.1:11434/v1/chat/com                
+                             pletions "HTTP/1.1 200 OK"                        
+stage    week   status
+extract     2   built
+route       3   built
+agent       4   built
+plan        5   built (planner active, reviewer disabled)
+memory      6   built
+mcp         6   built
+retry       8   STUB, pass-through: one attempt, no fallback, errors propagate
+gate        8   STUB, refuses: rejects every submission, nothing is submitted
+vision      9   STUB, refuses: reads nothing from the image
+checks      9   STUB, fires: no checks exist, so nothing passes
+
+   0 ok       retrieval memory.search                 4226.8 ms   hits 3
+     memory.search (public synthetic corpus) hits=5
+     [RB-DECHETS] Bins issued to each household
+     [RB-DECHETS] Collection calendar
+     [RB-DECHETS] Green waste
+     [RB-DECHETS] Bulky waste on request
+     [RB-HIVER] Grit bins
+   1 ok       model     router.classify               7405.0 ms
+   2 ok       check     router.apply_policy              0.0 ms
+   3 ok       model     agents.make_plan              2965.7 ms
+   4 ok       model     agent.run_task                1774.2 ms
+   5 ok       check     agents.review                    0.0 ms
+
+The grey bin is collected every second Tuesday. The blue bin is collected on the first Thursday of the month. The brown bin is collected every Monday between April and October, and every second Monday between November and March. The green bin is collected on the third Wednesday of the month from March to November inclusive.
+
+outcome  ok
+case     adhoc-4627e8c5df   week 6   model qwen2.5:7b+qwen3:4b-instruct
+trace    3a843b6aa39c, appended to artifacts/traces.jsonl
+
+exit=0  elapsed=21.160s  trace_count=5->6  expected_delta=1  trace_check=True
+Recorded trace steps: [{"name": "memory.search", "detail": {"stub": false, "week": 6, "public_preview": ["[RB-DECHETS] Bins issued to each household", "[RB-DECHETS] Collection calendar", "[RB-DECHETS] Green waste", "[RB-DECHETS] Bulky waste on request", "[RB-HIVER] Grit bins"], "hits": 3, "tries": 1, "outcome": "ok"}}, {"name": "router.classify", "detail": {"stub": false, "week": 3}}, {"name": "router.apply_policy", "detail": {"stub": false, "week": 3, "route": "info", "policy_fired": null}}, {"name": "agents.make_plan", "detail": {"stub": false, "week": 5, "steps": 2, "plan_ok": true, "problems": [], "planned_steps": ["search_services", "answer"]}}, {"name": "agent.run_task", "detail": {"stub": false, "week": 4, "tries": 1, "outcome": "ok", "steps": 1, "tool_calls": [], "cap_fired": null, "tool_errors": 0, "saw_injection": false}}, {"name": "agents.review", "detail": {"stub": false, "week": 5, "reviewed": false, "verdict": null, "reason": null}}]

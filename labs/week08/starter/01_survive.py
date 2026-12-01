@@ -1,4 +1,4 @@
-"""Blocks 1 and 2. Break it, then survive it. TODO 6.
+"""Blocks 1 and 2. Break it, then survive it.
 
     python 01_survive.py --baseline     # no policy at all, watch it die
     python 01_survive.py                # the full fault matrix, hardened
@@ -7,25 +7,43 @@ No model is called anywhere in this file. The tools are offline and the
 faults are deterministic, so the whole block runs in about a second and the
 same seed gives the same failures every time.
 
-The written answer is at the bottom.
+Run under a fresh PROJECT_ROOT to preserve evidence from previous sweeps.
 """
 
 from __future__ import annotations
 
 import argparse
+import json
+import time
+from dataclasses import asdict
+from uuid import uuid4
 
-from faults import FAULTS, ContractDrift, FaultPlan
-from retry import StepPolicy, call_with_policy
+from faults import FAULTS, FaultPlan
+from retry import Attempt, StepPolicy, StepResult, call_with_policy
 
 import tools
-from graph import validate_fee
+from graph import draft, fee_update, initial, search_update, validate_fee, validate_passages
 
-from project.trace import TraceRecorder, local_conditions, write_json
+from project.trace import TraceRecorder, local_conditions, repo_root
 
 NO_POLICY = StepPolicy(attempts=1, base_delay=0.0, jitter=False,
                        on_exhausted="escalate")
 HARDENED = StepPolicy(attempts=3, base_delay=0.02, jitter=True,
                       max_elapsed=3.0, on_exhausted="degrade")
+
+
+def observe_once(fn, *args, **_policy_options) -> StepResult:
+    """Measure the unhandled tool exactly once so the next fault can run."""
+    started = time.monotonic()
+    try:
+        value = fn(*args)
+    except Exception as exc:
+        result = StepResult(attempts=[Attempt(1, type(exc).__name__)],
+                            outcome="escalated")
+    else:
+        result = StepResult(value=value, attempts=[Attempt(1, None)], ok=True)
+    result.elapsed = result.attempts[0].elapsed = time.monotonic() - started
+    return result
 
 
 def run_one(kind: str, hardened: bool) -> dict:
@@ -36,22 +54,41 @@ def run_one(kind: str, hardened: bool) -> dict:
     rec = TraceRecorder(
         week=8, case_id=f"{kind}-{'hardened' if hardened else 'baseline'}",
         conditions=local_conditions("none (offline tools)", temperature=0.0,
-                                    fault=kind, policy=policy.attempts),
+                                    fault=kind, seed=plan.seed, policy=asdict(policy)),
         user_input=f"fault={kind}")
 
+    call = call_with_policy if hardened else observe_once
     with rec.step("tool", "search") as span:
-        search = call_with_policy(
+        started = time.monotonic()
+        search = call(
             tools.search, plan, "parking vignette", policy=policy,
-            fallback=tools.keyword_fallback if hardened else None)
+            fallback=tools.keyword_fallback if hardened else None,
+            validate=validate_passages if hardened else None)
+        search_elapsed = time.monotonic() - started
         span.ok = search.ok
-        span.detail(tries=search.tries, outcome=search.outcome)
+        span.detail(tries=search.tries, outcome=search.outcome,
+                    attempts=[asdict(a) for a in search.attempts],
+                    used_fallback=search.used_fallback)
 
     with rec.step("tool", "fees") as span:
-        fee = call_with_policy(
+        started = time.monotonic()
+        fee = call(
             tools.fees, plan, "parking vignette", policy=policy,
             validate=validate_fee if hardened else None)
+        fees_elapsed = time.monotonic() - started
         span.ok = fee.ok
-        span.detail(tries=fee.tries, outcome=fee.outcome)
+        span.detail(tries=fee.tries, outcome=fee.outcome,
+                    attempts=[asdict(a) for a in fee.attempts],
+                    used_fallback=fee.used_fallback)
+
+    answer = None  # The original matrix returns no natural-language output.
+    if hardened:
+        state = initial("RB-2026-0042", "parking vignette")
+        for update in (search_update(search), fee_update(fee)):
+            state["missing"].extend(update.pop("missing", []))
+            state["events"].extend(update.pop("events", []))
+            state.update(update)
+        answer = draft(state)["draft"]
 
     # Classify the OUTCOME, not merely whether something came back.
     #
@@ -71,7 +108,7 @@ def run_one(kind: str, hardened: bool) -> dict:
     else:
         verdict = "degraded"         # partial, and it names what is missing
 
-    rec.finish(output=None,
+    rec.finish(output=answer,
                outcome={"correct": "ok", "WRONG": "error",
                         "degraded": "degraded", "failed": "error"}[verdict],
                fault=kind, hardened=hardened, verdict=verdict)
@@ -79,7 +116,28 @@ def run_one(kind: str, hardened: bool) -> dict:
     return {"fault": kind, "hardened": hardened,
             "search_tries": search.tries, "search_outcome": search.outcome,
             "fees_tries": fee.tries, "fees_outcome": fee.outcome,
+            "seed": plan.seed, "fired": plan.fired, "answer": answer,
+            "search": asdict(search), "search_elapsed_s": search_elapsed,
+            "fees": asdict(fee), "fees_elapsed_s": fees_elapsed,
             "verdict": verdict}
+
+
+def save_matrix(label, payload):
+    """Keep the original handover name and give subsequent runs their own files."""
+    directory = repo_root() / "artifacts"
+    directory.mkdir(parents=True, exist_ok=True)
+    target = directory / f"week08_faults_{label}.json"
+    try:
+        stream = target.open("x", encoding="utf-8")
+    except FileExistsError:
+        copies = directory / "week08" / "reproductions"
+        copies.mkdir(parents=True, exist_ok=True)
+        target = copies / f"{label}_{uuid4().hex}.json"
+        stream = target.open("x", encoding="utf-8")
+    with stream:
+        json.dump(payload, stream, indent=2, ensure_ascii=False)
+        stream.write("\n")
+    return target
 
 
 def main() -> int:
@@ -108,9 +166,10 @@ def main() -> int:
           f"failed {tally['failed']}  (out of {len(rows)})")
     print("  The number that matters is WRONG: an answer that is confidently")
     print("  incorrect is worse than one that admits it is incomplete.")
-    write_json(f"artifacts/week08_faults_"
-               f"{'hardened' if hardened else 'baseline'}.json",
-               {"rows": rows})
+    path = save_matrix("hardened" if hardened else "baseline",
+                       {"seed": 42, "policy": asdict(HARDENED if hardened else NO_POLICY),
+                        "rows": rows, "tally": tally})
+    print(f"  Matrix saved to {path}")
     return 0
 
 

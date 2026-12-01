@@ -7,15 +7,25 @@ confidence.
 
 from __future__ import annotations
 
+import json
+import math
+from dataclasses import asdict
 from typing import Annotated, TypedDict
 
-from faults import ContractDrift, FaultPlan
 from langgraph.checkpoint.sqlite import SqliteSaver
 from langgraph.graph import END, START, StateGraph
-from langgraph.types import Command, interrupt
-from retry import StepPolicy, call_with_policy
+from langgraph.types import interrupt
 
-import tools
+from app import approval
+
+if __package__:
+    from . import tools
+    from .faults import ContractDrift, FaultPlan
+    from .retry import StepPolicy, StepResult, call_with_policy
+else:
+    import tools
+    from faults import ContractDrift, FaultPlan
+    from retry import StepPolicy, StepResult, call_with_policy
 
 
 def append(a: list, b: list) -> list:
@@ -30,6 +40,8 @@ class CaseState(TypedDict):
     draft: str
     submitted: bool
     decision: str
+    expires: float
+    approval_record: dict
     degraded: bool
     missing: Annotated[list[str], append]
     events: Annotated[list[str], append]
@@ -43,60 +55,84 @@ FEES_POLICY = StepPolicy(attempts=3, base_delay=0.05, jitter=True,
 
 
 def validate_fee(value) -> None:
-    """TODO 4. Where contract drift is caught.
+    if not isinstance(value, dict):
+        raise ContractDrift("expected a fee object")
+    amount = value.get("fee_eur")
+    period = value.get("period")
+    if (type(amount) not in (int, float) or amount < 0
+            or (isinstance(amount, float) and not math.isfinite(amount))
+            or not isinstance(period, str) or not period.strip()):
+        raise ContractDrift("expected a nonnegative finite fee_eur and a period")
 
-    Drift is the fault no retry fixes, because the call succeeded. The only
-    thing that catches it is a check on the SHAPE of what came back, run on
-    the success path. If you have no validation, a renamed field flows all
-    the way to the answer and the run reports success.
-    """
-    raise NotImplementedError("TODO 4: validate the fee contract")
+
+def validate_passages(value) -> None:
+    if not isinstance(value, list) or not all(
+            isinstance(passage, str) and passage.strip() for passage in value):
+        raise ContractDrift("expected a list of nonempty handbook passages")
 
 
-# --------------------------------------------------------------------------
-# TODO 3. The nodes, each with its own policy.
-# --------------------------------------------------------------------------
+def recovery_event(step: str, result: StepResult) -> str:
+    # Preserve the starter's list[str] state. Store no raw response in events.
+    return step + ":" + json.dumps({
+        "outcome": result.outcome, "tries": result.tries,
+        "attempts": [asdict(attempt) for attempt in result.attempts],
+        "used_fallback": result.used_fallback,
+        "fallback_error": result.fallback_error, "elapsed_s": result.elapsed,
+    }, separators=(",", ":"))
+
+
+def search_update(result: StepResult) -> dict:
+    update = {"passages": result.value if result.ok else [],
+              "events": [recovery_event("search", result)]}
+    if not result.ok:
+        update.update(degraded=True, missing=["Handbook search is unavailable."])
+    elif not result.value:
+        update.update(degraded=True, missing=["No relevant handbook evidence was found."])
+    return update
+
+
+def fee_update(result: StepResult) -> dict:
+    update = {"fee": result.value if result.ok else {},
+              "events": [recovery_event("fees", result)]}
+    if not result.ok:
+        update.update(degraded=True, missing=["A verified fee is unavailable."])
+    return update
+
 
 def gather(state: CaseState, plan: FaultPlan) -> dict:
-    """TODO 3a. Search, with retries and a fallback.
-
-    Three cases, and the middle one is the interesting one:
-
-      the call failed after everything    -> degraded, say search is down
-      the call SUCCEEDED and returned []  -> decide, and be able to defend it
-      the call succeeded with passages    -> note if the fallback was used
-
-    An empty result is not an error and it is not a success either. It is
-    the tool saying it does not cover this. Treating it as a success is how
-    a pipeline answers a question from nothing.
-
-    Record what is absent in `missing` so `draft` can say it out loud, and
-    append to `events` so the checkpoint has something to count.
-    """
-    raise NotImplementedError("TODO 3a: gather with a policy")
+    search = call_with_policy(tools.search, plan, state["topic"],
+                              policy=SEARCH_POLICY, fallback=tools.keyword_fallback,
+                              validate=validate_passages)
+    return search_update(search)
 
 
 def price(state: CaseState, plan: FaultPlan) -> dict:
-    """TODO 3b. The fee lookup, passing `validate_fee` to the policy.
-
-    This is the step contract drift hits. Without a validator the renamed
-    field flows into the answer and the run reports success.
-    """
-    raise NotImplementedError("TODO 3b: price with validation")
+    result = call_with_policy(tools.fees, plan, state["topic"],
+                              policy=FEES_POLICY, validate=validate_fee)
+    return fee_update(result)
 
 
 def draft(state: CaseState) -> dict:
-    """TODO 5. The goal predicate, and what a partial answer says.
+    parts = [f"Handbook evidence: {passage}" for passage in state["passages"]]
+    if state["fee"]:
+        fee = state["fee"]
+        parts.append(f"Verified fee: {fee['fee_eur']} EUR per {fee['period']}.")
+    parts.extend(dict.fromkeys(state["missing"]))
+    return {"draft": " ".join(parts), "degraded": bool(state["missing"]),
+            "expires": approval.deadline()}
 
-    A degraded answer must name what is missing IN THE TEXT THE USER READS.
-    An answer that quietly omits the fee is indistinguishable from one where
-    there was no fee, and the reader has no way to know which they got.
 
-    A degrade path that returns an empty string is technically graceful and
-    completely useless.
-    """
-    raise NotImplementedError(
-        "TODO 5: assemble the answer and name what is missing")
+def submission_arguments(value: dict) -> dict:
+    if not isinstance(value["topic"], str) or not value["topic"].strip():
+        raise ValueError("A topic is required")
+    fee = value["fee"]
+    if not isinstance(fee, dict) or set(fee) != {"fee_eur", "period"}:
+        raise ValueError("A fee amount and period are required")
+    try:
+        validate_fee(fee)
+    except ContractDrift as exc:
+        raise ValueError(str(exc)) from exc
+    return value
 
 
 def submit(state: CaseState) -> dict:
@@ -108,9 +144,9 @@ def submit(state: CaseState) -> dict:
     And the part the state will not show you: the first execution never
     returns, so its return value is discarded while whatever it did to the
     outside world is not. A write above this line happens twice and appears
-    once. `02_gate.py` demonstrates it.
+    once. The test-only side-effect probe measures those two counts.
     """
-    decision = interrupt({
+    payload = {
         "action": "submit_case",
         "case_id": state["case_id"],
         # The exact arguments, not a summary the model wrote. The model
@@ -120,22 +156,17 @@ def submit(state: CaseState) -> dict:
         "evidence": state.get("passages", []),
         "degraded": state.get("degraded", False),
         "missing": sorted(set(state.get("missing", []))),
-    })
-
-    verdict = decision.get("verdict")
-    if verdict == "approve":
-        return {"submitted": True, "decision": "approve",
-                "side_effects": [f"SUBMITTED {state['case_id']}"],
-                "events": [f"gate:approve:{decision.get('by', '?')}"]}
-    if verdict == "edit":
-        edited = decision.get("arguments", {})
-        return {"submitted": True, "decision": "edit",
-                "fee": edited.get("fee", state.get("fee", {})),
-                "side_effects": [f"SUBMITTED {state['case_id']} (edited)"],
-                "events": [f"gate:edit:{decision.get('by', '?')}"]}
-    return {"submitted": False, "decision": verdict or "reject",
-            "events": [f"gate:{verdict or 'reject'}:"
-                       f"{decision.get('by', '?')}"]}
+    }
+    response = interrupt(payload)
+    record = approval.decide(payload, response, state["expires"], submission_arguments)
+    update = {"approval_record": record, "submitted": record["submitted"],
+              "decision": record["verdict"],
+              "events": [f"gate:{record['verdict']}:{record['by']}"]}
+    if record["submitted"]:
+        arguments = record["submitted_arguments"]
+        update.update(topic=arguments["topic"], fee=arguments["fee"],
+                      side_effects=[f"SUBMITTED {state['case_id']}"])
+    return update
 
 
 def build(plan: FaultPlan, saver):
@@ -156,4 +187,5 @@ def initial(case_id: str, topic: str) -> CaseState:
     return {"case_id": case_id, "topic": topic, "passages": [], "fee": {},
             "draft": "", "submitted": False, "decision": "",
             "degraded": False, "missing": [], "events": [],
+            "expires": 0.0, "approval_record": {},
             "side_effects": []}

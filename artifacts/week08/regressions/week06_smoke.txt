@@ -1,0 +1,42 @@
+2026-12-01T19:04:11.326514+00:00
+cwd=.; PROJECT_ROOT and temp files in fresh temporary directory
+$ python labs/week06/mcp_smoke_test.py
+INFO:     Started server process [7976]
+INFO:     Waiting for application startup.
+INFO:     Started server process [22720]
+INFO:     Waiting for application startup.
+[12/01/26 20:04:13] INFO     StreamableHTTP      streamable_http_manager.py:151
+                             session manager                                   
+                             started                                           
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8932 (Press CTRL+C to quit)
+[12/01/26 20:04:13] INFO     StreamableHTTP      streamable_http_manager.py:151
+                             session manager                                   
+                             started                                           
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8931 (Press CTRL+C to quit)
+INFO:     127.0.0.1:59170 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59170 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59172 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59172 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59172 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59173 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59173 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59173 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59174 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59174 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59174 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59175 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59175 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59175 - "POST /mcp HTTP/1.1" 200 OK
+  tools on 8931: ['open_case', 'recall', 'remember']
+  handle minted on 8931: 'case-0001'
+  remember on 8932:      'ok, 1 note(s)'
+  recall on 8932:        'reported a broken heater'
+
+  [PASS] 1 server serves over streamable HTTP
+  [PASS] 2 client lists the catalog
+  [PASS] 3 a tool call changes state on disk
+  [PASS] 4 handle minted on A resolves on B
+  [PASS] 4b and still resolves back on A
+exit=0  elapsed=6.518s

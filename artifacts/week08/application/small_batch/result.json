@@ -1,0 +1,42 @@
+{
+  "command": [
+    "-m",
+    "app.run",
+    "--batch",
+    "--goldset",
+    "D:\\Yanislav\\University of Luxembourg\\Semester 5\\Generative AI\\generative-ai-project-group11\\artifacts\\week08\\application\\small_batch\\goldset.json"
+  ],
+  "exit": 0,
+  "seconds": 44.416,
+  "outcomes": {
+    "ok": 1,
+    "blocked": 2
+  },
+  "gate_verdicts": {
+    "timeout": 2
+  },
+  "trace_ids": {
+    "sm-info": "2c92bb330cb9",
+    "sm-request": "5f1c39d81c2d",
+    "sm-unsupported": "c9fe4a2b7984"
+  },
+  "routes": {
+    "info": 1,
+    "request": 2
+  },
+  "prior_records": 0,
+  "read_back": 3,
+  "unchanged_log_prefix": true,
+  "settings_keys": [
+    "evidence_k",
+    "planner_max_tokens",
+    "retrieval",
+    "reviewer",
+    "skeleton",
+    "stubbed"
+  ],
+  "models": [
+    "nomic-embed-text:latest+qwen2.5:7b+qwen3:4b-instruct",
+    "nomic-embed-text:latest+qwen3:4b-instruct"
+  ]
+}

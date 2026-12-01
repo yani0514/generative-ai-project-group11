@@ -1,0 +1,544 @@
+{
+  "seed": 42,
+  "policy": {
+    "attempts": 3,
+    "base_delay": 0.02,
+    "jitter": true,
+    "max_elapsed": 3.0,
+    "on_exhausted": "degrade"
+  },
+  "rows": [
+    {
+      "fault": "timeout",
+      "hardened": true,
+      "search_tries": 3,
+      "search_outcome": "fallback",
+      "fees_tries": 3,
+      "fees_outcome": "degraded",
+      "seed": 42,
+      "fired": [
+        "search:timeout#0",
+        "search:timeout#1",
+        "search:timeout#2",
+        "fees:timeout#0",
+        "fees:timeout#1",
+        "fees:timeout#2"
+      ],
+      "answer": "Handbook evidence: (cached) The resident parking vignette costs 60 EUR a year. A verified fee is unavailable.",
+      "search": {
+        "value": [
+          "(cached) The resident parking vignette costs 60 EUR a year."
+        ],
+        "ok": true,
+        "attempts": [
+          {
+            "n": 1,
+            "error": "ToolTimeout",
+            "slept": 0.004064299999299692,
+            "elapsed": 3.859999924316071e-05
+          },
+          {
+            "n": 2,
+            "error": "ToolTimeout",
+            "slept": 0.03257279999888851,
+            "elapsed": 2.6300000172341242e-05
+          },
+          {
+            "n": 3,
+            "error": "ToolTimeout",
+            "slept": 0.0,
+            "elapsed": 3.0899998819222674e-05
+          }
+        ],
+        "used_fallback": true,
+        "outcome": "fallback",
+        "elapsed": 0.036937100001523504,
+        "fallback_error": null,
+        "fallback_elapsed": 1.0399999155197293e-05
+      },
+      "search_elapsed_s": 0.03694069999983185,
+      "fees": {
+        "value": null,
+        "ok": false,
+        "attempts": [
+          {
+            "n": 1,
+            "error": "ToolTimeout",
+            "slept": 0.002400800000032177,
+            "elapsed": 2.519999907235615e-05
+          },
+          {
+            "n": 2,
+            "error": "ToolTimeout",
+            "slept": 0.011575900000025285,
+            "elapsed": 4.350000017439015e-05
+          },
+          {
+            "n": 3,
+            "error": "ToolTimeout",
+            "slept": 0.0,
+            "elapsed": 7.519999780924991e-05
+          }
+        ],
+        "used_fallback": false,
+        "outcome": "degraded",
+        "elapsed": 0.014344699997309363,
+        "fallback_error": null,
+        "fallback_elapsed": 0.0
+      },
+      "fees_elapsed_s": 0.014352899997902568,
+      "verdict": "degraded"
+    },
+    {
+      "fault": "rate_limit",
+      "hardened": true,
+      "search_tries": 3,
+      "search_outcome": "fallback",
+      "fees_tries": 3,
+      "fees_outcome": "degraded",
+      "seed": 42,
+      "fired": [
+        "search:rate_limit#0",
+        "search:rate_limit#1",
+        "search:rate_limit#2",
+        "fees:rate_limit#0",
+        "fees:rate_limit#1",
+        "fees:rate_limit#2"
+      ],
+      "answer": "Handbook evidence: (cached) The resident parking vignette costs 60 EUR a year. A verified fee is unavailable.",
+      "search": {
+        "value": [
+          "(cached) The resident parking vignette costs 60 EUR a year."
+        ],
+        "ok": true,
+        "attempts": [
+          {
+            "n": 1,
+            "error": "RateLimited",
+            "slept": 0.011318600001686718,
+            "elapsed": 3.070000093430281e-05
+          },
+          {
+            "n": 2,
+            "error": "RateLimited",
+            "slept": 0.011719499998434912,
+            "elapsed": 3.139999898849055e-05
+          },
+          {
+            "n": 3,
+            "error": "RateLimited",
+            "slept": 0.0,
+            "elapsed": 3.730000025825575e-05
+          }
+        ],
+        "used_fallback": true,
+        "outcome": "fallback",
+        "elapsed": 0.023351799998636125,
+        "fallback_error": null,
+        "fallback_elapsed": 8.700000762473792e-06
+      },
+      "search_elapsed_s": 0.023356199999398086,
+      "fees": {
+        "value": null,
+        "ok": false,
+        "attempts": [
+          {
+            "n": 1,
+            "error": "RateLimited",
+            "slept": 0.0010349000003770925,
+            "elapsed": 7.300001016119495e-06
+          },
+          {
+            "n": 2,
+            "error": "RateLimited",
+            "slept": 0.007475599999452243,
+            "elapsed": 1.7300000763498247e-05
+          },
+          {
+            "n": 3,
+            "error": "RateLimited",
+            "slept": 0.0,
+            "elapsed": 4.239999907440506e-05
+          }
+        ],
+        "used_fallback": false,
+        "outcome": "degraded",
+        "elapsed": 0.008727200001885649,
+        "fallback_error": null,
+        "fallback_elapsed": 0.0
+      },
+      "fees_elapsed_s": 0.008730899997317465,
+      "verdict": "degraded"
+    },
+    {
+      "fault": "server_error",
+      "hardened": true,
+      "search_tries": 3,
+      "search_outcome": "fallback",
+      "fees_tries": 3,
+      "fees_outcome": "degraded",
+      "seed": 42,
+      "fired": [
+        "search:server_error#0",
+        "search:server_error#1",
+        "search:server_error#2",
+        "fees:server_error#0",
+        "fees:server_error#1",
+        "fees:server_error#2"
+      ],
+      "answer": "Handbook evidence: (cached) The resident parking vignette costs 60 EUR a year. A verified fee is unavailable.",
+      "search": {
+        "value": [
+          "(cached) The resident parking vignette costs 60 EUR a year."
+        ],
+        "ok": true,
+        "attempts": [
+          {
+            "n": 1,
+            "error": "ServerError",
+            "slept": 0.015245499998854939,
+            "elapsed": 1.9199997041141614e-05
+          },
+          {
+            "n": 2,
+            "error": "ServerError",
+            "slept": 0.020794000000023516,
+            "elapsed": 3.949999882024713e-05
+          },
+          {
+            "n": 3,
+            "error": "ServerError",
+            "slept": 0.0,
+            "elapsed": 2.769999991869554e-05
+          }
+        ],
+        "used_fallback": true,
+        "outcome": "fallback",
+        "elapsed": 0.03629419999924721,
+        "fallback_error": null,
+        "fallback_elapsed": 4.399997123982757e-06
+      },
+      "search_elapsed_s": 0.03629689999797847,
+      "fees": {
+        "value": null,
+        "ok": false,
+        "attempts": [
+          {
+            "n": 1,
+            "error": "ServerError",
+            "slept": 0.005428000000392785,
+            "elapsed": 7.099999493220821e-06
+          },
+          {
+            "n": 2,
+            "error": "ServerError",
+            "slept": 0.031164200001512654,
+            "elapsed": 4.160000025876798e-05
+          },
+          {
+            "n": 3,
+            "error": "ServerError",
+            "slept": 0.0,
+            "elapsed": 3.5099998058285564e-05
+          }
+        ],
+        "used_fallback": false,
+        "outcome": "degraded",
+        "elapsed": 0.03684659999998985,
+        "fallback_error": null,
+        "fallback_elapsed": 0.0
+      },
+      "fees_elapsed_s": 0.03684939999948256,
+      "verdict": "degraded"
+    },
+    {
+      "fault": "malformed",
+      "hardened": true,
+      "search_tries": 1,
+      "search_outcome": "fallback",
+      "fees_tries": 1,
+      "fees_outcome": "degraded",
+      "seed": 42,
+      "fired": [
+        "search:malformed#0",
+        "fees:malformed#0"
+      ],
+      "answer": "Handbook evidence: (cached) The resident parking vignette costs 60 EUR a year. A verified fee is unavailable.",
+      "search": {
+        "value": [
+          "(cached) The resident parking vignette costs 60 EUR a year."
+        ],
+        "ok": true,
+        "attempts": [
+          {
+            "n": 1,
+            "error": "ContractDrift",
+            "slept": 0.0,
+            "elapsed": 1.8699996871873736e-05
+          }
+        ],
+        "used_fallback": true,
+        "outcome": "fallback",
+        "elapsed": 5.110000347485766e-05,
+        "fallback_error": null,
+        "fallback_elapsed": 3.0999981390777975e-06
+      },
+      "search_elapsed_s": 5.2699997468153015e-05,
+      "fees": {
+        "value": null,
+        "ok": false,
+        "attempts": [
+          {
+            "n": 1,
+            "error": "ContractDrift",
+            "slept": 0.0,
+            "elapsed": 6.70000008540228e-06
+          }
+        ],
+        "used_fallback": false,
+        "outcome": "degraded",
+        "elapsed": 1.4899997040629387e-05,
+        "fallback_error": null,
+        "fallback_elapsed": 0.0
+      },
+      "fees_elapsed_s": 1.599999814061448e-05,
+      "verdict": "degraded"
+    },
+    {
+      "fault": "empty",
+      "hardened": true,
+      "search_tries": 1,
+      "search_outcome": "ok",
+      "fees_tries": 1,
+      "fees_outcome": "degraded",
+      "seed": 42,
+      "fired": [
+        "search:empty#0",
+        "fees:empty#0"
+      ],
+      "answer": "No relevant handbook evidence was found. A verified fee is unavailable.",
+      "search": {
+        "value": [],
+        "ok": true,
+        "attempts": [
+          {
+            "n": 1,
+            "error": null,
+            "slept": 0.0,
+            "elapsed": 1.4099998224992305e-05
+          }
+        ],
+        "used_fallback": false,
+        "outcome": "ok",
+        "elapsed": 3.469999865046702e-05,
+        "fallback_error": null,
+        "fallback_elapsed": 0.0
+      },
+      "search_elapsed_s": 3.650000144261867e-05,
+      "fees": {
+        "value": null,
+        "ok": false,
+        "attempts": [
+          {
+            "n": 1,
+            "error": "ContractDrift",
+            "slept": 0.0,
+            "elapsed": 1.0200001270277426e-05
+          }
+        ],
+        "used_fallback": false,
+        "outcome": "degraded",
+        "elapsed": 1.9099999917671084e-05,
+        "fallback_error": null,
+        "fallback_elapsed": 0.0
+      },
+      "fees_elapsed_s": 2.010000025620684e-05,
+      "verdict": "failed"
+    },
+    {
+      "fault": "slow",
+      "hardened": true,
+      "search_tries": 1,
+      "search_outcome": "ok",
+      "fees_tries": 1,
+      "fees_outcome": "ok",
+      "seed": 42,
+      "fired": [
+        "search:slow#0",
+        "fees:slow#0"
+      ],
+      "answer": "Handbook evidence: The resident parking vignette costs 60 EUR a year. Verified fee: 60.0 EUR per year.",
+      "search": {
+        "value": [
+          "The resident parking vignette costs 60 EUR a year."
+        ],
+        "ok": true,
+        "attempts": [
+          {
+            "n": 1,
+            "error": null,
+            "slept": 0.0,
+            "elapsed": 0.40045420000024023
+          }
+        ],
+        "used_fallback": false,
+        "outcome": "ok",
+        "elapsed": 0.40049520000320626,
+        "fallback_error": null,
+        "fallback_elapsed": 0.0
+      },
+      "search_elapsed_s": 0.4004977000004146,
+      "fees": {
+        "value": {
+          "fee_eur": 60.0,
+          "period": "year"
+        },
+        "ok": true,
+        "attempts": [
+          {
+            "n": 1,
+            "error": null,
+            "slept": 0.0,
+            "elapsed": 0.4004464999998163
+          }
+        ],
+        "used_fallback": false,
+        "outcome": "ok",
+        "elapsed": 0.400492500000837,
+        "fallback_error": null,
+        "fallback_elapsed": 0.0
+      },
+      "fees_elapsed_s": 0.40049590000126045,
+      "verdict": "correct"
+    },
+    {
+      "fault": "drift",
+      "hardened": true,
+      "search_tries": 1,
+      "search_outcome": "ok",
+      "fees_tries": 1,
+      "fees_outcome": "degraded",
+      "seed": 42,
+      "fired": [
+        "search:drift#0",
+        "fees:drift#0"
+      ],
+      "answer": "Handbook evidence: The resident parking vignette costs 60 EUR a year. A verified fee is unavailable.",
+      "search": {
+        "value": [
+          "The resident parking vignette costs 60 EUR a year."
+        ],
+        "ok": true,
+        "attempts": [
+          {
+            "n": 1,
+            "error": null,
+            "slept": 0.0,
+            "elapsed": 2.0600000425474718e-05
+          }
+        ],
+        "used_fallback": false,
+        "outcome": "ok",
+        "elapsed": 6.200000279932283e-05,
+        "fallback_error": null,
+        "fallback_elapsed": 0.0
+      },
+      "search_elapsed_s": 6.370000119204633e-05,
+      "fees": {
+        "value": null,
+        "ok": false,
+        "attempts": [
+          {
+            "n": 1,
+            "error": "ContractDrift",
+            "slept": 0.0,
+            "elapsed": 1.049999991664663e-05
+          }
+        ],
+        "used_fallback": false,
+        "outcome": "degraded",
+        "elapsed": 1.979999797185883e-05,
+        "fallback_error": null,
+        "fallback_elapsed": 0.0
+      },
+      "fees_elapsed_s": 2.0799998310394585e-05,
+      "verdict": "degraded"
+    },
+    {
+      "fault": "flaky",
+      "hardened": true,
+      "search_tries": 2,
+      "search_outcome": "ok",
+      "fees_tries": 2,
+      "fees_outcome": "ok",
+      "seed": 42,
+      "fired": [
+        "search:flaky#0",
+        "search:flaky#1",
+        "fees:flaky#0",
+        "fees:flaky#1"
+      ],
+      "answer": "Handbook evidence: The resident parking vignette costs 60 EUR a year. Verified fee: 60.0 EUR per year.",
+      "search": {
+        "value": [
+          "The resident parking vignette costs 60 EUR a year."
+        ],
+        "ok": true,
+        "attempts": [
+          {
+            "n": 1,
+            "error": "ServerError",
+            "slept": 0.0024445999988529366,
+            "elapsed": 2.3299999156733975e-05
+          },
+          {
+            "n": 2,
+            "error": null,
+            "slept": 0.0,
+            "elapsed": 4.5000000682193786e-05
+          }
+        ],
+        "used_fallback": false,
+        "outcome": "ok",
+        "elapsed": 0.002588100000139093,
+        "fallback_error": null,
+        "fallback_elapsed": 0.0
+      },
+      "search_elapsed_s": 0.0025907000017468818,
+      "fees": {
+        "value": {
+          "fee_eur": 60.0,
+          "period": "year"
+        },
+        "ok": true,
+        "attempts": [
+          {
+            "n": 1,
+            "error": "ServerError",
+            "slept": 0.008123999999952503,
+            "elapsed": 1.4799999917158857e-05
+          },
+          {
+            "n": 2,
+            "error": null,
+            "slept": 0.0,
+            "elapsed": 2.8899998142151162e-05
+          }
+        ],
+        "used_fallback": false,
+        "outcome": "ok",
+        "elapsed": 0.008253399999375688,
+        "fallback_error": null,
+        "fallback_elapsed": 0.0
+      },
+      "fees_elapsed_s": 0.008255999997345498,
+      "verdict": "correct"
+    }
+  ],
+  "tally": {
+    "correct": 2,
+    "WRONG": 0,
+    "degraded": 5,
+    "failed": 1
+  }
+}

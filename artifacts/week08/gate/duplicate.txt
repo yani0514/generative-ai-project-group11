@@ -1,0 +1,37 @@
+Working directory: D:\Yanislav\University of Luxembourg\Semester 5\Generative AI\generative-ai-project-group11\labs\week08
+PROJECT_ROOT=C:\Users\yanis\AppData\Local\Temp\week08-duplicate-0a5gdreo
+WEEK08_APPROVAL_TIMEOUT=120
+Local synthetic demonstration; each command starts a new process and waits for exit.
+
+$ python tests/side_effect_probe.py start
+process=29364 thread=RB-2026-0042 sqlite=C:\Users\yanis\AppData\Local\Temp\week08-duplicate-0a5gdreo\artifacts\week08_runs.sqlite
+PAUSED: {"action": "submit_case", "case_id": "RB-2026-0042", "arguments": {"topic": "parking vignette", "fee": {"fee_eur": 60.0, "period": "year"}}, "evidence": ["The resident parking vignette costs 60 EUR a year."], "degraded": false, "missing": []}
+approval deadline (Unix seconds): 1796152426.8922355
+next node: ('submit',)
+side effects: []
+events: ['search:{"outcome":"ok","tries":1,"attempts":[{"n":1,"error":null,"slept":0.0,"elapsed":1.5499997971346602e-05}],"used_fallback":false,"fallback_error":null,"elapsed_s":6.969999958528206e-05}', 'fees:{"outcome":"ok","tries":1,"attempts":[{"n":1,"error":null,"slept":0.0,"elapsed":1.0299998393747956e-05}],"used_fallback":false,"fallback_error":null,"elapsed_s":6.710000161547214e-05}']
+PID=10808; exit=0; elapsed=3.177s
+External marker file after start (1 line): ['synthetic marker from process 29364']
+
+$ python tests/side_effect_probe.py resume approve
+process=38580 thread=RB-2026-0042 sqlite=C:\Users\yanis\AppData\Local\Temp\week08-duplicate-0a5gdreo\artifacts\week08_runs.sqlite
+Loaded checkpoint paused before ('submit',); draft: Handbook evidence: The resident parking vignette costs 60 EUR a year. Verified fee: 60.0 EUR per year.
+next node: ()
+side effects: ['WROTE_ABOVE_INTERRUPT', 'SUBMITTED RB-2026-0042']
+events: ['search:{"outcome":"ok","tries":1,"attempts":[{"n":1,"error":null,"slept":0.0,"elapsed":1.5499997971346602e-05}],"used_fallback":false,"fallback_error":null,"elapsed_s":6.969999958528206e-05}', 'fees:{"outcome":"ok","tries":1,"attempts":[{"n":1,"error":null,"slept":0.0,"elapsed":1.0299998393747956e-05}],"used_fallback":false,"fallback_error":null,"elapsed_s":6.710000161547214e-05}', 'gate:approve:synthetic-lab-operator']
+Saved decision: {"verdict": "approve", "by": "synthetic-lab-operator", "original_arguments": {"topic": "parking vignette", "fee": {"fee_eur": 60.0, "period": "year"}}, "final_arguments": {"topic": "parking vignette", "fee": {"fee_eur": 60.0, "period": "year"}}, "changes": {}, "submitted": true, "submitted_arguments": {"topic": "parking vignette", "fee": {"fee_eur": 60.0, "period": "year"}}, "reason": null}
+Decision record: C:\Users\yanis\AppData\Local\Temp\week08-duplicate-0a5gdreo\artifacts\week08_approval.json
+PID=37212; exit=0; elapsed=3.315s
+
+$ python tests/side_effect_probe.py status
+process=39340 thread=RB-2026-0042 sqlite=C:\Users\yanis\AppData\Local\Temp\week08-duplicate-0a5gdreo\artifacts\week08_runs.sqlite
+next node: ()
+side effects: ['WROTE_ABOVE_INTERRUPT', 'SUBMITTED RB-2026-0042']
+events: ['search:{"outcome":"ok","tries":1,"attempts":[{"n":1,"error":null,"slept":0.0,"elapsed":1.5499997971346602e-05}],"used_fallback":false,"fallback_error":null,"elapsed_s":6.969999958528206e-05}', 'fees:{"outcome":"ok","tries":1,"attempts":[{"n":1,"error":null,"slept":0.0,"elapsed":1.0299998393747956e-05}],"used_fallback":false,"fallback_error":null,"elapsed_s":6.710000161547214e-05}', 'gate:approve:synthetic-lab-operator']
+Persisted decision: {"verdict": "approve", "by": "synthetic-lab-operator", "original_arguments": {"topic": "parking vignette", "fee": {"fee_eur": 60.0, "period": "year"}}, "final_arguments": {"topic": "parking vignette", "fee": {"fee_eur": 60.0, "period": "year"}}, "changes": {}, "submitted": true, "submitted_arguments": {"topic": "parking vignette", "fee": {"fee_eur": 60.0, "period": "year"}}, "reason": null}
+PID=26176; exit=0; elapsed=3.236s
+External marker file after resume (2 lines):
+synthetic marker from process 29364
+synthetic marker from process 38580
+Saved graph-state marker count: 1. Simulated SUBMITTED count: 1.
+Third process reopened SQLite and reproduced every decision field in the JSON record.

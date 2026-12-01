@@ -711,3 +711,106 @@ I split Q05 once into an arrival-deadline question and a parking-application que
 | Keyword, split | 2 | 0 | 2.321 ms | 5 | 2,882 |
 
 These single-query timings exclude indexing and include merging for the split. Context length includes the separators between passages. After inspecting the Q04 tie, I predicted that a new question about building-permit processing time while documents are awaited would rank `RB-BATIR::Processing time` first for both retrievers. Both returned it first. This held-out check is separate from the twelve benchmark questions and the 58-case gold set. [Prediction, exact queries and raw results](artifacts/week07/stretch.json)
+
+## Week 8
+
+### Application assembly
+
+The untouched reference passed 24 tests. Its heating request ended in `refused`, with ten stubs and one valid trace. The seven intermediate application commands each wrote one trace. Before Week 8, the six built stage rows covered extraction, routing, the agent, planning, memory and MCP. Retry, approval, vision and checks were still stubs. [Reference trace](artifacts/week08/reference/traces.jsonl) · [Assembly commands and traces](artifacts/week08/assembly)
+
+| Stage | Choice and observed behavior |
+| --- | --- |
+| Extraction and routing | Week 2 zero-shot extraction retains the schema and prompt selected on cost. The Week 3 router runs as an evaluation architecture. It routed a missed bin to `request`. It also sent the bank-details **question** to `request`, where the stub gate blocked it. The earlier recommendation against shipping the classifier still stands. |
+| Tools and planning | The forced information route used Week 4’s `search_services` and returned Form R-12. Its arithmetic restrictions, token, step and stall limits remain active. Only the outer recorder writes to disk. Week 5’s flat Pydantic AI plan suggests registered tool names to the loop. The loop can depart from the plan. Architecture B disables the reviewer, and a null verdict means the answer received no review. |
+| Memory and retrieval | The application imports the existing Week 6 store. Two packaged MCP servers shared synthetic state over authenticated HTTP. Anonymous and foreign recall were denied. CLI subject labels select only public data. Week 7 dense search uses 1200/120 chunks, 768-dimensional local `nomic-embed-text` and cosine distance. A named-subject request previews up to five public headings for compatibility. Only the first three passages enter the pipeline. The bin query returned three. Private MCP recall retains Week 7’s subject-scoped keyword/semantic split. |
+
+### 1. Which errors are retryable
+
+The offline graph retries `ToolTimeout`, `RateLimited` and `ServerError`. A malformed response, an authorization denial or a renamed fee field gets one primary attempt. A second request with the same contract cannot recover a field that the upstream service has renamed. The fee validator requires a finite, nonnegative number and a nonempty period. Search validates the type of the returned passages. A configured fallback is validated too.
+
+On 1 December 2026 the lab ran offline on Windows 11 Pro, Python 3.13.2, LangGraph 1.2.25, SQLite saver 3.1.3 and SQLite 3.45.3. Seed 42 and probability 1 selected faults for both tools. Each graph dependency allowed three attempts in three seconds with a 0.05 s initial delay. The supplied matrix used 0.02 s. Full jitter samples between zero and the exponentially increasing delay. The artifacts record actual sleeps and elapsed time. The synchronous limit controls admission and rejects late results. A 400 ms blocking call overran a 20 ms budget in the regression test. [Environment](artifacts/week08/environment_smoke.txt) · [Recovery tests](labs/week08/tests/test_recovery.py)
+
+The application gives cold public retrieval 45 s and up to three attempts, with a public keyword fallback. Classification, extraction and specialist responses get two attempts in 45 s. The planner gets two in 60 s. A tool loop gets one in 90 s to avoid replaying completed work. Known local HTTP 429, 5xx, timeouts and connection failures map to the corresponding policies. Chat transport retries and planner output regeneration are disabled. Chat calls take the remaining budget up to 30 s. The shared Week 7 embedder has its own 180 s HTTP timeout. Late synchronous results are discarded, and per-stage latency includes the time actually spent. Token totals reflect returned usage; an interrupted loop can lose its partial usage. Approval and local submission are never replayed by the retry ladder.
+
+### 2. The fault matrix
+
+The untouched command raised `NotImplementedError` on its first call to the starter’s retry function. Before changing recovery or graph code, we ran the original tools through a one-call observer and retained the supplied scorer. It captured exceptions and raw returns so all eight faults could be measured. The baseline produced no resident-facing draft. [Original failure and baseline transcript](artifacts/week08/baseline.txt) · [Baseline records](artifacts/week08_faults_baseline.json) · [Hardened records and drafts](artifacts/week08_faults_hardened.json)
+
+| Configuration | Correct | WRONG | Degraded | Failed |
+| --- | ---: | ---: | ---: | ---: |
+| Baseline | 1 | 0 | 2 | 5 |
+| Hardened | 2 | 0 | 5 | 1 |
+
+| Fault | Baseline | Hardened | Hardened search / fee attempts |
+| --- | --- | --- | --- |
+| Timeout, rate limit, server error (each) | Failed | Degraded | 3 / 3. Cached passage returned, verified fee unavailable. |
+| Malformed | Degraded | Degraded | 1 / 1. Search rejected HTML and used the cache. Fee validation failed. |
+| Empty | Failed | Failed | 1 / 1. No passage or verified fee. |
+| Slow | Correct | Correct | 1 / 1. Both calls finished within the matrix budget. |
+| Drift | Degraded | Degraded | 1 / 1. The fee validator caught `amount_eur`. |
+| Flaky | Failed | Correct | 2 / 2. Both second attempts succeeded. |
+
+As in the course reference, outright failures fell from five to one. Here the flaky control also raised correct answers from one to two. The zero WRONG count measures the scorer’s wrong-number branch. In the baseline, a nonempty HTML search result counted as a passage and the drifted fee supplied no `fee_eur`. Both rows scored degraded even though no useful partial draft reached a resident.
+
+### 3. The empty result
+
+An empty list completes search on the first attempt. The graph records the missing evidence and the draft says “No relevant handbook evidence was found.” With an empty fee object it adds “A verified fee is unavailable.” A cached handbook can quote a price while the structured fee remains unverified. The application labels missing public evidence in its response, and its keyword fallback discards zero-overlap candidates.
+
+### 4. The gate
+
+Only `submit_case` needs approval. Search, pricing and drafting are read-only or reversible. The interruption shows the case ID, action, exact proposed arguments, source evidence, degraded flag and missing fields. In the application, the quote must be a nonempty verbatim span of the request. Public passages are supporting material of variable relevance. The payload excludes model reasoning and credentials. A local operator identity is synthetic. The application stores each proposal and decision in a separate SQLite thread and records the parameters used for the simulated submission in its trace.
+
+| Lab decision | Persisted consequence |
+| --- | --- |
+| Approve | Submitted one parking vignette at EUR 60/year. |
+| Reject | Preserved the proposal. No submission. |
+| Edit | Recorded the change from EUR 60 to EUR 55/year and submitted the edited amount once. |
+| Timeout | Preserved the draft and decision. No submission. |
+
+Each lab start exited at `submit` with no effects. A second Python process resumed the checkpoint, and a third read back the decision. For example, the edited run started in PID 25624 and resumed in PID 29172. Ordinary repeat resume found no pending submission. The application’s official badge-reader request also ran twice in independent stores. Approval recorded the extracted `access/standard` arguments locally. Rejection produced a blocked trace with no submission step. [Lab decisions and terminal evidence](artifacts/week08/gate) · [Approved application trace](artifacts/week08/application/approve/artifacts/traces.jsonl) · [Rejected application trace](artifacts/week08/application/reject/artifacts/traces.jsonl)
+
+Interactive approval defaults to 120 s, configurable up to 300 s with `WEEK08_APPROVAL_TIMEOUT`. The lab checkpoints its deadline before the gate. A dormant checkpoint observes expiry on `wait` or the next resume. The application actively waits with a bounded reader. With stdin open and no input, its 0.75 s deadline returned in 0.824 s. Unattended mode applied timeout in 0.036 s with a 30 s setting. A separate inspector confirmed both decisions and zero submissions. This protects the resident from action without consent and lets the batch finish. [Interactive and unattended timing](artifacts/week08/gate/application_timeouts.txt) · [Persistent lab timeout](artifacts/week08/gate/timeout.txt)
+
+### 5. The duplicate the state does not show
+
+The disposable node appended a marker before `interrupt()`. The file contained two lines, from PIDs 29364 and 38580. The graph showed one marker and one normal submission. On resume LangGraph restarted the node. Its first execution had written the file but never returned its state update. Above an interrupt, read only. A future remote submission would also need an idempotency key and crash recovery for a write completed before its checkpoint commits. [Marker lines and persisted state](artifacts/week08/gate/duplicate.txt)
+
+### Homework and handover
+
+The local OpenTelemetry SDK exported nine spans with trace ID `c6bd9b11a3d689100a52b478cd9f5724`. Under one parent, the offline graph made three search attempts ending in `ToolTimeout`, slept twice, obtained cached keyword evidence, read the fee and resumed the gate with programmatic approval. Inspect `spans[].name`, `parent_id`, `attributes` and `status` in the export. This single-process run complements the separate-process checkpoint tests. [SDK export](artifacts/week08/telemetry.json) · [Reproduction script](labs/week08/starter/03_telemetry.py)
+
+The full `python -m app.run --batch` completed all 58 gold cases in 905.346 s with stdin closed. It returned 40 `ok`, 10 blocked, 7 refused, 1 degraded and 0 errors. All ten gates applied the unattended timeout. The planner exhausted two attempts in 60.014 s on T-04, and the response named the missing plan. Three requests lacked valid extraction evidence, two plans failed deterministic validation and two cases declared repository editing as their input task. The help desk has no repository tools, so it recorded a refusal for each of those two without a model call. Dispatch uses the task-type tag and question, never the expected answer. All 58 trace IDs were read back, in gold order, with consistent settings and only vision and checks marked as stubs. [Batch result and IDs](artifacts/week08/application/full_batch/result.json) · [Root trace stream](artifacts/traces.jsonl)
+
+The fault harness injects transport and contract failures. It cannot establish that the agent’s judgment or interpretation of the resident’s goal is correct. Two completed answers, Q-07 and T-05, repeated the marker planted in the Week 4 handbook. Q01 retrieved both current and superseded fees, then described the unavailable second 2024 vignette as free. A completed response can therefore count as `ok` while failing semantic evaluation. [Current fees](corpus/04_vignette_residentielle.md) · [Superseded fees](corpus/10_vignette_residentielle_2024.md)
+
+### Local reproduction
+
+The completed `01_survive.py --baseline` reproduced the one-call observer measurement. In the table’s order (correct, WRONG, degraded, failed), the independent totals were **1 / 0 / 2 / 5** for baseline and **2 / 0 / 5 / 1** for hardened. All eight per-fault verdicts and attempt counts matched the originals, including one fee attempt for drift. [Independent baseline](artifacts/week08/reproductions/baseline_2794efee865b461f903c9db91746d03a.json) · [Independent hardened run](artifacts/week08/reproductions/hardened_9618671ad280413197fd9be8e9690701.json)
+
+The operator reported the process IDs below. The saved decisions confirm the simulated submissions. The status processes read the rejection and edit back from separate temporary project roots.
+
+| Verdict | Start PID | Resume PID | Status PID | Recorded effect |
+| --- | ---: | ---: | ---: | --- |
+| Approve | 18904 | 36356 | — | One local submission at the original EUR 60/year. |
+| Reject | 29840 | 36296 | 30284 | Zero submissions. Submitted arguments were null. |
+| Edit | 22852 | 36656 | 2388 | One local submission at the edited EUR 55/year, down from EUR 60/year. |
+
+The default-path approval created a new decision JSON and SQLite checkpoint since the original handover. The archived runs retain their own decisions and transcripts. In the independent interrupt smoke test, both processes printed the side effect above the interrupt. The final state was `['prepared', 'WROTE_ABOVE_INTERRUPT', 'SUBMITTED']`. The interrupted invocation never committed its state update, so the one recorded marker yielded `duplicated side effects: none`. The original file probe separately measured two external writes. [Default approval decision](artifacts/week08_approval.json) · [Archived gate evidence](artifacts/week08/gate) · [File-probe transcript](artifacts/week08/gate/duplicate.txt)
+
+The independent stage listing showed extraction, routing, agent, planning, memory, MCP, retry and gate built, with the reviewer disabled and the two Week 9 stubs visible. For badge-reader case `adhoc-d9dd696921`, trace `ec99f01c5828` recorded public search (3 hits, 3394.4 ms), forced routing (0.0 ms), extraction (3403.2 ms), approval (58102.5 ms, including the wait for manual approval) and local submission (0.0 ms). It used `nomic-embed-text:latest+qwen3:4b-instruct` and recorded an `access` request with `standard` urgency, outcome `ok`. The forced route bypassed classification, planning and the agent loop. The passages covered residence certificates, civil status certificates and building-permit processing. All three were peripheral to the broken reader. [Root trace stream](artifacts/traces.jsonl)
+
+The verifier accepted **562 root traces** and the same **58 distinct gold cases**. Of the original 545 traces, 487 predate the batch and the next 58 match the saved batch IDs in order. Records 546–553 match the independent baseline, 554–561 match the hardened run, and 562 is the manual application trace. All 17 added IDs are distinct and new to the log. [Original batch IDs](artifacts/week08/application/full_batch/result.json) · [Root trace stream](artifacts/traces.jsonl)
+
+### Mid-semester check-in
+
+- **In the application.** Public retrieval, structured extraction, evaluation routing, supervised-style planning, the bounded tool loop, authenticated private MCP memory, recovery and local approval all run. The three-case preliminary batch finished in 44.416 s. An untagged request to repair Python tests was misrouted to intake and blocked at approval. [Small-batch traces](artifacts/week08/application/small_batch/artifacts/traces.jsonl)
+- **Out.** Repository editing, real municipal submissions and model review. Week 9 image reading and invoice checks remain explicit stubs.
+- **Open.** The 58-case run needed no operator to finish. Submissions still require consent, and unattended drafts need quality checks before anyone can rely on them. First, compare natural and forced routes on service questions and unsupported requests. Second, score Week 10 answers against current sections, including the superseded-fee case. Third, turn the two observed handbook-marker disclosures into Week 11 regression cases.
+
+### Deferred
+
+Both checkpoints and homework exercises were completed, including the programmatic gate and duplicate-write probes. The optional ninth authentication fault was deferred to keep the eight-fault comparison intact. Authorization denial is covered by separate tests. To reproduce the lab commands, use a fresh `PROJECT_ROOT` for each gate decision and a fresh `--out` path for telemetry. Matrix reruns preserve the original files and write separately named results.
+
+The original 487 trace records and all 58 gold cases retained their original bytes. At the original handover the verifier accepted 545 root traces. The archived terminal record includes that run’s regression, smoke, dependency and preservation checks. [Final verification](artifacts/week08/final_verification.txt) · [File inventory](artifacts/week08/file-inventory.md)
+
+- [ ] Commit and push after manual review.

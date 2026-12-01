@@ -1,0 +1,9 @@
+2026-12-01T19:08:26.413092+00:00
+cwd=.; PROJECT_ROOT and temp files in fresh temporary directory
+$ python -m pytest -q -s -p no:cacheprovider tests/test_application_stages.py
+........Catalog over HTTP: case_subject, forget, open_case, recall, remember
+Authorized cross-server recall returned 'Use the blue desk'. Anonymous and foreign recall were denied. Owner deletion was visible on both servers.
+Both server logs excluded the synthetic bearer credentials.
+.
+9 passed in 11.02s
+exit=0  elapsed=15.283s

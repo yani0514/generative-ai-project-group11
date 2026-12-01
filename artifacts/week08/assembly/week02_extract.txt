@@ -1,0 +1,28 @@
+2026-12-01T18:58:22.396516+00:00
+PROJECT_ROOT=artifacts/week08/assembly
+$ python -m app.run --route request "The badge reader at the town hall is broken."
+stage    week   status
+extract     2   built
+route       3   STUB, no classifier: returns no decision
+agent       4   STUB, refuses: says it cannot answer yet, calls no tool
+plan        5   STUB, pass-through: a one-step plan, the agent decides
+memory      6   STUB, remembers nothing: returns an empty list
+mcp         6   STUB, pass-through to the stub store: returns nothing
+retry       8   STUB, pass-through: one attempt, no fallback, errors propagate
+gate        8   STUB, refuses: rejects every submission, nothing is submitted
+vision      9   STUB, refuses: reads nothing from the image
+checks      9   STUB, fires: no checks exist, so nothing passes
+
+   0 ok  stub retrieval memory.search                    0.4 ms   hits 0
+   1 ok       check     route.forced                     0.0 ms
+   2 ok       model     extractor.extract            17424.8 ms
+   3 ok  stub approval  graph.request_approval           0.0 ms
+
+Not submitted: the approval gate answered reject (stub).
+
+outcome  blocked
+case     adhoc-d9dd696921   week 2   model qwen3:4b-instruct
+trace    6a84103ac504, appended to artifacts/traces.jsonl
+
+exit=0  elapsed=17.948s  trace_count=0->1  expected_delta=1  trace_check=True
+Recorded trace steps: [{"name": "memory.search", "detail": {"stub": true, "week": 6, "does": "remembers nothing: returns an empty list", "hits": 0, "tries": 1, "outcome": "ok"}}, {"name": "route.forced", "detail": {"stub": false, "week": 3, "route": "request"}}, {"name": "extractor.extract", "detail": {"stub": false, "week": 2, "valid": true, "error": null}}, {"name": "graph.request_approval", "detail": {"stub": true, "week": 8, "does": "refuses: rejects every submission, nothing is submitted", "action": "submit_case", "verdict": "reject", "by": "stub"}}]

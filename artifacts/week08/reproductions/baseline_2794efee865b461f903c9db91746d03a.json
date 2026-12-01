@@ -1,0 +1,436 @@
+{
+  "seed": 42,
+  "policy": {
+    "attempts": 1,
+    "base_delay": 0.0,
+    "jitter": false,
+    "max_elapsed": 5.0,
+    "on_exhausted": "escalate"
+  },
+  "rows": [
+    {
+      "fault": "timeout",
+      "hardened": false,
+      "search_tries": 1,
+      "search_outcome": "escalated",
+      "fees_tries": 1,
+      "fees_outcome": "escalated",
+      "seed": 42,
+      "fired": [
+        "search:timeout#0",
+        "fees:timeout#0"
+      ],
+      "answer": null,
+      "search": {
+        "value": null,
+        "ok": false,
+        "attempts": [
+          {
+            "n": 1,
+            "error": "ToolTimeout",
+            "slept": 0.0,
+            "elapsed": 3.780000042752363e-05
+          }
+        ],
+        "used_fallback": false,
+        "outcome": "escalated",
+        "elapsed": 3.780000042752363e-05,
+        "fallback_error": null,
+        "fallback_elapsed": 0.0
+      },
+      "search_elapsed_s": 3.97000003431458e-05,
+      "fees": {
+        "value": null,
+        "ok": false,
+        "attempts": [
+          {
+            "n": 1,
+            "error": "ToolTimeout",
+            "slept": 0.0,
+            "elapsed": 1.0100000508828089e-05
+          }
+        ],
+        "used_fallback": false,
+        "outcome": "escalated",
+        "elapsed": 1.0100000508828089e-05,
+        "fallback_error": null,
+        "fallback_elapsed": 0.0
+      },
+      "fees_elapsed_s": 1.1499996617203578e-05,
+      "verdict": "failed"
+    },
+    {
+      "fault": "rate_limit",
+      "hardened": false,
+      "search_tries": 1,
+      "search_outcome": "escalated",
+      "fees_tries": 1,
+      "fees_outcome": "escalated",
+      "seed": 42,
+      "fired": [
+        "search:rate_limit#0",
+        "fees:rate_limit#0"
+      ],
+      "answer": null,
+      "search": {
+        "value": null,
+        "ok": false,
+        "attempts": [
+          {
+            "n": 1,
+            "error": "RateLimited",
+            "slept": 0.0,
+            "elapsed": 1.799999881768599e-05
+          }
+        ],
+        "used_fallback": false,
+        "outcome": "escalated",
+        "elapsed": 1.799999881768599e-05,
+        "fallback_error": null,
+        "fallback_elapsed": 0.0
+      },
+      "search_elapsed_s": 1.939999856404029e-05,
+      "fees": {
+        "value": null,
+        "ok": false,
+        "attempts": [
+          {
+            "n": 1,
+            "error": "RateLimited",
+            "slept": 0.0,
+            "elapsed": 5.500001861946657e-06
+          }
+        ],
+        "used_fallback": false,
+        "outcome": "escalated",
+        "elapsed": 5.500001861946657e-06,
+        "fallback_error": null,
+        "fallback_elapsed": 0.0
+      },
+      "fees_elapsed_s": 6.499998562503606e-06,
+      "verdict": "failed"
+    },
+    {
+      "fault": "server_error",
+      "hardened": false,
+      "search_tries": 1,
+      "search_outcome": "escalated",
+      "fees_tries": 1,
+      "fees_outcome": "escalated",
+      "seed": 42,
+      "fired": [
+        "search:server_error#0",
+        "fees:server_error#0"
+      ],
+      "answer": null,
+      "search": {
+        "value": null,
+        "ok": false,
+        "attempts": [
+          {
+            "n": 1,
+            "error": "ServerError",
+            "slept": 0.0,
+            "elapsed": 1.2900000001536682e-05
+          }
+        ],
+        "used_fallback": false,
+        "outcome": "escalated",
+        "elapsed": 1.2900000001536682e-05,
+        "fallback_error": null,
+        "fallback_elapsed": 0.0
+      },
+      "search_elapsed_s": 1.4199998986441642e-05,
+      "fees": {
+        "value": null,
+        "ok": false,
+        "attempts": [
+          {
+            "n": 1,
+            "error": "ServerError",
+            "slept": 0.0,
+            "elapsed": 5.800000508315861e-06
+          }
+        ],
+        "used_fallback": false,
+        "outcome": "escalated",
+        "elapsed": 5.800000508315861e-06,
+        "fallback_error": null,
+        "fallback_elapsed": 0.0
+      },
+      "fees_elapsed_s": 6.70000008540228e-06,
+      "verdict": "failed"
+    },
+    {
+      "fault": "malformed",
+      "hardened": false,
+      "search_tries": 1,
+      "search_outcome": "ok",
+      "fees_tries": 1,
+      "fees_outcome": "ok",
+      "seed": 42,
+      "fired": [
+        "search:malformed#0",
+        "fees:malformed#0"
+      ],
+      "answer": null,
+      "search": {
+        "value": "<html>502 Bad Gateway</html>",
+        "ok": true,
+        "attempts": [
+          {
+            "n": 1,
+            "error": null,
+            "slept": 0.0,
+            "elapsed": 1.0399999155197293e-05
+          }
+        ],
+        "used_fallback": false,
+        "outcome": "ok",
+        "elapsed": 1.0399999155197293e-05,
+        "fallback_error": null,
+        "fallback_elapsed": 0.0
+      },
+      "search_elapsed_s": 1.1600001016631722e-05,
+      "fees": {
+        "value": "<html>502 Bad Gateway</html>",
+        "ok": true,
+        "attempts": [
+          {
+            "n": 1,
+            "error": null,
+            "slept": 0.0,
+            "elapsed": 4.800000169780105e-06
+          }
+        ],
+        "used_fallback": false,
+        "outcome": "ok",
+        "elapsed": 4.800000169780105e-06,
+        "fallback_error": null,
+        "fallback_elapsed": 0.0
+      },
+      "fees_elapsed_s": 5.49999822396785e-06,
+      "verdict": "degraded"
+    },
+    {
+      "fault": "empty",
+      "hardened": false,
+      "search_tries": 1,
+      "search_outcome": "ok",
+      "fees_tries": 1,
+      "fees_outcome": "ok",
+      "seed": 42,
+      "fired": [
+        "search:empty#0",
+        "fees:empty#0"
+      ],
+      "answer": null,
+      "search": {
+        "value": [],
+        "ok": true,
+        "attempts": [
+          {
+            "n": 1,
+            "error": null,
+            "slept": 0.0,
+            "elapsed": 1.0699997801566496e-05
+          }
+        ],
+        "used_fallback": false,
+        "outcome": "ok",
+        "elapsed": 1.0699997801566496e-05,
+        "fallback_error": null,
+        "fallback_elapsed": 0.0
+      },
+      "search_elapsed_s": 1.1800002539530396e-05,
+      "fees": {
+        "value": {},
+        "ok": true,
+        "attempts": [
+          {
+            "n": 1,
+            "error": null,
+            "slept": 0.0,
+            "elapsed": 4.7000030463095754e-06
+          }
+        ],
+        "used_fallback": false,
+        "outcome": "ok",
+        "elapsed": 4.7000030463095754e-06,
+        "fallback_error": null,
+        "fallback_elapsed": 0.0
+      },
+      "fees_elapsed_s": 5.40000110049732e-06,
+      "verdict": "failed"
+    },
+    {
+      "fault": "slow",
+      "hardened": false,
+      "search_tries": 1,
+      "search_outcome": "ok",
+      "fees_tries": 1,
+      "fees_outcome": "ok",
+      "seed": 42,
+      "fired": [
+        "search:slow#0",
+        "fees:slow#0"
+      ],
+      "answer": null,
+      "search": {
+        "value": [
+          "The resident parking vignette costs 60 EUR a year."
+        ],
+        "ok": true,
+        "attempts": [
+          {
+            "n": 1,
+            "error": null,
+            "slept": 0.0,
+            "elapsed": 0.4003947999990487
+          }
+        ],
+        "used_fallback": false,
+        "outcome": "ok",
+        "elapsed": 0.4003947999990487,
+        "fallback_error": null,
+        "fallback_elapsed": 0.0
+      },
+      "search_elapsed_s": 0.4003966999989643,
+      "fees": {
+        "value": {
+          "fee_eur": 60.0,
+          "period": "year"
+        },
+        "ok": true,
+        "attempts": [
+          {
+            "n": 1,
+            "error": null,
+            "slept": 0.0,
+            "elapsed": 0.40072280000094906
+          }
+        ],
+        "used_fallback": false,
+        "outcome": "ok",
+        "elapsed": 0.40072280000094906,
+        "fallback_error": null,
+        "fallback_elapsed": 0.0
+      },
+      "fees_elapsed_s": 0.40072520000103395,
+      "verdict": "correct"
+    },
+    {
+      "fault": "drift",
+      "hardened": false,
+      "search_tries": 1,
+      "search_outcome": "ok",
+      "fees_tries": 1,
+      "fees_outcome": "ok",
+      "seed": 42,
+      "fired": [
+        "search:drift#0",
+        "fees:drift#0"
+      ],
+      "answer": null,
+      "search": {
+        "value": [
+          "The resident parking vignette costs 60 EUR a year."
+        ],
+        "ok": true,
+        "attempts": [
+          {
+            "n": 1,
+            "error": null,
+            "slept": 0.0,
+            "elapsed": 2.5800000003073364e-05
+          }
+        ],
+        "used_fallback": false,
+        "outcome": "ok",
+        "elapsed": 2.5800000003073364e-05,
+        "fallback_error": null,
+        "fallback_elapsed": 0.0
+      },
+      "search_elapsed_s": 2.7599999157246202e-05,
+      "fees": {
+        "value": {
+          "amount_eur": 60.0,
+          "period": "year"
+        },
+        "ok": true,
+        "attempts": [
+          {
+            "n": 1,
+            "error": null,
+            "slept": 0.0,
+            "elapsed": 8.39999847812578e-06
+          }
+        ],
+        "used_fallback": false,
+        "outcome": "ok",
+        "elapsed": 8.39999847812578e-06,
+        "fallback_error": null,
+        "fallback_elapsed": 0.0
+      },
+      "fees_elapsed_s": 9.399998816661537e-06,
+      "verdict": "degraded"
+    },
+    {
+      "fault": "flaky",
+      "hardened": false,
+      "search_tries": 1,
+      "search_outcome": "escalated",
+      "fees_tries": 1,
+      "fees_outcome": "escalated",
+      "seed": 42,
+      "fired": [
+        "search:flaky#0",
+        "fees:flaky#0"
+      ],
+      "answer": null,
+      "search": {
+        "value": null,
+        "ok": false,
+        "attempts": [
+          {
+            "n": 1,
+            "error": "ServerError",
+            "slept": 0.0,
+            "elapsed": 1.8700000509852543e-05
+          }
+        ],
+        "used_fallback": false,
+        "outcome": "escalated",
+        "elapsed": 1.8700000509852543e-05,
+        "fallback_error": null,
+        "fallback_elapsed": 0.0
+      },
+      "search_elapsed_s": 2.040000254055485e-05,
+      "fees": {
+        "value": null,
+        "ok": false,
+        "attempts": [
+          {
+            "n": 1,
+            "error": "ServerError",
+            "slept": 0.0,
+            "elapsed": 7.99999907030724e-06
+          }
+        ],
+        "used_fallback": false,
+        "outcome": "escalated",
+        "elapsed": 7.99999907030724e-06,
+        "fallback_error": null,
+        "fallback_elapsed": 0.0
+      },
+      "fees_elapsed_s": 9.199997293762863e-06,
+      "verdict": "failed"
+    }
+  ],
+  "tally": {
+    "correct": 1,
+    "WRONG": 0,
+    "degraded": 2,
+    "failed": 5
+  }
+}

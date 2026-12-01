@@ -1,0 +1,36 @@
+Working directory: D:\Yanislav\University of Luxembourg\Semester 5\Generative AI\generative-ai-project-group11\labs\week08
+PROJECT_ROOT=C:\Users\yanis\AppData\Local\Temp\week08-timeout-1ob69hn4
+WEEK08_APPROVAL_TIMEOUT=10
+Local synthetic demonstration; each command starts a new process and waits for exit.
+
+$ python starter/02_gate.py start
+process=23576 thread=RB-2026-0042 sqlite=C:\Users\yanis\AppData\Local\Temp\week08-timeout-1ob69hn4\artifacts\week08_runs.sqlite
+PAUSED: {"action": "submit_case", "case_id": "RB-2026-0042", "arguments": {"topic": "parking vignette", "fee": {"fee_eur": 60.0, "period": "year"}}, "evidence": ["The resident parking vignette costs 60 EUR a year."], "degraded": false, "missing": []}
+approval deadline (Unix seconds): 1796152306.941337
+next node: ('submit',)
+side effects: []
+events: ['search:{"outcome":"ok","tries":1,"attempts":[{"n":1,"error":null,"slept":0.0,"elapsed":1.4799999917158857e-05}],"used_fallback":false,"fallback_error":null,"elapsed_s":7.419999747071415e-05}', 'fees:{"outcome":"ok","tries":1,"attempts":[{"n":1,"error":null,"slept":0.0,"elapsed":9.700001101009548e-06}],"used_fallback":false,"fallback_error":null,"elapsed_s":4.959999932907522e-05}']
+PID=39396; exit=0; elapsed=2.704s
+
+$ python starter/02_gate.py wait
+Test driver keeps stdin open; zero bytes are written.
+process=16472 thread=RB-2026-0042 sqlite=C:\Users\yanis\AppData\Local\Temp\week08-timeout-1ob69hn4\artifacts\week08_runs.sqlite
+Loaded checkpoint paused before ('submit',); draft: Handbook evidence: The resident parking vignette costs 60 EUR a year. Verified fee: 60.0 EUR per year.
+{"action": "submit_case", "case_id": "RB-2026-0042", "arguments": {"topic": "parking vignette", "fee": {"fee_eur": 60.0, "period": "year"}}, "evidence": ["The resident parking vignette costs 60 EUR a year."], "degraded": false, "missing": []}
+Enter approve, reject, or {"verdict":"edit","arguments":{...}}:
+next node: ()
+side effects: []
+events: ['search:{"outcome":"ok","tries":1,"attempts":[{"n":1,"error":null,"slept":0.0,"elapsed":1.4799999917158857e-05}],"used_fallback":false,"fallback_error":null,"elapsed_s":7.419999747071415e-05}', 'fees:{"outcome":"ok","tries":1,"attempts":[{"n":1,"error":null,"slept":0.0,"elapsed":9.700001101009548e-06}],"used_fallback":false,"fallback_error":null,"elapsed_s":4.959999932907522e-05}', 'gate:timeout:deadline-policy']
+Saved decision: {"verdict": "timeout", "by": "deadline-policy", "original_arguments": {"topic": "parking vignette", "fee": {"fee_eur": 60.0, "period": "year"}}, "final_arguments": {"topic": "parking vignette", "fee": {"fee_eur": 60.0, "period": "year"}}, "changes": {}, "submitted": false, "submitted_arguments": null, "reason": null}
+Decision record: C:\Users\yanis\AppData\Local\Temp\week08-timeout-1ob69hn4\artifacts\week08_approval.json
+PID=20392; exit=0; elapsed=10.041s
+
+$ python starter/02_gate.py status
+process=39792 thread=RB-2026-0042 sqlite=C:\Users\yanis\AppData\Local\Temp\week08-timeout-1ob69hn4\artifacts\week08_runs.sqlite
+next node: ()
+side effects: []
+events: ['search:{"outcome":"ok","tries":1,"attempts":[{"n":1,"error":null,"slept":0.0,"elapsed":1.4799999917158857e-05}],"used_fallback":false,"fallback_error":null,"elapsed_s":7.419999747071415e-05}', 'fees:{"outcome":"ok","tries":1,"attempts":[{"n":1,"error":null,"slept":0.0,"elapsed":9.700001101009548e-06}],"used_fallback":false,"fallback_error":null,"elapsed_s":4.959999932907522e-05}', 'gate:timeout:deadline-policy']
+Persisted decision: {"verdict": "timeout", "by": "deadline-policy", "original_arguments": {"topic": "parking vignette", "fee": {"fee_eur": 60.0, "period": "year"}}, "final_arguments": {"topic": "parking vignette", "fee": {"fee_eur": 60.0, "period": "year"}}, "changes": {}, "submitted": false, "submitted_arguments": null, "reason": null}
+PID=20540; exit=0; elapsed=3.050s
+Deadline reached: observed minus deadline = 0.026s. Draft survived.
+Third process reopened SQLite and reproduced every decision field in the JSON record.

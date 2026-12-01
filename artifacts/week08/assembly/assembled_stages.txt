@@ -1,0 +1,16 @@
+2026-12-01T19:02:46.554969+00:00
+PROJECT_ROOT=artifacts/week08/assembly
+$ python -m app.run --stages
+stage    week   status
+extract     2   built
+route       3   built
+agent       4   built
+plan        5   built (planner active, reviewer disabled)
+memory      6   built
+mcp         6   built
+retry       8   STUB, pass-through: one attempt, no fallback, errors propagate
+gate        8   STUB, refuses: rejects every submission, nothing is submitted
+vision      9   STUB, refuses: reads nothing from the image
+checks      9   STUB, fires: no checks exist, so nothing passes
+
+exit=0  elapsed=4.258s  trace_count=6->6  expected_delta=0  trace_check=True
