@@ -12,12 +12,17 @@ can safely re-check.
 from __future__ import annotations
 
 import asyncio
+import hashlib
+import json
 import os
+import secrets
+from pathlib import Path
 
-from memory import MemoryStore
+from memory import DEFAULT_PATH, MemoryStore
 
 try:
     from mcp.server import MCPServer   # revision 2026-07-28. SDK v1 had FastMCP.
+    from mcp.server.mcpserver import Context
 except ImportError as exc:             # noqa: BLE001
     raise SystemExit(
         "Could not import MCPServer from mcp.server.\n"
@@ -63,6 +68,65 @@ app = MCPServer("memory-desk")
 # call must read the current state. A server that caches the store at startup
 # has session state hiding inside it, whatever the protocol says.
 
+def _store() -> MemoryStore:
+    return MemoryStore.load(Path(os.environ.get("WEEK06_STORE", DEFAULT_PATH)))
+
+
+def _principal(ctx: Context) -> str:
+    # MCP 2026-07-28: the SDK injects this request's HTTP headers outside the tool schema.
+    scheme, _, token = (ctx.headers or {}).get("authorization", "").partition(" ")
+    if scheme.lower() == "bearer" and token:
+        digest = hashlib.sha256(token.encode()).hexdigest()
+        principals = json.loads(os.environ.get("WEEK06_PRINCIPALS", "{}"))
+        owners = [name for name, expected in principals.items()
+                  if secrets.compare_digest(expected, digest)]
+        if len(owners) == 1:
+            return owners[0]
+    raise PermissionError("Access denied")
+
+
+def _require_subject(ctx: Context, subject: str) -> None:
+    if _principal(ctx) != subject:
+        raise PermissionError("Access denied")
+
+
+@app.tool()
+def remember(subject: str, kind: str, fact: str, *, ctx: Context) -> str:
+    """Save a resident-supplied fact and return its deletion handle.
+
+    Use your authorized subject, the field name as kind, and its current text.
+    Writing the same field replaces it. Do not store guesses or another
+    resident's information. Access denied means the fact was not written.
+    """
+    _require_subject(ctx, subject)
+    return _store().write(subject, kind, fact)
+
+
+@app.tool()
+def recall(subject: str, query: str, k: int = 3, *, ctx: Context) -> list[str]:
+    """Find up to k facts for your authorized subject by keywords in their text or field.
+
+    Use this for remembered details, never for another resident or general
+    policy. An empty list means no positive match or a nonpositive limit.
+    Ask the resident for missing information. Access denied means no read.
+    """
+    _require_subject(ctx, subject)
+    return _store().search(subject, query, k)
+
+
+@app.tool()
+def forget(handle: str, *, ctx: Context) -> bool:
+    """Delete one of your saved facts using its fact handle. Return true on deletion.
+
+    Use only on an explicit deletion request. Do not supply a case handle.
+    False means no fact available to this caller was deleted.
+    """
+    subject = _principal(ctx)
+    store = _store()
+    if any(f.handle == handle and f.subject == subject for f in store.facts):
+        return store.forget(handle)
+    return False
+
 
 # --------------------------------------------------------------------------
 # TODO 5. The handle, which is the week's central move.
@@ -71,7 +135,7 @@ app = MCPServer("memory-desk")
 # open_case mints a name for a piece of ongoing state, and every later call
 # takes that name as an ordinary argument.
 #
-# That is the lecture's claim made executable. The protocol carries no
+# That is the lecture's claim made executable. MCP 2026-07-28 carries no
 # session, so the state cannot hide in the transport. It has to be somewhere
 # the request can point at, and the request is written by the model, so the
 # state becomes something the model can see and reason about.
@@ -94,14 +158,36 @@ app = MCPServer("memory-desk")
 # server have had to hold between calls if there were no handle, and what
 # would that cost you when a second instance appears behind a load balancer?
 
+@app.tool()
+def open_case(subject: str, *, ctx: Context) -> str:
+    """Open a persistent case for your authorized subject and return its case handle.
+
+    Pass that handle to case_subject on a later call. Do not open a case for
+    a different resident. Access denied means no case was created.
+    """
+    _require_subject(ctx, subject)
+    return _store().open_case(subject)
+
+
+@app.tool()
+def case_subject(handle: str, *, ctx: Context) -> str:
+    """Resolve your case handle to its resident before recalling that resident's facts.
+
+    Use a case handle from open_case, never a fact handle. An unavailable
+    case gives the same error for unknown handles and other residents' cases.
+    """
+    principal = _principal(ctx)
+    if _store().subject_of(handle) != principal:
+        raise PermissionError("Case unavailable")
+    return principal
+
 
 if __name__ == "__main__":
     port = int(os.environ.get("PORT", "8000"))
+    host = "::1" if os.environ.get("WEEK06_IPV6") == "1" else "127.0.0.1"
     print(f"MCP revision 2026-07-28, streamable HTTP, stateless")
-    print(f"http://127.0.0.1:{port}/mcp")
-    # stateless_http=True is the 2026-07-28 core: no initialize handshake,
-    # no Mcp-Session-Id, every request self-describing. Leaving it off puts
-    # the server back on the old session-based model, and 02_stateless.py
-    # shows you the difference at the wire.
+    print(f"http://{'[::1]' if host == '::1' else host}:{port}/mcp")
+    # MCP 2026-07-28 uses self-describing requests. Set stateless_http=True
+    # so the SDK's compatibility HTTP path also runs without session state.
     asyncio.run(app.run_streamable_http_async(
-        host="127.0.0.1", port=port, stateless_http=True))
+        host=host, port=port, stateless_http=True))

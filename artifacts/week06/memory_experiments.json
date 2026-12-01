@@ -1,0 +1,153 @@
+{
+  "source": "live local inference with synthetic data",
+  "started_at_utc": "2026-12-01T16:52:03+00:00",
+  "model": "qwen2.5:7b",
+  "endpoint": "http://127.0.0.1:11434/v1",
+  "python": "3.13.2",
+  "system": "Windows-11-10.0.26300-SP0",
+  "settings": {
+    "temperature": 0.0,
+    "max_tokens": 128
+  },
+  "query": "appointment counter weekday time",
+  "subject": "Synthetic resident A",
+  "system_prompt": "You prepare a resident's appointment confirmation. Use only facts supplied by the resident or in the remembered facts. The required fields are counter, weekday and time. If any are missing, ask the resident for the missing details in one question. When all are known, reply with only this line, replacing the placeholders with their actual values and omitting any trailing punctuation:\nCONFIRMED | <counter> | <weekday> | <24-hour time>",
+  "task": "Please prepare my appointment confirmation using the details I supplied earlier.",
+  "scripted_clarification": "My appointment is at the Juniper counter on Thursday at 14:35.",
+  "exact_completion_after_strip": "CONFIRMED | Juniper | Thursday | 14:35",
+  "turn_definition": "One assistant response. Send the fixed resident clarification once if the first response asks a question.",
+  "search_timing": "Five batches of 100 searches on a loaded store; microseconds per search.",
+  "stores": [
+    {
+      "stored_facts": 4,
+      "subject_facts": 4,
+      "json_bytes": 993,
+      "search_us_per_call": [
+        6.902000004629372,
+        6.846999986009905,
+        6.3020000015967526,
+        6.423999984690454,
+        6.644999994023237
+      ],
+      "contexts": [
+        {
+          "k": 0,
+          "retrieved": [],
+          "returned": 0,
+          "first_call": {
+            "output": "Could you please provide me with the counter number, the weekday, and the time of your appointment?",
+            "finish_reason": "stop",
+            "input_tokens": 115,
+            "output_tokens": 21,
+            "total_tokens": 136
+          }
+        },
+        {
+          "k": 3,
+          "retrieved": [
+            "The appointment time is 14:35.",
+            "The appointment weekday is Thursday.",
+            "The appointment counter is Juniper."
+          ],
+          "returned": 3,
+          "first_call": {
+            "output": "CONFIRMED | Juniper | Thursday | 14:35",
+            "finish_reason": "stop",
+            "input_tokens": 146,
+            "output_tokens": 16,
+            "total_tokens": 162
+          }
+        }
+      ],
+      "median_search_us": 6.644999994023237,
+      "added_input_tokens": 31
+    },
+    {
+      "stored_facts": 400,
+      "subject_facts": 202,
+      "json_bytes": 97375,
+      "search_us_per_call": [
+        309.80100000306265,
+        313.37999998868327,
+        312.3489999961748,
+        310.3220000048168,
+        313.93999999636435
+      ],
+      "contexts": [
+        {
+          "k": 0,
+          "retrieved": [],
+          "returned": 0,
+          "first_call": {
+            "output": "Could you please provide me with the counter number, the weekday, and the time for your appointment?",
+            "finish_reason": "stop",
+            "input_tokens": 115,
+            "output_tokens": 21,
+            "total_tokens": 136
+          }
+        },
+        {
+          "k": 3,
+          "retrieved": [
+            "The appointment time is 14:35.",
+            "The appointment weekday is Thursday.",
+            "The appointment counter is Juniper."
+          ],
+          "returned": 3,
+          "first_call": {
+            "output": "CONFIRMED | Juniper | Thursday | 14:35",
+            "finish_reason": "stop",
+            "input_tokens": 146,
+            "output_tokens": 16,
+            "total_tokens": 162
+          }
+        }
+      ],
+      "median_search_us": 312.3489999961748,
+      "added_input_tokens": 31
+    }
+  ],
+  "dialogues_using_large_store_first_calls": [
+    {
+      "memory": "off",
+      "clarification_sent": true,
+      "calls": [
+        {
+          "output": "Could you please provide me with the counter number, the weekday, and the time for your appointment?",
+          "finish_reason": "stop",
+          "input_tokens": 115,
+          "output_tokens": 21,
+          "total_tokens": 136
+        },
+        {
+          "output": "CONFIRMED | Juniper | Thursday | 14:35",
+          "finish_reason": "stop",
+          "input_tokens": 163,
+          "output_tokens": 16,
+          "total_tokens": 179
+        }
+      ],
+      "total_tokens": 315,
+      "turns_observed": 2,
+      "turns_to_finish": 2,
+      "completed": true
+    },
+    {
+      "memory": "on",
+      "clarification_sent": false,
+      "calls": [
+        {
+          "output": "CONFIRMED | Juniper | Thursday | 14:35",
+          "finish_reason": "stop",
+          "input_tokens": 146,
+          "output_tokens": 16,
+          "total_tokens": 162
+        }
+      ],
+      "total_tokens": 162,
+      "turns_observed": 1,
+      "turns_to_finish": 1,
+      "completed": true
+    }
+  ]
+}

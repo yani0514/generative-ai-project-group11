@@ -1,0 +1,21 @@
+INFO:     127.0.0.1:52572 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52573 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52589 - "POST /mcp HTTP/1.1" 400 Bad Request
+INFO:     127.0.0.1:52590 - "POST /mcp HTTP/1.1" 200 OK
+Identical JSON-RPC body: {"jsonrpc": "2.0", "id": 1, "method": "tools/list", "params": {"_meta": {"io.modelcontextprotocol/protocolVersion": "2026-07-28", "io.modelcontextprotocol/clientInfo": {"name": "week06-wire", "version": "1.0"}, "io.modelcontextprotocol/clientCapabilities": {}}}}
+
+server mode               status                      Mcp-Session-Id  answered
+------------------------------------------------------------------------------
+stateless_http=True          200                                None      True
+stateless_http=False         400    570767c85804404c9de37d678a8f7b4e     False
+
+  stateless body: event: message
+
+data: {"jsonrpc":"2.0","id":1,"result":{"tools":[{"description":"Read back everything attached to a case handle.","inputSchema":{"properties":{"handle":{"title":"Handle","type":"string"}},"required":["handle"],"type":"object","title":"recallArguments"},"name":"recall","outputSchema":{"properties":{"result":{"items":{"type":"string"},"title":"Result","type":"array"}},"required":["result"],"type":"object","title":"recallOutput"}}]}}
+  With MCP 2026-07-28 routing headers: 200, session=None, answered=True, body={"jsonrpc":"2.0","id":1,"result":{"cacheScope":"private","resultType":"complete","tools":[{"description":"Read back everything attached to a case handle.","inputSchema":{"type":"object","properties":{"handle":{"title":"Handle","type":"string"}},"required":["handle"],"title":"recallArguments"},"name":"recall","outputSchema":{"properties":{"result":{"items":{"type":"string"},"title":"Result","type":"array"}},"required":["result"],"title":"recallOutput","type":"object"}}],"ttlMs":0,"_meta":{"io.modelcontextprotocol/serverInfo":{"name":"memory-desk","version":""}}}}
+  session   body: {"jsonrpc":"2.0","id":null,"error":{"code":-32600,"message":"Bad Request: Missing session ID"}}
+  With MCP 2026-07-28 routing headers: 200, session=None, answered=True, body={"jsonrpc":"2.0","id":1,"result":{"cacheScope":"private","resultType":"complete","tools":[{"description":"Read back everything attached to a case handle.","inputSchema":{"type":"object","properties":{"handle":{"title":"Handle","type":"string"}},"required":["handle"],"title":"recallArguments"},"name":"recall","outputSchema":{"properties":{"result":{"items":{"type":"string"},"title":"Result","type":"array"}},"required":["result"],"title":"recallOutput","type":"object"}}],"ttlMs":0,"_meta":{"io.modelcontextprotocol/serverInfo":{"name":"memory-desk","version":""}}}}
+
+  [PASS] Stateless server returned the requested catalog
+  [PASS] Stateless server issued no session ID
+  [PASS] Session mode refused the identical request for lacking a session ID

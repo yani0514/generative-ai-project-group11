@@ -487,3 +487,100 @@ These are the latest locally saved results. Token means use the lab CLI's intege
 - **Other saved batches.** The [course fixture](labs/week05/fixtures/reference_runs.json) and [replay artifact](artifacts/week05_architectures_replay.json) contain the same nine outcomes. The [follow-up Task A](artifacts/week05_followup/week05_architectures.json) and [Task B](artifacts/week05_followup/week05_refactor.json) files contain their own nine rows each and per-response usage, with [nine separate Task A traces](artifacts/week05_followup/traces.jsonl). The older [archived Task A](artifacts/week05_previous/week05_architectures.json) matches root traces 449–457 from November 9. The [archived Task B](artifacts/week05_previous/week05_refactor.json) has no embedded run date. These two files were already present when the initial December experiments began.
 - **Independent reference.** The [reference refactor patch](artifacts/week05_refactor_reference.patch) passed the 16 tests, 768 pricing and display checks, and the changed-rate verifier in the earlier reference check. It was never counted as a model trial.
 - **Final verification.** `python -m project.verify` passed with **487 root traces** and a valid gold set of 46 distinct cases. The 44 earlier cases match the Week 4 handover. Week 5 added `W5-bugfix` and `W5-constant-trap`. The verifier skipped `guard_events.jsonl` and `findings.json` because those artifacts have not been written.
+
+## Week 6
+
+**Run conditions.** 2026-12-01, Windows 11 build 26300, Python 3.13.2, local Ollama 0.40.2, MCP SDK 2.0.0rc1, specification revision 2026-07-28. All residents and appointment details in these runs are synthetic.
+
+### 1. The handle
+
+Each write draws 128 random bits with `secrets.token_hex(16)`. A `fact-` handle identifies one record for deletion. A `case-` handle identifies a resident's ongoing case and can travel as a tool argument across processes. Sequential IDs would reveal the order and approximate volume of writes and let a caller guess neighboring IDs. Authorization is checked separately when a caller presents either handle.
+
+### 2. Conflict and retention
+
+Each (subject, kind) pair holds its current value. A correction replaces the earlier text and retires its handle, so recall never has to choose between two values for the same field. In the restart and policy tests, correcting A's language from English to German preserved B's French entry.
+
+A synthetic fact stays until replacement or explicit deletion. Case handles persist. We chose explicit deletion for repeatable lab runs. There is no timer, audit history of old values, or production retention schedule.
+
+### 3. What k costs
+
+At `k = 3`, three retrieved appointment details and their prompt header added **31 input tokens** (115 to 146). Ollama reported the same counts with either store. Search scanned every subject ID, scored keyword overlap only for that subject, and sorted the positive matches. Recent writes won ties. The larger store took longer to search and requires more bytes to load on each MCP call. Only the returned text occupied model context. Its token cost depends on the lengths of those facts.
+
+| Stored facts | For this subject | JSON bytes | Median search, µs | Returned | Extra input tokens |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| 4 | 4 | 993 | 6.64 | 3 | 31 |
+| 400 | 202 | 97,375 | 312.35 | 3 | 31 |
+
+Times cover five batches of 100 searches on a loaded store and exclude disk I/O. The 198 facts belonging to the other subject included the search keywords. None appeared in the results. At fixed fact length, scanning is linear in the store size and sorting costs O(m log m) for m positive matches. [Recorded prompts, results and timings](artifacts/week06/memory_experiments.json)
+
+### 4. Memory off against memory on
+
+Local `qwen2.5:7b`, temperature 0, maximum 128 output tokens per call. Both conditions used the same appointment request, system instructions, 400-fact store, exact completion string and stopping rule. One turn was one assistant response. The scripted resident answered a clarification question once if asked.
+
+| Configuration | Total input + output tokens | Turns to finish |
+| --- | ---: | ---: |
+| Memory off | 315 | 2 |
+| Memory on | 162 | 1 |
+
+Without memory, the model asked for the counter, weekday and time. Its two calls used 136 and 179 tokens. With memory it returned `CONFIRMED | Juniper | Thursday | 14:35` immediately. On this one task the extra 31 first-prompt tokens saved one turn and 153 total tokens. Both configurations produced the same confirmation.
+
+### 5. The protocol at the wire
+
+The lab's raw HTTP POST used its original `Content-Type` and `Accept` headers. The identical JSON-RPC `tools/list` body carried the MCP 2026-07-28 protocol version, client info and capabilities in `params._meta`. Each endpoint ran the same tool. The checks parsed the returned catalog or JSON-RPC error.
+
+| Server mode | HTTP status | Mcp-Session-Id | Answered the catalog request |
+| --- | ---: | --- | --- |
+| stateless_http=True | 200 | Absent | Yes |
+| stateless_http=False | 400 | Present | No |
+
+The session-mode error was **`Bad Request: Missing session ID`**, code `-32600`. A second pair of POSTs added the revision's `MCP-Protocol-Version` and `Mcp-Method` routing headers and kept the same body. Both then returned 200 and a catalog without a session header. In rc1, the explicit modern version header selects the modern request handler before the compatibility path consults `stateless_http`. The table therefore demonstrates a real mode difference on the starter's HTTP path. [Full request, bodies and checks](artifacts/week06/stateless.txt) · [Dated HTTP binding](https://modelcontextprotocol.io/specification/2026-07-28/basic/transports/streamable-http)
+
+The SDK client discovered five tools on port 8000, opened a case and wrote a fact to the root store. Port 8001 resolved the same handle and returned the appointment preference. Both used IPv6 loopback because an existing Apache server occupied IPv4 port 8000. Shared disk and fresh connections would allow this in either protocol mode. A server that kept the active case and negotiated client state in a transport session would need sticky routing or shared session storage. Here the client supplies the case handle and credential on each relevant call, and either instance can read the application state. [Client output and store snapshots](artifacts/week06/mcp_client.txt)
+
+### 6. What forget does not reach
+
+`forget` removes the addressed fact from the persistent JSON. A fresh process could no longer recall it and a second deletion returned false. Text already copied into an active conversation, generated response, trace, backup or exported evidence survives. A resident asking for erasure would need those copies addressed separately.
+
+### A2A and homework
+
+The supplied demonstration fetched the agent card and read `skills[].id`. It found `translate`. Because the card lacked `summarize`, the client handled the second request locally without a remote POST. The wire exposed `completed` with text in `artifact.parts`, `failed` with a glossary error, and another completed artifact containing only data. A data part has no supported resident-facing text representation, so the client reported the mismatch.
+
+On failure the demonstration printed its degraded local-fallback policy. On a two-second client timeout the remote outcome was unknown. Keeping the task ID would allow later correlation. The original demonstration has no status or cancellation endpoint and showed no intermediate state.
+
+The archive contains a finished `03_a2a.py` and no separate marked homework skeleton despite the checklist wording. The [independent homework](labs/week06/starter/04_a2a_homework.py) uses a standard-library client and a separate local HTTP worker. It translated a phrase, summarized locally (remote lookup returned 404), handled a failed translation and flagged a data-only artifact. After a real 0.1-second timeout, looking up the retained ID returned `working`, then `completed` with the translation. Status lasts for the worker process's lifetime. This is a local A2A-style exercise. [Both transcripts](artifacts/week06/a2a.txt)
+
+**Handle authorization.** The server operator provisions one bearer credential per synthetic subject. Both instances share a trusted environment mapping of subject to SHA-256 token digest. The client sends its credential in an HTTP header. The server verifies the digest and treats the resulting subject as the principal. Each case persists its owner's subject. The server checks ownership on resolution, checks the principal on direct writes, reads and case creation, and verifies fact ownership before deletion. Unknown and foreign cases produce the same error. Unknown and foreign fact handles both return false to an authenticated caller. Discovery reveals only the catalog.
+
+The HTTP tests covered the owner, a second resident, missing and invalid credentials, unknown handles, direct-tool access and restart. Refused mutations left the store byte-identical. This assumes trusted operators, environment and local storage. A stolen bearer can act as its owner. Facts are plaintext on disk and this loopback exercise has no TLS or multi-user filesystem protection. The JSON file is replaced atomically, but two overlapping read-modify-write operations can lose an update. Use one writer at a time for this lab. [Authorization tests](labs/week06/tests/test_authorization.py)
+
+### Evidence and handover
+
+- **Checkpoint 1.** Fresh Python processes wrote, recalled, deleted and reloaded a synthetic fact. Separate tests exercised replacement, retention, subject isolation, ordering and invalid limits. The live comparison above used the root model configuration and its provider-reported usage. [Memory tests](labs/week06/tests/test_memory.py) · [Experiment driver](labs/week06/starter/memory_experiments.py)
+- **Checkpoint 2.** All five supplementary SDK smoke checks and all three raw-request checks passed. The two-server client changed [the root memory store](artifacts/memory_store.json) from absent to one case and one fact. Only the diagnostic inspected the session response header. [Smoke output](artifacts/week06/smoke.txt) · [Wire output](artifacts/week06/stateless.txt)
+- **Checkpoint 3 and homework.** Both localhost A2A commands exited 0. All six Week 6 tests passed, including three HTTP authorization tests. All four Week 4 regression tests passed. The shared virtual environment passed `pip check` after the pinned installation.
+- **Project verification.** The verifier accepted the existing 487 root traces and the 46 distinct gold cases. Optional guard and findings artifacts were absent. Week 6 specifies no new gold cases. Its bundled project copy differs only in the spelling of two comments, so the root package and gold set were retained. [Verification transcript](artifacts/week06/verification.txt)
+
+**Reproducing the two-server run.** Activate the project virtual environment in PowerShell. From the repository root, run the following in one terminal. The child servers inherit the same trusted configuration and use an unused temporary store. Keep the token out of command output and logs.
+
+```powershell
+$env:WEEK06_IPV6 = '1'
+$env:WEEK06_TOKEN = python -c "import secrets; print(secrets.token_urlsafe(32))"
+$env:WEEK06_PRINCIPALS = python -c "import hashlib, json, os; print(json.dumps({'A. Muller': hashlib.sha256(os.environ['WEEK06_TOKEN'].encode()).hexdigest()}))"
+$env:WEEK06_STORE = Join-Path ([IO.Path]::GetTempPath()) ("week06-" + [guid]::NewGuid() + ".json")
+Push-Location labs/week06/starter
+$servers = @()
+try {
+    foreach ($port in 8000, 8001) {
+        $env:PORT = "$port"
+        $servers += Start-Process (Get-Command python).Source -ArgumentList 'mcp_server.py' -WindowStyle Hidden -PassThru
+    }
+    Start-Sleep -Seconds 4
+    python 01_mcp_client.py
+} finally {
+    $servers | Where-Object { !$_.HasExited } | Stop-Process
+    Pop-Location
+    Remove-Item Env:WEEK06_TOKEN, Env:WEEK06_PRINCIPALS, Env:WEEK06_STORE, Env:WEEK06_IPV6, Env:PORT
+}
+```
+
+For another live memory measurement, run `python labs/week06/starter/memory_experiments.py --output <new-file.json>` from the root with a fresh output filename. The driver refuses to overwrite a saved batch. The remaining demonstrations need no resident credential.

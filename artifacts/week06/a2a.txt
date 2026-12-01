@@ -1,0 +1,35 @@
+2026-12-01 | Supplied A2A-style demo | localhost HTTP | synthetic data
+Working directory: labs/week06/starter
+> python 03_a2a.py
+card fetched: translation-agent, skills ['translate']
+
+1 delegated
+   -> {'taskId': 'task-1', 'state': 'completed', 'artifact': {'parts': [{'text': "heures d'ouverture"}]}}
+
+2 not delegated
+   -> the card declares no 'summarize' skill, so this is handled locally and no request is sent
+
+3 failed
+   -> {'taskId': 'task-3', 'state': 'failed', 'error': 'the glossary does not cover this text'}
+   policy here: fall back to the local glossary and mark the answer degraded. Escalating to a human is equally defensible.
+
+4 timed out
+   -> timeout after 2.0s (TimeoutError)
+   the task id 'task-4' is kept, because the work may still be running and an abandoned id cannot be chased
+
+5 an artifact whose parts are not text
+   -> artifact has no text part: [{'data': {'x': 1}}]
+   report the mismatch rather than stringifying it. An agent that coerces unknown output into a string is an agent that will one day show a resident a dict.
+Exit code: 0
+
+2026-12-01 | Independent homework | localhost HTTP | synthetic data
+Working directory: labs/week06/starter
+> python 04_a2a_homework.py
+Discovered desk-translator. Skills: ['translate']
+desk-1 completed: heures d'ouverture
+desk-2 summarized locally: The desk is open. Remote task lookup: 404.
+desk-3 failed: degraded: refer to desk staff (term absent from glossary)
+desk-4 timed out after 0.1 s. Its retained ID returned working.
+desk-4 completed on status lookup: collecte des dechets
+desk-5 completed with data: mismatch: expected a text artifact
+Exit code: 0

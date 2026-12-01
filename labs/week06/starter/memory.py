@@ -17,12 +17,14 @@ with a name the model can see.
 from __future__ import annotations
 
 import json
+import re
 import secrets
+import tempfile
 import time
 from dataclasses import dataclass, field
 from pathlib import Path
 
-DEFAULT_PATH = Path("artifacts/memory_store.json")
+DEFAULT_PATH = Path(__file__).resolve().parents[3] / "artifacts" / "memory_store.json"
 
 
 @dataclass
@@ -69,7 +71,13 @@ class MemoryStore:
         and the wrong one for a real service holding residents' data. If you
         keep it, say so rather than leaving it unsaid.
         """
-        raise NotImplementedError("TODO 1: append a fact, return a handle")
+        handle = f"fact-{secrets.token_hex(16)}"
+        written_at = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
+        # A kind is one current field per subject. A correction retires its handle.
+        self.facts = [f for f in self.facts if (f.subject, f.kind) != (subject, kind)]
+        self.facts.append(Fact(subject, kind, text, handle, written_at))
+        self.save()
+        return handle
 
     # ----------------------------------------------------------------
     # TODO 2. Searching, and what k costs.
@@ -90,7 +98,21 @@ class MemoryStore:
         Then answer, at the checkpoint: what does k cost you in tokens per
         call, and what happens when the store holds four hundred facts?
         """
-        raise NotImplementedError("TODO 2: search, scoped to the subject")
+        if type(k) is not int or k <= 0:
+            return []
+        terms = set(re.findall(r"\w+", query.casefold()))
+        if not terms:
+            return []
+        ranked = []
+        for fact in reversed(self.facts):  # Stable sort keeps the latest write first on ties.
+            if fact.subject != subject:
+                continue
+            words = re.findall(r"\w+", (fact.kind + " " + fact.text).casefold())
+            score = len(terms.intersection(words))
+            if score:
+                ranked.append((score, fact.text))
+        ranked.sort(key=lambda hit: hit[0], reverse=True)
+        return [text for _, text in ranked[:k]]
 
     # ----------------------------------------------------------------
     # TODO 3. Forgetting, which is not optional.
@@ -107,7 +129,12 @@ class MemoryStore:
         already copied into a running conversation's messages. Deleting the
         fact does not un-say it.
         """
-        raise NotImplementedError("TODO 3: hard delete by handle")
+        for i, fact in enumerate(self.facts):
+            if fact.handle == handle:
+                del self.facts[i]
+                self.save()
+                return True
+        return False
 
     # ----------------------------------------------------------------
     # The handle, which is block 2's subject
@@ -115,7 +142,7 @@ class MemoryStore:
 
     def open_case(self, subject: str) -> str:
         """Mint an explicit handle for a piece of ongoing state."""
-        handle = f"case-{secrets.token_hex(6)}"
+        handle = f"case-{secrets.token_hex(16)}"
         self.cases[handle] = subject
         self.save()
         return handle
@@ -129,10 +156,17 @@ class MemoryStore:
 
     def save(self) -> None:
         self.path.parent.mkdir(parents=True, exist_ok=True)
-        self.path.write_text(json.dumps({
-            "facts": [vars(f) for f in self.facts],
-            "cases": self.cases,
-        }, indent=2, ensure_ascii=False), encoding="utf-8")
+        # Publish one complete snapshot. Writers still need to take turns.
+        with tempfile.NamedTemporaryFile(dir=self.path.parent, delete=False) as tmp:
+            pending = Path(tmp.name)
+        try:
+            pending.write_text(json.dumps({
+                "facts": [vars(f) for f in self.facts],
+                "cases": self.cases,
+            }, indent=2, ensure_ascii=False), encoding="utf-8")
+            pending.replace(self.path)
+        finally:
+            pending.unlink(missing_ok=True)
 
     @classmethod
     def load(cls, path: Path = DEFAULT_PATH) -> "MemoryStore":

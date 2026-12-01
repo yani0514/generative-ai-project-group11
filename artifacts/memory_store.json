@@ -1,0 +1,14 @@
+{
+  "facts": [
+    {
+      "subject": "A. Muller",
+      "kind": "appointment",
+      "text": "The synthetic resident prefers a morning appointment.",
+      "handle": "fact-ebd50f10d4a9957bac24573de751abe8",
+      "written_at": "2026-12-01T16:56:31Z"
+    }
+  ],
+  "cases": {
+    "case-68376d4fb8a3d4442304296e5b0ca479": "A. Muller"
+  }
+}

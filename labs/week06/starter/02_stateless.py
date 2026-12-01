@@ -2,9 +2,9 @@
 
     python 02_stateless.py
 
-One raw HTTP request, with no SDK client in the way, sent twice: once to a
-server running the 2026-07-28 stateless core, and once to the same server
-put back into session mode. Same bytes, same tools, same everything else.
+The same raw HTTP request, with 2026-07-28 metadata and the lab's original
+HTTP headers, goes to two servers that differ only in stateless_http. A
+second pair adds the routing headers for the SDK's modern transport path.
 
 This replaces an earlier version of this demonstration that started two
 servers, alternated a client between them, and showed that a case handle
@@ -44,7 +44,7 @@ def serve(port: int, stateless: bool) -> None:
         host="127.0.0.1", port=port, stateless_http=stateless))
 
 
-# The request that carries its own context. Note what is in `params`: the
+# MCP 2026-07-28: the request that carries its own context. In `params`: the
 # protocol version, who the client is, and what it can do. Under the old
 # protocol none of this was here, because it had been established once
 # during an `initialize` handshake and then remembered by the server. Moving
@@ -56,23 +56,49 @@ def serve(port: int, stateless: bool) -> None:
 # to carry its own protocolVersion, clientInfo, and capabilities, because
 # under this revision there is no handshake that established them earlier.
 # Look at the specification for the exact field names before you guess.
-SELF_DESCRIBING = {}   # TODO 7a
+SELF_DESCRIBING = {
+    "jsonrpc": "2.0", "id": 1, "method": "tools/list",
+    "params": {"_meta": {
+        "io.modelcontextprotocol/protocolVersion": "2026-07-28",
+        "io.modelcontextprotocol/clientInfo": {"name": "week06-wire", "version": "1.0"},
+        "io.modelcontextprotocol/clientCapabilities": {},
+    }},
+}
 
 
-def raw_post(port: int, body: dict) -> tuple[int, dict[str, str], str]:
+def raw_post(port: int, body: dict, *, mirror_headers: bool = False) -> tuple[int, dict[str, str], str]:
     """One HTTP request. No SDK, because the SDK is what hides the headers."""
+    headers = {"Content-Type": "application/json",
+               "Accept": "application/json, text/event-stream"}
+    if mirror_headers:
+        # MCP 2026-07-28: explicitly route to the modern SDK handler for the control.
+        headers.update({"MCP-Protocol-Version": "2026-07-28", "Mcp-Method": body["method"]})
     request = urllib.request.Request(
         f"http://127.0.0.1:{port}/mcp",
         data=json.dumps(body).encode(),
-        headers={"Content-Type": "application/json",
-                 "Accept": "application/json, text/event-stream"},
+        headers=headers,
         method="POST")
     try:
         with urllib.request.urlopen(request, timeout=15) as response:
             return response.status, dict(response.headers), \
-                response.read().decode()[:400]
+                response.read().decode()
     except urllib.error.HTTPError as exc:
-        return exc.code, dict(exc.headers), exc.read().decode()[:400]
+        return exc.code, dict(exc.headers), exc.read().decode()
+
+
+def observation(port: int, mirror_headers: bool) -> dict:
+    status, headers, body = raw_post(port, SELF_DESCRIBING, mirror_headers=mirror_headers)
+    # MCP 2026-07-28: an HTTP response may carry a JSON object or a request-scoped SSE event.
+    payload = next((line[5:].strip() for line in body.splitlines() if line.startswith("data:")), body)
+    message = json.loads(payload)
+    tools = message.get("result", {}).get("tools", [])
+    lower = {key.lower(): value for key, value in headers.items()}
+    return {
+        "status": status, "session_id": lower.get("mcp-session-id"), "body": body,
+        "answered": message.get("id") == SELF_DESCRIBING["id"] and
+                    any(tool.get("name") == "recall" for tool in tools),
+        "error": message.get("error", {}).get("message"),
+    }
 
 
 def ask(stateless: bool, port: int) -> dict:
@@ -80,18 +106,19 @@ def ask(stateless: bool, port: int) -> dict:
     process.start()
     time.sleep(4)
     try:
-        status, headers, body = raw_post(port, SELF_DESCRIBING)
-        lower = {k.lower(): v for k, v in headers.items()}
-        return {"stateless": stateless, "status": status,
-                "session_id": lower.get("mcp-session-id"),
-                "answered": '"tools"' in body, "body": body}
+        if not process.is_alive():
+            raise RuntimeError(f"Wire server on port {port} did not start")
+        return {"stateless": stateless, **observation(port, False),
+                "mirrored": observation(port, True)}
     finally:
         process.terminate()
+        process.join()
 
 
 def main() -> int:
     rows = [ask(True, PORT_STATELESS), ask(False, PORT_SESSION)]
 
+    print("Identical JSON-RPC body:", json.dumps(SELF_DESCRIBING))
     print(f"\n{'server mode':<24}{'status':>8}{'Mcp-Session-Id':>36}"
           f"{'answered':>10}")
     print("-" * 78)
@@ -103,7 +130,11 @@ def main() -> int:
     print()
     for row in rows:
         print(f"  {'stateless' if row['stateless'] else 'session  '} body: "
-              f"{row['body'][:110]}")
+              f"{row['body'].strip()}")
+        control = row["mirrored"]
+        print(f"  With MCP 2026-07-28 routing headers: {control['status']}, "
+              f"session={control['session_id']}, answered={control['answered']}, "
+              f"body={control['body'].strip()}")
 
     # TODO 7b. Three checks. The third is the one that matters.
     #
@@ -117,7 +148,14 @@ def main() -> int:
     # session mode. If your third check passes in both modes, you have
     # rebuilt the broken version.
     stateless, session = rows
-    checks = {}   # TODO 7b
+    checks = {
+        "Stateless server returned the requested catalog":
+            stateless["status"] == 200 and stateless["answered"],
+        "Stateless server issued no session ID": stateless["session_id"] is None,
+        "Session mode refused the identical request for lacking a session ID":
+            session["status"] == 400 and bool(session["session_id"]) and
+            not session["answered"] and session["error"] == "Bad Request: Missing session ID",
+    }
     print()
     for name, passed in checks.items():
         print(f"  [{'PASS' if passed else 'FAIL'}] {name}")

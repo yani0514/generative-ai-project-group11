@@ -1,0 +1,69 @@
+Week 6 terminal verification | 2026-12-01 | Windows 11 | project .venv, Python 3.13.2
+
+Setup commands (repository root, project virtual environment)
+python --version
+python -m pip --version
+python -m pip check
+python -m pip install --dry-run --pre -r labs/week06/starter/requirements.txt
+python -m pip install --pre "mcp==2.0.0rc1"
+python -m pip install --pre -r labs/week06/starter/requirements.txt
+ollama list
+Invoke-RestMethod -Uri "http://127.0.0.1:11434/api/tags"
+Outcome: project venv healthy before and after the install. SDK and mcp-types 2.0.0rc1 imports passed. Ollama listed qwen2.5:7b and answered the local tags request.
+
+Experiment commands (completed clients, tests and demonstrations exited 0)
+Root:
+python labs/week06/mcp_smoke_test.py                         -> smoke.txt
+python -m pytest -q -p no:cacheprovider labs/week06/tests/test_memory.py
+python -B labs/week06/starter/memory_experiments.py           -> memory_experiments.json
+labs/week06/starter:
+python mcp_server.py              # server A, PORT=8000, WEEK06_IPV6=1
+python mcp_server.py              # server B, PORT=8001, same persistent store
+python 01_mcp_client.py           -> mcp_client.txt
+python 02_stateless.py            -> stateless.txt
+python 03_a2a.py                  -> a2a.txt, supplied demonstration
+python 04_a2a_homework.py         -> a2a.txt, independent homework
+The long-running MCP server processes were terminated after the client exited. The recorded client run used the default root store. The PowerShell reproduction recipe was also exercised with a separate temporary store.
+Root:
+python -B -m pytest -q -p no:cacheprovider labs/week06/tests/test_authorization.py
+The three authorization tests passed through real loopback HTTP. The Week 6 measurements and transcripts above are separate from the shared project verifier's inputs.
+
+Final checks (repository root, captured output)
+> python -m pip check
+No broken requirements found.
+Exit code: 0
+
+> python -m pytest -q -p no:cacheprovider labs/week06/tests
+......                                                                   [100%]
+6 passed in 14.05s
+Exit code: 0
+
+> python -m pytest -q -p no:cacheprovider labs/week04/tests
+....                                                                     [100%]
+4 passed in 0.40s
+Exit code: 0
+
+> python -m project.verify
+Verifying artifacts under D:\Yanislav\University of Luxembourg\Semester 5\Generative AI\generative-ai-project-group11
+
+[  ok  ] traces.jsonl                 487 records
+[  ok  ] goldset.json                 valid
+[ skip ] guard_events.jsonl           not written yet
+[ skip ] findings.json                not written yet
+
+All artifacts match the contract.
+Exit code: 0
+
+> git diff --check
+warning: in the working copy of 'labs/week06/checklist.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'labs/week06/starter/01_mcp_client.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'labs/week06/starter/02_stateless.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'labs/week06/starter/mcp_server.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'labs/week06/starter/memory.py', LF will be replaced by CRLF the next time Git touches it
+Exit code: 0
+
+> Read-only preservation and evidence checks (repository root)
+46 unique gold cases; 487 existing root trace records
+Original decision entries are byte-identical. Git confirms no changes to earlier tracked code, artifacts, tests, Week 7 or the supplied A2A demo.
+Six decisions, all available evidence links, new source whitespace and absence of bearer values checked.
+Exit code: 0

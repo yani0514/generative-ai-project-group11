@@ -1,0 +1,22 @@
+Two IPv6 loopback (::1) mcp_server.py processes, PORT=8000 and PORT=8001. MCP 2026-07-28.
+Default root artifacts/memory_store.json before client: (file absent)
+python 01_mcp_client.py (exit 0)
+Tools on 8000: ['case_subject', 'forget', 'open_case', 'recall', 'remember']
+8000 opened case-68376d4fb8a3d4442304296e5b0ca479 and saved fact-ebd50f10d4a9957bac24573de751abe8
+8001 resolved case-68376d4fb8a3d4442304296e5b0ca479 to 'A. Muller' and recalled ['The synthetic resident prefers a morning appointment.']
+
+Default root artifacts/memory_store.json after client:
+{
+  "facts": [
+    {
+      "subject": "A. Muller",
+      "kind": "appointment",
+      "text": "The synthetic resident prefers a morning appointment.",
+      "handle": "fact-ebd50f10d4a9957bac24573de751abe8",
+      "written_at": "2026-12-01T16:56:31Z"
+    }
+  ],
+  "cases": {
+    "case-68376d4fb8a3d4442304296e5b0ca479": "A. Muller"
+  }
+}
