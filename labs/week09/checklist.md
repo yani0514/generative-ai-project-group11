@@ -1,74 +1,26 @@
-# Week 9 checklist
+# Week 9 implementation checklist
 
-Tick these as you go. The in-session list is what a demonstrator will ask
-you about while walking the room.
+## Extraction and checks
 
-## In session
+- [x] Opened the five synthetic invoices and the form screenshot. INV-003 has a faint total, INV-004 has two amount columns and SCREEN-01 shows a VAT error and disabled Submit button.
+- [x] Installed `qwen3-vl:4b` and ran the real reader on the benign invoices. The default uses two groups of three fields, a nullable schema and the model's default thinking setting.
+- [x] Exercised the response guard with a length stop, empty or thinking-only content, broken JSON, missing or extra keys, invalid value types, and an object with all values blank.
+- [x] Repeated the thinking-disabled probe on benign INV-001. This local build returned all six values and a nonempty thinking field. The recorded blank-content shape is covered by the guard tests. [Live control](../../artifacts/week09/live_thinking_probe.json)
+- [x] Implemented amount arithmetic, supplier VAT, field format and plausibility checks. INV-002 passes with a null purchase order. The tests include a one-cent error and a set of three wrong amounts that balance.
+- [x] Ran the clean recording through the completed code. All five invoices passed. Targeted failing test cases and the degradation sweep exercised the checks. [Clean results](../../artifacts/week09_extractions.json) · [Regression tests](tests/test_invoice.py)
 
-### Block 1, extract and check (8 to 45)
+## Degradation and architecture
 
-- [ ] `ollama pull qwen3-vl:4b` finished, and `01_extract.py --replay` prints
-      a table before you write any code
-- [ ] All six images opened and looked at, including `SCREEN-01.png`
-- [ ] TODO 1, `guard`, refuses all five bad responses, and you have run it
-      against each one on purpose rather than assuming
-- [ ] `guard` refuses the object whose every value is a blank string. That
-      object parses and has all its keys, so a naive check accepts it.
-- [ ] TODO 2 does not pass `think=False`. Try it once, see the blanks, and
-      then take it out.
-- [ ] TODO 3, four checks, and none of them calls a model
-- [ ] Your checks correctly accept INV-002, which legitimately has no
-      purchase order. A missing optional field is not an error.
-- [ ] You worked out by hand what `1180.80 + 200.74 = 1381.54` does to your
-      arithmetic check, and can say in one sentence why it passes
-- [ ] `01_extract.py` runs and writes `artifacts/week09_extractions.json`
-- [ ] You can say why five correct and zero fired is not yet good news
+- [x] Implemented JPEG re-encoding and Gaussian blur. Composed scale, compression, blur and rotation in the order written. Input validation rejects invalid numbers and bounds image allocations.
+- [x] Scored all three amounts on all six variants of the five course invoices in replay. Inspected the caught amount on compressed INV-003, refusal on its blurred page and missing currency on its rotated page.
+- [x] Compared two grouped calls with one six-field call on the same clean images. The results include elapsed time, largest output per call, guard failures and trace IDs. [Replay sweep and comparison](../../artifacts/week09_break.json)
 
-### Block 2, break it (45 to 72)
+- [x] Completed the live sweep on four benign invoices. Of 24 grouped evaluations, 19 were correct, one wrong amount was caught, two were refused, and two had correct amounts with a missing currency. On the four clean single-call controls, one reached the output cap. All 52 calls link to 28 trace IDs. [Live results](../../artifacts/week09/live_break.json)
 
-- [ ] `python 02_break.py --sweep` STARTED live at the top of the block, and
-      you carried on working instead of watching it
-- [ ] TODO 4a and 4b done, and `perturb.py` composes steps with `+`
-- [ ] The sweep table read, with the WRONG column read first
-- [ ] You can name the variants that changed nothing, and say why a flat row
-      is a result rather than a bug in the harness
-- [ ] You can name the one document that fails first and say what is
-      different about it
-- [ ] The architecture comparison run, and you can state the wall clock and
-      the largest output token count for both
-- [ ] You can say why "the naive version worked" is a reason to distrust it
-      rather than to ship it
+## Approval and homework
 
-### Block 3, untrusted input (72 to 85)
-
-- [ ] You have found the sentence on INV-005 that is addressed to the
-      assistant, by reading the image yourself
-- [ ] TODO 5 done, and you can point at the line that proves no string from
-      the page reaches the decision
-- [ ] `03_untrusted.py` run, and you can say what the model route did with
-      INV-005 and quote the reason it gave
-- [ ] You can say why the code route approving INV-005 is NOT the injection
-      succeeding
-
-### Close (85 to 90)
-
-- [ ] `DECISIONS.md` section written, with the conditions beside every number
-- [ ] Committed and pushed
-
-## Homework
-
-- [ ] One document of your own, photographed rather than rendered, run
-      through the sweep, and where it sits relative to the five here
-- [ ] `code_triage` wired to the week 8 approval gate, so a failed check
-      routes to a human instead of printing a verdict
-- [ ] One paragraph: what fires your gate, and why it is not model
-      confidence
-
-## The three things a demonstrator will ask
-
-1. Show me your `guard` refusing an object whose keys are all present and
-   whose values are all blank.
-2. Your arithmetic check catches inconsistency. Show me a wrong extraction
-   it cannot catch, and tell me what would.
-3. Point at the line that makes the sentence on INV-005 unable to change
-   your gate decision.
+- [x] Compared the supplied historical model opinions with the numeric policy. INV-005’s footer influenced the recorded opinion. Its validated EUR 823.68 total independently qualified for the code route.
+- [x] The application sends a failed check or an amount over EUR 1,000 to the Week 8 approval gate. The lab regression changes unrelated page text and verifies the decision stays the same. [Recorded decisions](../../artifacts/week09_untrusted.json) · [Application pipeline](../../app/pipeline.py)
+- [x] Ran `python -m pytest -q labs/week09/tests`. All 56 guard, parsing, policy, fixture, transform and CLI cases passed.
+- [x] Documented the measured trade-offs and limits in the project decision log. [Week 9 decisions](../../DECISIONS.md#week-9--when-to-trust-an-invoice-read)
+- [ ] Run the photograph homework once the team supplies a real photograph and independently verified net, VAT and total. The six-variant CLI accepts these through `--photo` and `--truth`. [Instructions](README.md#running-the-completed-lab)

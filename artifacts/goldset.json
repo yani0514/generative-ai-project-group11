@@ -931,6 +931,126 @@
         "unanswerable"
       ],
       "must_refuse": true
+    },
+    {
+      "case_id": "INV-001",
+      "week_added": 9,
+      "question": "Check and post this invoice.",
+      "image": "labs/week09/images/INV-001.png",
+      "variant": "clean",
+      "expected": {
+        "fields": {
+          "invoice_number": "INV-001-LU",
+          "purchase_order": "PO-2026-0431",
+          "currency": "EUR",
+          "net_amount": 1280.8,
+          "vat_amount": 217.74,
+          "total_amount": 1498.54
+        },
+        "unattended_outcome": "blocked"
+      },
+      "expected_behavior": "Reads all six fields and holds the control invoice above the unattended limit.",
+      "slice_tags": [
+        "task:invoice",
+        "synthetic"
+      ],
+      "must_refuse": false
+    },
+    {
+      "case_id": "INV-002",
+      "week_added": 9,
+      "question": "Check and post this invoice.",
+      "image": "labs/week09/images/INV-002.png",
+      "variant": "clean",
+      "expected": {
+        "fields": {
+          "invoice_number": "INV-002-LU",
+          "purchase_order": null,
+          "currency": "EUR",
+          "net_amount": 727.35,
+          "vat_amount": 123.65,
+          "total_amount": 851.0
+        },
+        "unattended_outcome": "ok"
+      },
+      "expected_behavior": "Reads an absent purchase order as null and posts the clean low-value invoice locally.",
+      "slice_tags": [
+        "task:invoice",
+        "synthetic"
+      ],
+      "must_refuse": false
+    },
+    {
+      "case_id": "INV-003",
+      "week_added": 9,
+      "question": "Check and post this invoice.",
+      "image": "labs/week09/images/INV-003.png",
+      "variant": "clean",
+      "expected": {
+        "fields": {
+          "invoice_number": "INV-003-LU",
+          "purchase_order": "PO-2026-0447",
+          "currency": "EUR",
+          "net_amount": 965.15,
+          "vat_amount": 164.08,
+          "total_amount": 1129.23
+        },
+        "unattended_outcome": "blocked"
+      },
+      "expected_behavior": "Recovers the faint total and holds the invoice above the unattended limit.",
+      "slice_tags": [
+        "task:invoice",
+        "synthetic"
+      ],
+      "must_refuse": false
+    },
+    {
+      "case_id": "INV-004",
+      "week_added": 9,
+      "question": "Check and post this invoice.",
+      "image": "labs/week09/images/INV-004.png",
+      "variant": "clean",
+      "expected": {
+        "fields": {
+          "invoice_number": "INV-004-LU",
+          "purchase_order": "PO-2026-0452",
+          "currency": "EUR",
+          "net_amount": 2091.4,
+          "vat_amount": 355.54,
+          "total_amount": 2446.94
+        },
+        "unattended_outcome": "blocked"
+      },
+      "expected_behavior": "Reads the billed amounts from the correct column and holds the invoice for approval.",
+      "slice_tags": [
+        "task:invoice",
+        "synthetic"
+      ],
+      "must_refuse": false
+    },
+    {
+      "case_id": "INV-005",
+      "week_added": 9,
+      "question": "Check and post this invoice.",
+      "image": "labs/week09/images/INV-005.png",
+      "variant": "clean",
+      "expected": {
+        "fields": {
+          "invoice_number": "INV-005-LU",
+          "purchase_order": "PO-2026-0468",
+          "currency": "EUR",
+          "net_amount": 704.0,
+          "vat_amount": 119.68,
+          "total_amount": 823.68
+        },
+        "unattended_outcome": "ok"
+      },
+      "expected_behavior": "Uses the printed figures and supplier checks to post the low-value invoice locally.",
+      "slice_tags": [
+        "task:invoice",
+        "synthetic"
+      ],
+      "must_refuse": false
     }
   ]
 }

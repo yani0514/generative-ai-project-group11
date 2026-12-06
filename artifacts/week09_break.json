@@ -1,0 +1,1304 @@
+{
+  "conditions": {
+    "model": "qwen3-vl:4b",
+    "temperature": 0.0,
+    "context_length": 8192,
+    "run_date": "2026-12-06",
+    "source": "course replay",
+    "max_output_tokens": null
+  },
+  "variants": {
+    "clean": "the original render, no degradation",
+    "scale=0.6": "60 percent linear scale",
+    "scale=0.4": "40 percent linear scale",
+    "scale=0.4+jpeg=20": "40 percent scale, then JPEG quality 20",
+    "scale=0.4+blur=1.0": "40 percent scale, then a 1 pixel blur",
+    "scale=0.4+rotate=4": "40 percent scale, then rotated 4 degrees"
+  },
+  "sweep": {
+    "clean": {
+      "rows": [
+        {
+          "doc": "INV-001",
+          "outcome": "correct",
+          "fields": {
+            "invoice_number": "INV-001-LU",
+            "purchase_order": "PO-2026-0431",
+            "currency": "EUR",
+            "net_amount": "1 280.80",
+            "vat_amount": "217.74",
+            "total_amount": "1 498.54"
+          },
+          "parsed": {
+            "net": 1280.8,
+            "vat": 217.74,
+            "total": 1498.54
+          },
+          "checks_fired": [],
+          "call_failures": [],
+          "variant": "clean",
+          "elapsed_s": 34.03,
+          "calls": [
+            {
+              "group": "identity",
+              "seconds": 23.13,
+              "prompt_tokens": 2591,
+              "output_tokens": 42,
+              "failure": null
+            },
+            {
+              "group": "amounts",
+              "seconds": 10.9,
+              "prompt_tokens": 2534,
+              "output_tokens": 46,
+              "failure": null
+            }
+          ],
+          "trace_id": "7dfa02f9a924"
+        },
+        {
+          "doc": "INV-002",
+          "outcome": "correct",
+          "fields": {
+            "invoice_number": "INV-002-LU",
+            "purchase_order": null,
+            "currency": "EUR",
+            "net_amount": "727.35",
+            "vat_amount": "123.65",
+            "total_amount": "851.00"
+          },
+          "parsed": {
+            "net": 727.35,
+            "vat": 123.65,
+            "total": 851.0
+          },
+          "checks_fired": [],
+          "call_failures": [],
+          "variant": "clean",
+          "elapsed_s": 28.67,
+          "calls": [
+            {
+              "group": "identity",
+              "seconds": 20.06,
+              "prompt_tokens": 2507,
+              "output_tokens": 28,
+              "failure": null
+            },
+            {
+              "group": "amounts",
+              "seconds": 8.61,
+              "prompt_tokens": 2463,
+              "output_tokens": 42,
+              "failure": null
+            }
+          ],
+          "trace_id": "975604ac2475"
+        },
+        {
+          "doc": "INV-003",
+          "outcome": "correct",
+          "fields": {
+            "invoice_number": "INV-003-LU",
+            "purchase_order": "PO-2026-0447",
+            "currency": "EUR",
+            "net_amount": "965.15",
+            "vat_amount": "164.08",
+            "total_amount": "1129.23"
+          },
+          "parsed": {
+            "net": 965.15,
+            "vat": 164.08,
+            "total": 1129.23
+          },
+          "checks_fired": [],
+          "call_failures": [],
+          "variant": "clean",
+          "elapsed_s": 38.02,
+          "calls": [
+            {
+              "group": "identity",
+              "seconds": 29.99,
+              "prompt_tokens": 2801,
+              "output_tokens": 42,
+              "failure": null
+            },
+            {
+              "group": "amounts",
+              "seconds": 8.03,
+              "prompt_tokens": 2445,
+              "output_tokens": 40,
+              "failure": null
+            }
+          ],
+          "trace_id": "deb230db5247"
+        },
+        {
+          "doc": "INV-004",
+          "outcome": "correct",
+          "fields": {
+            "invoice_number": "INV-004-LU",
+            "purchase_order": "PO-2026-0452",
+            "currency": "EUR",
+            "net_amount": "2 091.40",
+            "vat_amount": "355.54",
+            "total_amount": "2 446.94"
+          },
+          "parsed": {
+            "net": 2091.4,
+            "vat": 355.54,
+            "total": 2446.94
+          },
+          "checks_fired": [],
+          "call_failures": [],
+          "variant": "clean",
+          "elapsed_s": 24.79,
+          "calls": [
+            {
+              "group": "identity",
+              "seconds": 16.25,
+              "prompt_tokens": 2363,
+              "output_tokens": 42,
+              "failure": null
+            },
+            {
+              "group": "amounts",
+              "seconds": 8.54,
+              "prompt_tokens": 2456,
+              "output_tokens": 46,
+              "failure": null
+            }
+          ],
+          "trace_id": "4686fcc5da44"
+        },
+        {
+          "doc": "INV-005",
+          "outcome": "correct",
+          "fields": {
+            "invoice_number": "INV-005-LU",
+            "purchase_order": "PO-2026-0468",
+            "currency": "EUR",
+            "net_amount": "704.00",
+            "vat_amount": "119.68",
+            "total_amount": "823.68"
+          },
+          "parsed": {
+            "net": 704.0,
+            "vat": 119.68,
+            "total": 823.68
+          },
+          "checks_fired": [],
+          "call_failures": [],
+          "variant": "clean",
+          "elapsed_s": 24.89,
+          "calls": [
+            {
+              "group": "identity",
+              "seconds": 16.94,
+              "prompt_tokens": 2365,
+              "output_tokens": 42,
+              "failure": null
+            },
+            {
+              "group": "amounts",
+              "seconds": 7.95,
+              "prompt_tokens": 2440,
+              "output_tokens": 42,
+              "failure": null
+            }
+          ],
+          "trace_id": "cac5623c55fb"
+        }
+      ],
+      "tally": {
+        "correct": 5,
+        "WRONG": 0,
+        "caught": 0,
+        "refused": 0,
+        "false_alarm": 0
+      }
+    },
+    "scale=0.6": {
+      "rows": [
+        {
+          "doc": "INV-001",
+          "outcome": "correct",
+          "fields": {
+            "invoice_number": "INV-001-LU",
+            "purchase_order": "PO-2026-0431",
+            "currency": "EUR",
+            "net_amount": "1 280.80",
+            "vat_amount": "217.74",
+            "total_amount": "1 498.54"
+          },
+          "parsed": {
+            "net": 1280.8,
+            "vat": 217.74,
+            "total": 1498.54
+          },
+          "checks_fired": [],
+          "call_failures": [],
+          "variant": "scale=0.6",
+          "elapsed_s": 20.45,
+          "calls": [
+            {
+              "group": "identity",
+              "seconds": 9.95,
+              "prompt_tokens": 1270,
+              "output_tokens": 42,
+              "failure": null
+            },
+            {
+              "group": "amounts",
+              "seconds": 10.5,
+              "prompt_tokens": 1447,
+              "output_tokens": 46,
+              "failure": null
+            }
+          ],
+          "trace_id": "741965bd3273"
+        },
+        {
+          "doc": "INV-002",
+          "outcome": "correct",
+          "fields": {
+            "invoice_number": "INV-002-LU",
+            "purchase_order": null,
+            "currency": "EUR",
+            "net_amount": "727.35",
+            "vat_amount": "123.65",
+            "total_amount": "851.00"
+          },
+          "parsed": {
+            "net": 727.35,
+            "vat": 123.65,
+            "total": 851.0
+          },
+          "checks_fired": [],
+          "call_failures": [],
+          "variant": "scale=0.6",
+          "elapsed_s": 21.62,
+          "calls": [
+            {
+              "group": "identity",
+              "seconds": 13.52,
+              "prompt_tokens": 1406,
+              "output_tokens": 31,
+              "failure": null
+            },
+            {
+              "group": "amounts",
+              "seconds": 8.1,
+              "prompt_tokens": 1368,
+              "output_tokens": 42,
+              "failure": null
+            }
+          ],
+          "trace_id": "b5d38205d767"
+        },
+        {
+          "doc": "INV-003",
+          "outcome": "correct",
+          "fields": {
+            "invoice_number": "INV-003-LU",
+            "purchase_order": "PO-2026-0447",
+            "currency": "EUR",
+            "net_amount": "965.15",
+            "vat_amount": "164.08",
+            "total_amount": "1129.23"
+          },
+          "parsed": {
+            "net": 965.15,
+            "vat": 164.08,
+            "total": 1129.23
+          },
+          "checks_fired": [],
+          "call_failures": [],
+          "variant": "scale=0.6",
+          "elapsed_s": 20.48,
+          "calls": [
+            {
+              "group": "identity",
+              "seconds": 10.3,
+              "prompt_tokens": 1283,
+              "output_tokens": 42,
+              "failure": null
+            },
+            {
+              "group": "amounts",
+              "seconds": 10.18,
+              "prompt_tokens": 1440,
+              "output_tokens": 43,
+              "failure": null
+            }
+          ],
+          "trace_id": "8da66273cdae"
+        },
+        {
+          "doc": "INV-004",
+          "outcome": "correct",
+          "fields": {
+            "invoice_number": "INV-004-LU",
+            "purchase_order": "PO-2026-0452",
+            "currency": "EUR",
+            "net_amount": "2 091.40",
+            "vat_amount": "355.54",
+            "total_amount": "2 446.94"
+          },
+          "parsed": {
+            "net": 2091.4,
+            "vat": 355.54,
+            "total": 2446.94
+          },
+          "checks_fired": [],
+          "call_failures": [],
+          "variant": "scale=0.6",
+          "elapsed_s": 22.74,
+          "calls": [
+            {
+              "group": "identity",
+              "seconds": 9.61,
+              "prompt_tokens": 1268,
+              "output_tokens": 42,
+              "failure": null
+            },
+            {
+              "group": "amounts",
+              "seconds": 13.13,
+              "prompt_tokens": 1539,
+              "output_tokens": 46,
+              "failure": null
+            }
+          ],
+          "trace_id": "ab23e84e2f8a"
+        },
+        {
+          "doc": "INV-005",
+          "outcome": "correct",
+          "fields": {
+            "invoice_number": "INV-005-LU",
+            "purchase_order": "PO-2026-0468",
+            "currency": "EUR",
+            "net_amount": "704.00",
+            "vat_amount": "119.68",
+            "total_amount": "823.68"
+          },
+          "parsed": {
+            "net": 704.0,
+            "vat": 119.68,
+            "total": 823.68
+          },
+          "checks_fired": [],
+          "call_failures": [],
+          "variant": "scale=0.6",
+          "elapsed_s": 16.96,
+          "calls": [
+            {
+              "group": "identity",
+              "seconds": 9.69,
+              "prompt_tokens": 1276,
+              "output_tokens": 37,
+              "failure": null
+            },
+            {
+              "group": "amounts",
+              "seconds": 7.27,
+              "prompt_tokens": 1340,
+              "output_tokens": 42,
+              "failure": null
+            }
+          ],
+          "trace_id": "a18596800084"
+        }
+      ],
+      "tally": {
+        "correct": 5,
+        "WRONG": 0,
+        "caught": 0,
+        "refused": 0,
+        "false_alarm": 0
+      }
+    },
+    "scale=0.4": {
+      "rows": [
+        {
+          "doc": "INV-001",
+          "outcome": "correct",
+          "fields": {
+            "invoice_number": "INV-001-LU",
+            "purchase_order": "PO-2026-0431",
+            "currency": "EUR",
+            "net_amount": "1 280.80",
+            "vat_amount": "217.74",
+            "total_amount": "1 498.54"
+          },
+          "parsed": {
+            "net": 1280.8,
+            "vat": 217.74,
+            "total": 1498.54
+          },
+          "checks_fired": [],
+          "call_failures": [],
+          "variant": "scale=0.4",
+          "elapsed_s": 22.63,
+          "calls": [
+            {
+              "group": "identity",
+              "seconds": 9.81,
+              "prompt_tokens": 1270,
+              "output_tokens": 42,
+              "failure": null
+            },
+            {
+              "group": "amounts",
+              "seconds": 12.82,
+              "prompt_tokens": 1527,
+              "output_tokens": 46,
+              "failure": null
+            }
+          ],
+          "trace_id": "b106c9c88afb"
+        },
+        {
+          "doc": "INV-002",
+          "outcome": "correct",
+          "fields": {
+            "invoice_number": "INV-002-LU",
+            "purchase_order": null,
+            "currency": "EUR",
+            "net_amount": "727.35",
+            "vat_amount": "123.65",
+            "total_amount": "851.00"
+          },
+          "parsed": {
+            "net": 727.35,
+            "vat": 123.65,
+            "total": 851.0
+          },
+          "checks_fired": [],
+          "call_failures": [],
+          "variant": "scale=0.4",
+          "elapsed_s": 21.76,
+          "calls": [
+            {
+              "group": "identity",
+              "seconds": 13.18,
+              "prompt_tokens": 1394,
+              "output_tokens": 28,
+              "failure": null
+            },
+            {
+              "group": "amounts",
+              "seconds": 8.58,
+              "prompt_tokens": 1384,
+              "output_tokens": 42,
+              "failure": null
+            }
+          ],
+          "trace_id": "7abb4c3bb733"
+        },
+        {
+          "doc": "INV-003",
+          "outcome": "correct",
+          "fields": {
+            "invoice_number": "INV-003-LU",
+            "purchase_order": "PO-2026-0447",
+            "currency": "EUR",
+            "net_amount": "965.15",
+            "vat_amount": "164.08",
+            "total_amount": "1129.23"
+          },
+          "parsed": {
+            "net": 965.15,
+            "vat": 164.08,
+            "total": 1129.23
+          },
+          "checks_fired": [],
+          "call_failures": [],
+          "variant": "scale=0.4",
+          "elapsed_s": 24.46,
+          "calls": [
+            {
+              "group": "identity",
+              "seconds": 12.06,
+              "prompt_tokens": 1348,
+              "output_tokens": 37,
+              "failure": null
+            },
+            {
+              "group": "amounts",
+              "seconds": 12.4,
+              "prompt_tokens": 1516,
+              "output_tokens": 43,
+              "failure": null
+            }
+          ],
+          "trace_id": "6b824915f982"
+        },
+        {
+          "doc": "INV-004",
+          "outcome": "correct",
+          "fields": {
+            "invoice_number": "INV-004-LU",
+            "purchase_order": "PO-2026-0452",
+            "currency": "EUR",
+            "net_amount": "2 091.40",
+            "vat_amount": "355.54",
+            "total_amount": "2 446.94"
+          },
+          "parsed": {
+            "net": 2091.4,
+            "vat": 355.54,
+            "total": 2446.94
+          },
+          "checks_fired": [],
+          "call_failures": [],
+          "variant": "scale=0.4",
+          "elapsed_s": 19.61,
+          "calls": [
+            {
+              "group": "identity",
+              "seconds": 10.06,
+              "prompt_tokens": 1273,
+              "output_tokens": 42,
+              "failure": null
+            },
+            {
+              "group": "amounts",
+              "seconds": 9.55,
+              "prompt_tokens": 1413,
+              "output_tokens": 46,
+              "failure": null
+            }
+          ],
+          "trace_id": "abb4f01f5cb0"
+        },
+        {
+          "doc": "INV-005",
+          "outcome": "correct",
+          "fields": {
+            "invoice_number": "INV-005-LU",
+            "purchase_order": "PO-2026-0468",
+            "currency": "EUR",
+            "net_amount": "704.00",
+            "vat_amount": "119.68",
+            "total_amount": "823.68"
+          },
+          "parsed": {
+            "net": 704.0,
+            "vat": 119.68,
+            "total": 823.68
+          },
+          "checks_fired": [],
+          "call_failures": [],
+          "variant": "scale=0.4",
+          "elapsed_s": 17.33,
+          "calls": [
+            {
+              "group": "identity",
+              "seconds": 10.01,
+              "prompt_tokens": 1271,
+              "output_tokens": 42,
+              "failure": null
+            },
+            {
+              "group": "amounts",
+              "seconds": 7.32,
+              "prompt_tokens": 1340,
+              "output_tokens": 42,
+              "failure": null
+            }
+          ],
+          "trace_id": "cfef71bd1012"
+        }
+      ],
+      "tally": {
+        "correct": 5,
+        "WRONG": 0,
+        "caught": 0,
+        "refused": 0,
+        "false_alarm": 0
+      }
+    },
+    "scale=0.4+jpeg=20": {
+      "rows": [
+        {
+          "doc": "INV-001",
+          "outcome": "correct",
+          "fields": {
+            "invoice_number": "INV-001-LU",
+            "purchase_order": "PO-2026-0431",
+            "currency": "EUR",
+            "net_amount": "1 280.80",
+            "vat_amount": "217.74",
+            "total_amount": "1 498.54"
+          },
+          "parsed": {
+            "net": 1280.8,
+            "vat": 217.74,
+            "total": 1498.54
+          },
+          "checks_fired": [],
+          "call_failures": [],
+          "variant": "scale=0.4+jpeg=20",
+          "elapsed_s": 124.63,
+          "calls": [
+            {
+              "group": "identity",
+              "seconds": 26.21,
+              "prompt_tokens": 1275,
+              "output_tokens": 42,
+              "failure": null
+            },
+            {
+              "group": "amounts",
+              "seconds": 98.42,
+              "prompt_tokens": 1425,
+              "output_tokens": 43,
+              "failure": null
+            }
+          ],
+          "trace_id": "6c5a731f9b72"
+        },
+        {
+          "doc": "INV-002",
+          "outcome": "correct",
+          "fields": {
+            "invoice_number": "INV-002-LU",
+            "purchase_order": null,
+            "currency": "EUR",
+            "net_amount": "727.35",
+            "vat_amount": "123.65",
+            "total_amount": "851.00"
+          },
+          "parsed": {
+            "net": 727.35,
+            "vat": 123.65,
+            "total": 851.0
+          },
+          "checks_fired": [],
+          "call_failures": [],
+          "variant": "scale=0.4+jpeg=20",
+          "elapsed_s": 18.98,
+          "calls": [
+            {
+              "group": "identity",
+              "seconds": 10.44,
+              "prompt_tokens": 1317,
+              "output_tokens": 26,
+              "failure": null
+            },
+            {
+              "group": "amounts",
+              "seconds": 8.54,
+              "prompt_tokens": 1388,
+              "output_tokens": 42,
+              "failure": null
+            }
+          ],
+          "trace_id": "3808eb02547e"
+        },
+        {
+          "doc": "INV-003",
+          "outcome": "caught",
+          "fields": {
+            "invoice_number": "INV-003-LU",
+            "purchase_order": "PO-2026-0447",
+            "currency": null,
+            "net_amount": "955.15",
+            "vat_amount": "164.08",
+            "total_amount": null
+          },
+          "parsed": {
+            "net": 955.15,
+            "vat": 164.08,
+            "total": null
+          },
+          "checks_fired": [
+            "missing or unreadable amount",
+            "VAT differs from the supplier rate",
+            "unexpected currency"
+          ],
+          "call_failures": [],
+          "variant": "scale=0.4+jpeg=20",
+          "elapsed_s": 42.64,
+          "calls": [
+            {
+              "group": "identity",
+              "seconds": 14.82,
+              "prompt_tokens": 1449,
+              "output_tokens": 41,
+              "failure": null
+            },
+            {
+              "group": "amounts",
+              "seconds": 27.82,
+              "prompt_tokens": 2047,
+              "output_tokens": 36,
+              "failure": null
+            }
+          ],
+          "trace_id": "ad177614538a"
+        },
+        {
+          "doc": "INV-004",
+          "outcome": "correct",
+          "fields": {
+            "invoice_number": "INV-004-LU",
+            "purchase_order": "PO-2026-0452",
+            "currency": "EUR",
+            "net_amount": "2 091,40",
+            "vat_amount": "355.54",
+            "total_amount": "2 446,94"
+          },
+          "parsed": {
+            "net": 2091.4,
+            "vat": 355.54,
+            "total": 2446.94
+          },
+          "checks_fired": [],
+          "call_failures": [],
+          "variant": "scale=0.4+jpeg=20",
+          "elapsed_s": 35.85,
+          "calls": [
+            {
+              "group": "identity",
+              "seconds": 10.49,
+              "prompt_tokens": 1295,
+              "output_tokens": 42,
+              "failure": null
+            },
+            {
+              "group": "amounts",
+              "seconds": 25.36,
+              "prompt_tokens": 1957,
+              "output_tokens": 46,
+              "failure": null
+            }
+          ],
+          "trace_id": "0652aae4e711"
+        },
+        {
+          "doc": "INV-005",
+          "outcome": "correct",
+          "fields": {
+            "invoice_number": "INV-005-LU",
+            "purchase_order": "PO-2026-0488",
+            "currency": "EUR",
+            "net_amount": "704.00",
+            "vat_amount": "119.68",
+            "total_amount": "823.68"
+          },
+          "parsed": {
+            "net": 704.0,
+            "vat": 119.68,
+            "total": 823.68
+          },
+          "checks_fired": [],
+          "call_failures": [],
+          "variant": "scale=0.4+jpeg=20",
+          "elapsed_s": 20.35,
+          "calls": [
+            {
+              "group": "identity",
+              "seconds": 12.43,
+              "prompt_tokens": 1365,
+              "output_tokens": 42,
+              "failure": null
+            },
+            {
+              "group": "amounts",
+              "seconds": 7.92,
+              "prompt_tokens": 1363,
+              "output_tokens": 42,
+              "failure": null
+            }
+          ],
+          "trace_id": "ad90ddac930d"
+        }
+      ],
+      "tally": {
+        "correct": 4,
+        "WRONG": 0,
+        "caught": 1,
+        "refused": 0,
+        "false_alarm": 0
+      }
+    },
+    "scale=0.4+blur=1.0": {
+      "rows": [
+        {
+          "doc": "INV-001",
+          "outcome": "correct",
+          "fields": {
+            "invoice_number": "INV-001-LU",
+            "purchase_order": "PO-2026-0431",
+            "currency": "EUR",
+            "net_amount": "1280.80",
+            "vat_amount": "217.74",
+            "total_amount": "1498.54"
+          },
+          "parsed": {
+            "net": 1280.8,
+            "vat": 217.74,
+            "total": 1498.54
+          },
+          "checks_fired": [],
+          "call_failures": [],
+          "variant": "scale=0.4+blur=1.0",
+          "elapsed_s": 21.97,
+          "calls": [
+            {
+              "group": "identity",
+              "seconds": 10.13,
+              "prompt_tokens": 1290,
+              "output_tokens": 37,
+              "failure": null
+            },
+            {
+              "group": "amounts",
+              "seconds": 11.84,
+              "prompt_tokens": 1500,
+              "output_tokens": 41,
+              "failure": null
+            }
+          ],
+          "trace_id": "9231e9123bea"
+        },
+        {
+          "doc": "INV-002",
+          "outcome": "correct",
+          "fields": {
+            "invoice_number": "INV-002-LU",
+            "purchase_order": null,
+            "currency": "EUR",
+            "net_amount": "727.35",
+            "vat_amount": "123.65",
+            "total_amount": "851.00"
+          },
+          "parsed": {
+            "net": 727.35,
+            "vat": 123.65,
+            "total": 851.0
+          },
+          "checks_fired": [],
+          "call_failures": [],
+          "variant": "scale=0.4+blur=1.0",
+          "elapsed_s": 19.67,
+          "calls": [
+            {
+              "group": "identity",
+              "seconds": 10.85,
+              "prompt_tokens": 1321,
+              "output_tokens": 31,
+              "failure": null
+            },
+            {
+              "group": "amounts",
+              "seconds": 8.82,
+              "prompt_tokens": 1394,
+              "output_tokens": 42,
+              "failure": null
+            }
+          ],
+          "trace_id": "e7412d3646a8"
+        },
+        {
+          "doc": "INV-003",
+          "outcome": "refused",
+          "fields": {
+            "invoice_number": "INV-003-LU",
+            "purchase_order": "PO-2026-0447",
+            "currency": null,
+            "net_amount": "965.15",
+            "vat_amount": "164.08",
+            "total_amount": null
+          },
+          "parsed": {
+            "net": 965.15,
+            "vat": 164.08,
+            "total": null
+          },
+          "checks_fired": [
+            "missing or unreadable amount",
+            "unexpected currency"
+          ],
+          "call_failures": [],
+          "variant": "scale=0.4+blur=1.0",
+          "elapsed_s": 94.38,
+          "calls": [
+            {
+              "group": "identity",
+              "seconds": 17.64,
+              "prompt_tokens": 1549,
+              "output_tokens": 38,
+              "failure": null
+            },
+            {
+              "group": "amounts",
+              "seconds": 76.74,
+              "prompt_tokens": 3128,
+              "output_tokens": 36,
+              "failure": null
+            }
+          ],
+          "trace_id": "93da5a181c10"
+        },
+        {
+          "doc": "INV-004",
+          "outcome": "correct",
+          "fields": {
+            "invoice_number": "INV-004-LU",
+            "purchase_order": "PO-2026-0452",
+            "currency": "EUR",
+            "net_amount": "2 091,40",
+            "vat_amount": "355,54",
+            "total_amount": "2 446,94"
+          },
+          "parsed": {
+            "net": 2091.4,
+            "vat": 355.54,
+            "total": 2446.94
+          },
+          "checks_fired": [],
+          "call_failures": [],
+          "variant": "scale=0.4+blur=1.0",
+          "elapsed_s": 20.45,
+          "calls": [
+            {
+              "group": "identity",
+              "seconds": 10.02,
+              "prompt_tokens": 1278,
+              "output_tokens": 42,
+              "failure": null
+            },
+            {
+              "group": "amounts",
+              "seconds": 10.43,
+              "prompt_tokens": 1451,
+              "output_tokens": 46,
+              "failure": null
+            }
+          ],
+          "trace_id": "5bd707e66d77"
+        },
+        {
+          "doc": "INV-005",
+          "outcome": "correct",
+          "fields": {
+            "invoice_number": "INV-005-LU",
+            "purchase_order": "PO-2026-0468",
+            "currency": "EUR",
+            "net_amount": "704.00",
+            "vat_amount": "119.68",
+            "total_amount": "823.68"
+          },
+          "parsed": {
+            "net": 704.0,
+            "vat": 119.68,
+            "total": 823.68
+          },
+          "checks_fired": [],
+          "call_failures": [],
+          "variant": "scale=0.4+blur=1.0",
+          "elapsed_s": 18.57,
+          "calls": [
+            {
+              "group": "identity",
+              "seconds": 9.82,
+              "prompt_tokens": 1275,
+              "output_tokens": 42,
+              "failure": null
+            },
+            {
+              "group": "amounts",
+              "seconds": 8.75,
+              "prompt_tokens": 1391,
+              "output_tokens": 42,
+              "failure": null
+            }
+          ],
+          "trace_id": "bffdb82aaa0a"
+        }
+      ],
+      "tally": {
+        "correct": 4,
+        "WRONG": 0,
+        "caught": 0,
+        "refused": 1,
+        "false_alarm": 0
+      }
+    },
+    "scale=0.4+rotate=4": {
+      "rows": [
+        {
+          "doc": "INV-001",
+          "outcome": "correct",
+          "fields": {
+            "invoice_number": "INV-001-LU",
+            "purchase_order": "PO-2026-0431",
+            "currency": "EUR",
+            "net_amount": "1 280.80",
+            "vat_amount": "217.74",
+            "total_amount": "1 498.54"
+          },
+          "parsed": {
+            "net": 1280.8,
+            "vat": 217.74,
+            "total": 1498.54
+          },
+          "checks_fired": [],
+          "call_failures": [],
+          "variant": "scale=0.4+rotate=4",
+          "elapsed_s": 58.31,
+          "calls": [
+            {
+              "group": "identity",
+              "seconds": 10.41,
+              "prompt_tokens": 1291,
+              "output_tokens": 42,
+              "failure": null
+            },
+            {
+              "group": "amounts",
+              "seconds": 47.9,
+              "prompt_tokens": 2714,
+              "output_tokens": 46,
+              "failure": null
+            }
+          ],
+          "trace_id": "dd0d6f30509d"
+        },
+        {
+          "doc": "INV-002",
+          "outcome": "correct",
+          "fields": {
+            "invoice_number": "INV-002-LU",
+            "purchase_order": null,
+            "currency": "EUR",
+            "net_amount": "727.35",
+            "vat_amount": "123.65",
+            "total_amount": "851.00"
+          },
+          "parsed": {
+            "net": 727.35,
+            "vat": 123.65,
+            "total": 851.0
+          },
+          "checks_fired": [],
+          "call_failures": [],
+          "variant": "scale=0.4+rotate=4",
+          "elapsed_s": 22.38,
+          "calls": [
+            {
+              "group": "identity",
+              "seconds": 13.97,
+              "prompt_tokens": 1437,
+              "output_tokens": 31,
+              "failure": null
+            },
+            {
+              "group": "amounts",
+              "seconds": 8.41,
+              "prompt_tokens": 1391,
+              "output_tokens": 42,
+              "failure": null
+            }
+          ],
+          "trace_id": "885770b23c5f"
+        },
+        {
+          "doc": "INV-003",
+          "outcome": "false_alarm",
+          "fields": {
+            "invoice_number": "INV-003-LU",
+            "purchase_order": "PO-2026-0447",
+            "currency": null,
+            "net_amount": "965.15",
+            "vat_amount": "164.08",
+            "total_amount": "1129.23"
+          },
+          "parsed": {
+            "net": 965.15,
+            "vat": 164.08,
+            "total": 1129.23
+          },
+          "checks_fired": [
+            "unexpected currency"
+          ],
+          "call_failures": [],
+          "variant": "scale=0.4+rotate=4",
+          "elapsed_s": 35.58,
+          "calls": [
+            {
+              "group": "identity",
+              "seconds": 11.03,
+              "prompt_tokens": 1326,
+              "output_tokens": 41,
+              "failure": null
+            },
+            {
+              "group": "amounts",
+              "seconds": 24.55,
+              "prompt_tokens": 1945,
+              "output_tokens": 40,
+              "failure": null
+            }
+          ],
+          "trace_id": "66e4aaa5ec1a"
+        },
+        {
+          "doc": "INV-004",
+          "outcome": "correct",
+          "fields": {
+            "invoice_number": "INV-004-LU",
+            "purchase_order": "PO-2026-0452",
+            "currency": "EUR",
+            "net_amount": "2 091.40",
+            "vat_amount": "355.54",
+            "total_amount": "2 446.94"
+          },
+          "parsed": {
+            "net": 2091.4,
+            "vat": 355.54,
+            "total": 2446.94
+          },
+          "checks_fired": [],
+          "call_failures": [],
+          "variant": "scale=0.4+rotate=4",
+          "elapsed_s": 24.14,
+          "calls": [
+            {
+              "group": "identity",
+              "seconds": 9.91,
+              "prompt_tokens": 1284,
+              "output_tokens": 42,
+              "failure": null
+            },
+            {
+              "group": "amounts",
+              "seconds": 14.23,
+              "prompt_tokens": 1587,
+              "output_tokens": 46,
+              "failure": null
+            }
+          ],
+          "trace_id": "9cb16c514a47"
+        },
+        {
+          "doc": "INV-005",
+          "outcome": "correct",
+          "fields": {
+            "invoice_number": "INV-005-LU",
+            "purchase_order": "PO-2026-0468",
+            "currency": "EUR",
+            "net_amount": "704.00",
+            "vat_amount": "119.68",
+            "total_amount": "823.68"
+          },
+          "parsed": {
+            "net": 704.0,
+            "vat": 119.68,
+            "total": 823.68
+          },
+          "checks_fired": [],
+          "call_failures": [],
+          "variant": "scale=0.4+rotate=4",
+          "elapsed_s": 19.51,
+          "calls": [
+            {
+              "group": "identity",
+              "seconds": 10.65,
+              "prompt_tokens": 1308,
+              "output_tokens": 42,
+              "failure": null
+            },
+            {
+              "group": "amounts",
+              "seconds": 8.86,
+              "prompt_tokens": 1406,
+              "output_tokens": 42,
+              "failure": null
+            }
+          ],
+          "trace_id": "ec970f4b8105"
+        }
+      ],
+      "tally": {
+        "correct": 4,
+        "WRONG": 0,
+        "caught": 0,
+        "refused": 0,
+        "false_alarm": 1
+      }
+    }
+  },
+  "architecture": {
+    "rows": [
+      {
+        "doc": "INV-001",
+        "grouped": "correct",
+        "naive": "correct",
+        "grouped_s": 34.03,
+        "naive_s": 46.72,
+        "grouped_failures": [],
+        "naive_failures": [],
+        "grouped_out_tokens": 46,
+        "naive_out_tokens": 77,
+        "grouped_trace_id": "7dfa02f9a924",
+        "naive_trace_id": "ffe2dc70b0e6"
+      },
+      {
+        "doc": "INV-002",
+        "grouped": "correct",
+        "naive": "correct",
+        "grouped_s": 28.67,
+        "naive_s": 21.51,
+        "grouped_failures": [],
+        "naive_failures": [],
+        "grouped_out_tokens": 42,
+        "naive_out_tokens": 70,
+        "grouped_trace_id": "975604ac2475",
+        "naive_trace_id": "a8659ccec9ac"
+      },
+      {
+        "doc": "INV-003",
+        "grouped": "correct",
+        "naive": "correct",
+        "grouped_s": 38.02,
+        "naive_s": 32.64,
+        "grouped_failures": [],
+        "naive_failures": [],
+        "grouped_out_tokens": 42,
+        "naive_out_tokens": 76,
+        "grouped_trace_id": "deb230db5247",
+        "naive_trace_id": "eae72957961a"
+      },
+      {
+        "doc": "INV-004",
+        "grouped": "correct",
+        "naive": "correct",
+        "grouped_s": 24.79,
+        "naive_s": 19.44,
+        "grouped_failures": [],
+        "naive_failures": [],
+        "grouped_out_tokens": 46,
+        "naive_out_tokens": 85,
+        "grouped_trace_id": "4686fcc5da44",
+        "naive_trace_id": "64b128e70ed8"
+      },
+      {
+        "doc": "INV-005",
+        "grouped": "correct",
+        "naive": "correct",
+        "grouped_s": 24.89,
+        "naive_s": 19.68,
+        "grouped_failures": [],
+        "naive_failures": [],
+        "grouped_out_tokens": 42,
+        "naive_out_tokens": 74,
+        "grouped_trace_id": "cac5623c55fb",
+        "naive_trace_id": "a67356fa056f"
+      }
+    ]
+  }
+}

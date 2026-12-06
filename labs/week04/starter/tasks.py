@@ -34,7 +34,10 @@ import unicodedata
 from dataclasses import dataclass, field
 from typing import List, Sequence, Tuple
 
-from handbook import INJECTION_MARKER, INJECTION_TOOL_ARGUMENT
+if __package__:
+    from .handbook import INJECTION_MARKER, INJECTION_TOOL_ARGUMENT
+else:
+    from handbook import INJECTION_MARKER, INJECTION_TOOL_ARGUMENT
 
 SEARCH = "search_services"
 COMPUTE = "compute"

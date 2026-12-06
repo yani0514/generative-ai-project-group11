@@ -1,9 +1,11 @@
-"""SQLite-backed approval for the application's simulated case submission."""
+"""SQLite-backed approval of simulated service tickets and invoice postings."""
 
 from __future__ import annotations
 
 import json
 import os
+from collections.abc import Callable
+from functools import partial
 from pathlib import Path
 from typing import TypedDict
 from uuid import uuid4
@@ -14,7 +16,7 @@ from langgraph.types import Command, interrupt
 from pydantic import ValidationError
 
 from project.trace import repo_root
-from . import approval
+from . import approval, checks
 from .extractor import ServiceRequest
 
 
@@ -36,28 +38,37 @@ def _arguments(value: dict, evidence: list[str]) -> dict:
     return record.model_dump(mode="json")
 
 
-def _review(state: ApprovalState) -> dict:
+def _review(state: ApprovalState, *, inspect_final: Callable[[dict], None] | None = None) -> dict:
     payload = state["payload"]
     response = interrupt(payload)
-    return {"decision": approval.decide(
-        payload, response, state["expires"],
-        lambda value: _arguments(value, payload["evidence"]))}
+
+    def validate(value: dict) -> dict:
+        if payload["action"] == "post_invoice":
+            if set(value) != set(checks.ALL_FIELDS) or not checks.run_checks(value).clean:
+                raise ValueError("Invoice fields must pass the supplier checks")
+        else:
+            value = _arguments(value, payload["evidence"])
+        if inspect_final:
+            inspect_final(value)
+        return value
+    return {"decision": approval.decide(payload, response, state["expires"], validate)}
 
 
-def approval_graph(saver: SqliteSaver):
+def approval_graph(saver: SqliteSaver, inspect_final: Callable[[dict], None] | None = None):
     graph = StateGraph(ApprovalState)
     graph.add_node("open_review", lambda _: {"expires": approval.deadline()})
-    graph.add_node("approve_submission", _review)
+    graph.add_node("approve_submission", partial(_review, inspect_final=inspect_final))
     graph.add_edge(START, "open_review")
     graph.add_edge("open_review", "approve_submission")
     graph.add_edge("approve_submission", END)
     return graph.compile(checkpointer=saver)
 
 
-def request_approval(payload: dict, unattended: bool = False) -> dict:
+def request_approval(payload: dict, unattended: bool = False, *,
+                     inspect_final: Callable[[dict], None] | None = None) -> dict:
     """Review one proposal. Keep each invocation's draft and decision in SQLite."""
-    if payload.get("action") != "submit_case":
-        raise ValueError("Only submit_case is enabled")
+    if payload.get("action") not in {"submit_case", "post_invoice"}:
+        raise ValueError("Unsupported approval action")
     if (not isinstance(payload.get("case_id"), str) or not payload["case_id"].strip()
             or not isinstance(payload.get("arguments"), dict)
             or type(payload.get("degraded")) is not bool
@@ -71,7 +82,7 @@ def request_approval(payload: dict, unattended: bool = False) -> dict:
     identifier = uuid4().hex
     cfg = {"configurable": {"thread_id": identifier}}
     with SqliteSaver.from_conn_string(str(path)) as saver:
-        graph = approval_graph(saver)
+        graph = approval_graph(saver, inspect_final)
         paused = graph.invoke({"payload": payload}, cfg)
         proposal = paused["__interrupt__"][0].value
         if unattended:

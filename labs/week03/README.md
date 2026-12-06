@@ -115,8 +115,10 @@ TODO 8. One variant per group.
 
 ## Working with the recording
 
+Run from the repository root with the project environment active.
+
 ```bash
-python starter/01_compare.py --replay
+python labs/week03/starter/01_compare.py --replay
 ```
 
 Every call the session makes is recorded, including both models and the

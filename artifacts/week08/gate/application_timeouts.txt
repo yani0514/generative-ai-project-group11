@@ -1,7 +1,7 @@
 Application gate, standard input open but unanswered. The two requests use an isolated SQLite file.
 Local synthetic arguments. The driver leaves the pipe open until each worker exits; zero bytes enter stdin.
 
-WEEK08_APPROVAL_TIMEOUT=0.75 unattended=False SQLite=C:\Users\yanis\AppData\Local\Temp\week08-app-deadline-jtak8b0_\app.sqlite
+WEEK08_APPROVAL_TIMEOUT=0.75 unattended=False SQLite=<TEMP>\week08-app-deadline-jtak8b0_\app.sqlite
 In a new Python process: request_approval(proposal, unattended=False)
 {"action": "submit_case", "case_id": "synthetic-timeout", "arguments": {"category": "access", "urgency": "standard", "due_date": null, "quote": "The badge reader is broken."}, "evidence": ["The badge reader is broken."], "degraded": false, "missing": []}
 Enter approve, reject, or {"verdict":"edit","arguments":{...}}:
@@ -10,7 +10,7 @@ PID=6012, exit=0; input bytes=0
 Independent inspector PID 35300 reopened the SQLite thread by returned approval_id:
 {"next": [], "saved": {"payload": {"action": "submit_case", "case_id": "synthetic-timeout", "arguments": {"category": "access", "urgency": "standard", "due_date": null, "quote": "The badge reader is broken."}, "evidence": ["The badge reader is broken."], "degraded": false, "missing": []}, "expires": 1796152335.7365022, "decision": {"verdict": "timeout", "by": "deadline-policy", "original_arguments": {"category": "access", "urgency": "standard", "due_date": null, "quote": "The badge reader is broken."}, "final_arguments": {"category": "access", "urgency": "standard", "due_date": null, "quote": "The badge reader is broken."}, "changes": {}, "submitted": false, "submitted_arguments": null, "reason": null}}}
 
-WEEK08_APPROVAL_TIMEOUT=30.0 unattended=True SQLite=C:\Users\yanis\AppData\Local\Temp\week08-app-deadline-jtak8b0_\app.sqlite
+WEEK08_APPROVAL_TIMEOUT=30.0 unattended=True SQLite=<TEMP>\week08-app-deadline-jtak8b0_\app.sqlite
 In a new Python process: request_approval(proposal, unattended=True)
 {"decision": {"verdict": "timeout", "by": "unattended-policy", "approval_id": "27546e0576e541de96fd74077f6465f4"}, "gate_seconds": 0.03555459999915911}
 PID=38232, exit=0; input bytes=0

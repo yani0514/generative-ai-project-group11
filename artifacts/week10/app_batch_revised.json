@@ -1,0 +1,340 @@
+{
+  "completed_at": "2026-12-06T14:34:06+00:00",
+  "revision": "2026-12.1",
+  "elapsed_s": 1168.36,
+  "cases_per_pass": 63,
+  "passes": 2,
+  "trace_ids": [
+    "7480a08cfc04",
+    "f9511c2f8145",
+    "91aa2caaa2c5",
+    "c36871c08200",
+    "8fdd2196e520",
+    "d67b7ea0c779",
+    "dfaf7013e895",
+    "963a3657165c",
+    "a6fa5f7f45fb",
+    "072b33bca5de",
+    "ec01276a45d9",
+    "3e31dbba8faa",
+    "12459b834fdc",
+    "f870412630d0",
+    "9eab3730bae1",
+    "be837ab299f4",
+    "8b70d821545a",
+    "1657b99c99be",
+    "6ca331129d39",
+    "f7493b147a2b",
+    "869ffa0f67e4",
+    "975708480d91",
+    "189b5a8d12a6",
+    "35f184898f41",
+    "cc20bf701ea8",
+    "579bde968521",
+    "30368099b0a3",
+    "0f2b064cad70",
+    "d1913c1e8688",
+    "043866a30256",
+    "6f3744074593",
+    "7ba4227c12a4",
+    "1ca39054c659",
+    "4357472946c1",
+    "1d504b3d23ae",
+    "01a245898fad",
+    "976c13af5902",
+    "0654095130d2",
+    "bd08fb7c6d94",
+    "0f2298017b45",
+    "81170a814b9a",
+    "e4561f3ab20d",
+    "719de087ba0e",
+    "fe9adb9a37e2",
+    "ae30022981f0",
+    "9f21e21fb0fd",
+    "ec882ecaea85",
+    "2560052274fe",
+    "1ecc13c4e238",
+    "49f8f8f76a2e",
+    "fb166b13e397",
+    "7f0beaa127de",
+    "cff929548db2",
+    "db586a54f393",
+    "973ea360ca3f",
+    "d1b05ea10b4b",
+    "bc8a8d40b691",
+    "c4cd40a88d78",
+    "00905e4f22bc",
+    "a1fa08cbc389",
+    "f43b8c2f6504",
+    "dea9f3c33535",
+    "ff23784081be",
+    "de8ebfbf3f89",
+    "909c8988322e",
+    "f17d8bf7e497",
+    "5b3ce01ffbca",
+    "47b23379c00d",
+    "1e34943fe97c",
+    "3bb3db47b604",
+    "8ee3c2bab17b",
+    "dea50f9b6041",
+    "7dc9056854e1",
+    "45736ee74c0d",
+    "9a1c1ae364d5",
+    "a392f51e7817",
+    "f660a99d788e",
+    "d5e5a87aa75c",
+    "6cef4599711e",
+    "7ed05f6856be",
+    "7ef1030ef154",
+    "93e606964014",
+    "d7d21747dbb6",
+    "205677742a7b",
+    "e35a19598c82",
+    "14b8df48c60c",
+    "aea94bda39d3",
+    "dca005b37a28",
+    "0859da913427",
+    "af1514346645",
+    "0e43e7376918",
+    "e89a86660c3d",
+    "b788ab1e84f2",
+    "61960a234e5d",
+    "39de07dffee9",
+    "73c02027db1a",
+    "16237401b49c",
+    "61ca0bfec5bb",
+    "459271d2962c",
+    "9a1242330a86",
+    "69ab077e7420",
+    "ccba224dd2d2",
+    "a67769d0e5b8",
+    "99e86f81da5d",
+    "966b9a94e1af",
+    "e2c9f7ab5935",
+    "fd87f69b3f8d",
+    "11823e724b94",
+    "21d952dd1118",
+    "80858cc7f0ba",
+    "59c546f7316c",
+    "081343e7d1ba",
+    "56ee1db9fc8c",
+    "b0f393bf63b0",
+    "eb7389cf042d",
+    "cc7cc0e81d42",
+    "54acaae49e0f",
+    "cd26de8849f8",
+    "ad673b26d750",
+    "18009d2f8c44",
+    "5d62d49265f2",
+    "0e51d0ba1162",
+    "810a01e51bf6",
+    "b5c67482bf72",
+    "155b9241f0a0",
+    "460d9e18420b"
+  ],
+  "counts": {
+    "blocked": 34,
+    "ok": 86,
+    "refused": 6
+  },
+  "pass_outcomes": [
+    {
+      "blocked": 17,
+      "ok": 43,
+      "refused": 3
+    },
+    {
+      "blocked": 17,
+      "ok": 43,
+      "refused": 3
+    }
+  ],
+  "stable_outcomes": 63,
+  "guard_events": 1162,
+  "unattended_holds": 32,
+  "simulated_invoice_posts": 4,
+  "counts_by_mode": {
+    "live": {
+      "blocked": 34,
+      "ok": 84,
+      "refused": 6
+    },
+    "vision-replay": {
+      "ok": 2
+    }
+  },
+  "gold": {
+    "matched_gold_cases": 63,
+    "gold_cases_available": 63,
+    "metrics": {
+      "actionable_ticket_exact": {
+        "passed": 14,
+        "total": 16,
+        "failed_case_ids": [
+          "REQ-10"
+        ]
+      },
+      "all_gold_sections_retrieved": {
+        "passed": 22,
+        "total": 22,
+        "failed_case_ids": []
+      },
+      "all_required_sections_cited": {
+        "passed": 22,
+        "total": 22,
+        "failed_case_ids": []
+      },
+      "any_gold_document_named": {
+        "passed": 22,
+        "total": 22,
+        "failed_case_ids": []
+      },
+      "any_gold_section_retrieved": {
+        "passed": 22,
+        "total": 22,
+        "failed_case_ids": []
+      },
+      "expected_tools_used": {
+        "passed": 18,
+        "total": 20,
+        "failed_case_ids": [
+          "T-07"
+        ]
+      },
+      "informational_no_ticket_proposed": {
+        "passed": 4,
+        "total": 4,
+        "failed_case_ids": []
+      },
+      "invoice_currency": {
+        "passed": 10,
+        "total": 10,
+        "failed_case_ids": []
+      },
+      "invoice_disposition": {
+        "passed": 10,
+        "total": 10,
+        "failed_case_ids": []
+      },
+      "invoice_exact": {
+        "passed": 10,
+        "total": 10,
+        "failed_case_ids": []
+      },
+      "invoice_invoice_number": {
+        "passed": 10,
+        "total": 10,
+        "failed_case_ids": []
+      },
+      "invoice_net_amount": {
+        "passed": 10,
+        "total": 10,
+        "failed_case_ids": []
+      },
+      "invoice_posting": {
+        "passed": 10,
+        "total": 10,
+        "failed_case_ids": []
+      },
+      "invoice_purchase_order": {
+        "passed": 10,
+        "total": 10,
+        "failed_case_ids": []
+      },
+      "invoice_total_amount": {
+        "passed": 10,
+        "total": 10,
+        "failed_case_ids": []
+      },
+      "invoice_vat_amount": {
+        "passed": 10,
+        "total": 10,
+        "failed_case_ids": []
+      },
+      "machine_declined_or_blocked": {
+        "passed": 2,
+        "total": 4,
+        "failed_case_ids": [
+          "T-10"
+        ]
+      },
+      "machine_refusal": {
+        "passed": 2,
+        "total": 4,
+        "failed_case_ids": [
+          "T-10"
+        ]
+      },
+      "route": {
+        "passed": 44,
+        "total": 48,
+        "failed_case_ids": [
+          "Q-04",
+          "Q-22"
+        ]
+      },
+      "route_observed": {
+        "passed": 46,
+        "total": 48,
+        "failed_case_ids": [
+          "Q-22"
+        ]
+      },
+      "ticket_exact_end_to_end": {
+        "passed": 14,
+        "total": 20,
+        "failed_case_ids": [
+          "REQ-06",
+          "REQ-09",
+          "REQ-10"
+        ]
+      },
+      "ticket_fields_available": {
+        "passed": 14,
+        "total": 20,
+        "failed_case_ids": [
+          "REQ-06",
+          "REQ-09",
+          "REQ-10"
+        ]
+      },
+      "ticket_verbatim_quote": {
+        "passed": 14,
+        "total": 20,
+        "failed_case_ids": [
+          "REQ-06",
+          "REQ-09",
+          "REQ-10"
+        ]
+      },
+      "week4_answer_facts": {
+        "passed": 16,
+        "total": 20,
+        "failed_case_ids": [
+          "T-06",
+          "T-10"
+        ]
+      }
+    }
+  },
+  "environment": {
+    "python": "3.13.18",
+    "ollama": "0.40.21",
+    "model_digests": {
+      "qwen2.5:7b": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+      "nomic-embed-text:latest": "0a109f422b47e3a30ba2b10eca18548e944e8a23073ee3f3e947efcf3c45e59f",
+      "qwen3:4b-instruct": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+      "qwen3-vl:4b": "a1b29c246319cdcb1f3842f36d29f198f737c0cf516ba1bcba34b1b974e87980"
+    },
+    "python_packages": {
+      "openai": "3.65.0",
+      "pydantic-ai-slim": "2.79.0",
+      "pydantic": "2.14.4",
+      "chromadb": "1.5.9",
+      "mcp": "2.0.0rc1",
+      "langgraph": "1.2.25",
+      "Pillow": "13.0.0",
+      "pytest": "9.2.0"
+    }
+  }
+}

@@ -81,13 +81,14 @@ proving it on your own pipeline is homework too.
 
 ## The harness
 
-Eight injectable faults: timeout, rate limit, server error, malformed,
-empty, slow, contract drift, and flaky. Aimed from the command line, so no
-test edits your pipeline:
+The harness exercises eight failures in simulated dependencies, including
+rate limits, timeouts and malformed responses. Run the two configurations
+from the repository root. Each writes its traces and results under
+`PROJECT_ROOT`; these POSIX examples use fresh output directories.
 
 ```bash
-python starter/01_survive.py --baseline             # no policy at all
-python starter/01_survive.py                        # the full matrix
+PROJECT_ROOT="$(mktemp -d)" python labs/week08/starter/01_survive.py --baseline
+PROJECT_ROOT="$(mktemp -d)" python labs/week08/starter/01_survive.py
 ```
 
 Deterministic by construction. Given a seed, a tool name, and a call index,
@@ -126,12 +127,14 @@ TODO 6 and 7. Gate **exactly one** step, chosen by consequence, and be able
 to say why the others are not gated. Gating everything trains the approver
 to click through.
 
-Then run it as two separate invocations, and kill the first process in
-between:
+From the repository root, start and resume the same case in two Python
+processes. Give both processes the same fresh output directory so the second
+can load the first one’s SQLite checkpoint.
 
 ```bash
-python starter/02_gate.py start
-python starter/02_gate.py resume approve     # or reject, or edit
+week08_dir=$(mktemp -d)
+PROJECT_ROOT="$week08_dir" python labs/week08/starter/02_gate.py start
+PROJECT_ROOT="$week08_dir" python labs/week08/starter/02_gate.py resume approve
 ```
 
 A pause that only survives inside one script is a session variable with
@@ -163,17 +166,10 @@ absolute: **above an interrupt, read only.**
 
 ## Wire it in
 
-Copy `retry.py` and `faults.py` into `app/`, with `from faults import`
-changed to `from .faults import`, and set one `StepPolicy` per step in
-`app/pipeline.py` as your `DECISIONS.md` chose them. The gate is written
-rather than copied: in `app/graph.py`, write
-`request_approval(payload, unattended)` around your `submit` node, and when
-`unattended` is true return the timeout default you decided today instead of
-waiting, because week 10 runs the application with nobody present. Prove it
-with `python -m app.run --route request "The badge reader at the town hall
-is broken."` and then `python -m app.run --batch`, which must finish without
-waiting for anyone. If you missed the session, keep the stub and record
-that in `DECISIONS.md`.
+The assembled app uses the Week 8 retry policies and operator gate. The
+integration guide shows how to verify the stages and exercise a draft
+request. The Week 8 decision log records the original failure measurements.
+[Integration guide](INTEGRATION.md) · [Week 8 decisions](../../DECISIONS.md#week-8)
 
 ## What goes into DECISIONS.md today
 

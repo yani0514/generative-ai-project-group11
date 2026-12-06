@@ -1,4 +1,4 @@
-2026-12-01 | Windows 11 Pro 10.0.26300 | Python 3.13.2 x64 | SQLite 3.45.3
+2026-12-01 | Python 3.13.2 | SQLite 3.45.3
 From the repository root in the existing .venv; PYTHONDONTWRITEBYTECODE=1.
 python -m pip check (before)
 No broken requirements found.
@@ -71,10 +71,10 @@ Traceback (most recent call last):
   File "labs/week08/interrupt_smoke_test.py", line 71, in main
     DB.unlink(missing_ok=True)
     ~~~~~~~~~^^^^^^^^^^^^^^^^^
-  File "C:\Users\yanis\AppData\Local\Programs\Python\Python313\Lib\pathlib\_local.py", line 746, in unlink
+  File "<PYTHON>\Lib\pathlib\_local.py", line 746, in unlink
     os.unlink(self)
     ~~~~~~~~~^^^^^^
-PermissionError: [WinError 32] The process cannot access the file because it is being used by another process: 'C:\\Users\\yanis\\AppData\\Local\\Temp\\week08-smoke-interrupt-0104b75e706640da89bf0843648e4f66\\w08_probe.sqlite'
+PermissionError: [WinError 32] The process cannot access the file because it is being used by another process: '<TEMP>\\week08-smoke-interrupt-0104b75e706640da89bf0843648e4f66\\w08_probe.sqlite'
 
 python labs/week08/interrupt_smoke_test.py start
 python labs/week08/interrupt_smoke_test.py resume approve

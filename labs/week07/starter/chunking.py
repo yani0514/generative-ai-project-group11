@@ -29,6 +29,7 @@ class Chunk:
     doc_id: str
     section: str
     text: str
+    status: str = "current"
 
     @property
     def key(self) -> tuple[str, str]:
@@ -73,7 +74,7 @@ def chunk_sections(sections: list[Section], size: int = 600,
         for start in range(0, len(section.text), size - overlap):
             body = section.text[start:start + size]
             chunks.append(Chunk(f"{identity}/{start}", section.doc_id,
-                                section.section, f"{section.section}\n{body}"))
+                                section.section, f"{section.section}\n{body}", section.status))
             if start + size >= len(section.text):
                 break
     return chunks

@@ -105,8 +105,10 @@ the other two cost.
 
 ## Working with the recording
 
+Run from the repository root with the project environment active.
+
 ```bash
-python starter/01_compare.py --replay
+python labs/week05/starter/01_compare.py --replay
 ```
 
 Week 5's recording is different from weeks 1 to 4. Those record model calls

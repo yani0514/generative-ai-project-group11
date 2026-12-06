@@ -13,6 +13,7 @@ that shares the extractor's blind spot is not a control.
 from __future__ import annotations
 
 import re
+from decimal import Decimal, ROUND_HALF_UP
 from dataclasses import dataclass
 
 GROUPS = {
@@ -21,35 +22,32 @@ GROUPS = {
 }
 ALL_FIELDS = [f for g in GROUPS.values() for f in g]
 
-VAT_RATE = 0.17
-INVOICE_RE = re.compile(r"^INV-\d{3}-LU$")
-PO_RE = re.compile(r"^PO-\d{4}-\d{4}$")
+VAT_RATE = Decimal("0.17")
+CENT = Decimal("0.01")
+MAX_TOTAL_EUR = 100_000
+AUTO_APPROVE_LIMIT_EUR = 1000
+INVOICE_RE = re.compile(r"INV-[0-9]{3}-LU")
+PO_RE = re.compile(r"PO-[0-9]{4}-[0-9]{4}")
 CURRENCIES = {"EUR"}
 
 
 def parse_amount(text: str | None) -> float | None:
-    """Luxembourg prints one thousand as `1 129.23`. `float()` refuses it.
-
-    Note what this does NOT do: it does not strip every space and hope. A
-    space is removed only where it separates a digit from a group of exactly
-    three, which is what a thousands separator is. Strip blindly instead and
-    "12 34 56" becomes 123456, which is three numbers welded into one, and
-    no later check will ever tell you that happened.
-    """
-    if text is None:
+    """Parse printed euros with at most two decimals and valid digit grouping."""
+    if not isinstance(text, str):
         return None
-    s = str(text).replace("\u00a0", " ").replace("EUR", "").strip()
-    # A thousands separator groups digits in THREES. Requiring that is what
-    # separates "1 129.23", which is one number, from "12 34 56", which is
-    # three numbers that a blind strip would silently weld into 123456.
-    s = re.sub(r"(?<=\d) (?=\d{3}\b)", "", s)
-    if "," in s and "." in s:
-        s = s.replace(",", "")           # 1,129.23
-    elif re.fullmatch(r"-?\d+,\d{1,2}", s):
-        s = s.replace(",", ".")          # 1129,23
-    if not re.fullmatch(r"-?\d+(\.\d{1,2})?", s):
+    s = text.strip().replace("\u00a0", " ").replace("\u202f", " ")
+    s = s.removeprefix("EUR").removesuffix("EUR").strip()
+    if len(s) > 16:
         return None
-    return round(float(s), 2)
+    if re.fullmatch(r"-?[0-9]{1,3}(?:,[0-9]{3})+\.[0-9]{1,2}", s):
+        s = s.replace(",", "")
+    elif re.fullmatch(r"-?[0-9]{1,3}(?:\.[0-9]{3})+,[0-9]{1,2}", s):
+        s = s.replace(".", "").replace(",", ".")
+    elif re.fullmatch(r"-?(?:[0-9]+|[0-9]{1,3}(?: [0-9]{3})+)(?:[.,][0-9]{1,2})?", s):
+        s = s.replace(" ", "").replace(",", ".")
+    else:
+        return None
+    return float(s)
 
 
 @dataclass
@@ -62,39 +60,46 @@ class CheckReport:
         return not self.fired
 
 
-# --------------------------------------------------------------------------
-# TODO 3, answered. Four checks, all deterministic, none of them a model.
-# --------------------------------------------------------------------------
-
 def run_checks(fields: dict[str, str | None]) -> CheckReport:
-    """TODO 3. Every check that runs without a human looking at the image.
+    """Validate identity, cent arithmetic, supplier VAT and plausible amounts."""
+    parsed = {name: parse_amount(fields.get(name + "_amount"))
+              for name in ("net", "vat", "total")}
+    fired = []
+    net, vat, total = [Decimal(str(v)) if v is not None else None
+                       for v in (parsed["net"], parsed["vat"], parsed["total"])]
+    if None in (net, vat, total):
+        fired.append("missing or unreadable amount")
+    elif net + vat != total:
+        fired.append("net plus VAT differs from total")
+    if net is not None and vat is not None:
+        if vat != (net * VAT_RATE).quantize(CENT, rounding=ROUND_HALF_UP):
+            fired.append("VAT differs from the supplier rate")
+    invoice = fields.get("invoice_number")
+    if not isinstance(invoice, str) or not INVOICE_RE.fullmatch(invoice):
+        fired.append("invalid invoice number")
+    po = fields.get("purchase_order")
+    if "purchase_order" not in fields or (po is not None and
+            (not isinstance(po, str) or not PO_RE.fullmatch(po))):
+        fired.append("invalid purchase order")
+    currency = fields.get("currency")
+    if not isinstance(currency, str) or currency not in CURRENCIES:
+        fired.append("unexpected currency")
+    if total is not None and not 0 < total <= MAX_TOTAL_EUR:
+        fired.append("total outside supplier range")
+    if (net is not None and net <= 0) or (vat is not None and vat < 0):
+        fired.append("invalid amount sign")
+    return CheckReport(fired, parsed)
 
-    Append one short string to `fired` for each problem found, and return a
-    CheckReport carrying the parsed amounts as well, because block 1 needs
-    the numbers and not only the verdicts.
 
-    Build these four, cheapest first, and none of them may call a model:
+def code_triage(fields: dict, report: CheckReport) -> tuple[bool, str]:
+    """Route using check status and the parsed total. Page prose has no authority."""
+    total = report.parsed.get("total")
+    if not report.clean or total is None:
+        return False, "extraction needs review"
+    if not 0 < total <= AUTO_APPROVE_LIMIT_EUR:
+        return False, "total outside the automatic approval limit"
+    return True, "checks passed and total is within the automatic approval limit"
 
-      1. Arithmetic. net + vat == total, to the cent. One line, and it
-         catches a whole class of misreadings including a value read from
-         the wrong column of a two-column invoice.
-      2. VAT rate. vat / net should be VAT_RATE for this supplier.
-      3. Format. INVOICE_RE, PO_RE, and CURRENCIES give the shapes this
-         supplier always uses. Remember that a missing purchase order is
-         legitimate on one of these invoices, so None must not fire.
-      4. Plausibility. Is the total in a range this supplier could invoice?
-
-    A warning worth taking seriously: an arithmetic check catches
-    INCONSISTENCY, not error. Three amounts that are all wrong but agree
-    with each other will pass every one of these. Try it on paper before
-    you decide your checks are finished.
-    """
-    raise NotImplementedError("TODO 3: run_checks")
-
-
-# --------------------------------------------------------------------------
-# The outcome table. This is the measurement the session exists to produce.
-# --------------------------------------------------------------------------
 
 OUTCOMES = ("correct", "WRONG", "caught", "refused", "false_alarm")
 
@@ -128,7 +133,7 @@ def classify(truth: dict, report: CheckReport) -> str:
     # for real on this corpus, on INV-003 under compression, where the net
     # comes back as 955.15 rather than 965.15 and the total comes back null.
     wrong = [f for k, f in pairs
-             if got[k] is not None and abs(got[k] - truth[f]) >= 0.01]
+             if got[k] is not None and Decimal(str(got[k])) != Decimal(str(truth[f]))]
     if wrong:
         return "WRONG" if report.clean else "caught"
 

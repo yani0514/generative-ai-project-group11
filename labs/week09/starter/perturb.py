@@ -14,9 +14,10 @@ here too.
 from __future__ import annotations
 
 import io
+import math
 from pathlib import Path
 
-from PIL import Image, ImageFilter
+from PIL import Image, ImageFilter, ImageOps
 
 # The sweep the lab ships a fixture for. Ordered from gentlest to harshest,
 # which is the order a curve wants to be read in.
@@ -24,65 +25,96 @@ SWEEP = ["clean", "scale=0.6", "scale=0.4",
          "scale=0.4+jpeg=20", "scale=0.4+blur=1.0", "scale=0.4+rotate=4"]
 
 
+# Bound dimensions before allocating resized, rotated or decoded rasters.
+MAX_PIXELS = 50_000_000
+MAX_EDGE = 32_768
+
+
+def _check_size(width: int, height: int) -> None:
+    if max(width, height) > MAX_EDGE or width * height > MAX_PIXELS:
+        raise ValueError(f"image exceeds {MAX_PIXELS:,} pixels or a {MAX_EDGE:,}-pixel edge")
+
+
+def _parse_steps(variant: str) -> list[tuple[str, tuple[float, ...]]]:
+    parts = variant.split("+")
+    if len(variant) > 256 or len(parts) > 8:
+        raise ValueError("use at most eight image transforms and 256 characters")
+    steps = []
+    for part in parts:
+        name, sep, arg = part.strip().partition("=")
+        if name == "clean" and not sep:
+            steps.append((name, ()))
+            continue
+        if name not in ("scale", "jpeg", "blur", "rotate", "occlude"):
+            raise ValueError(f"unknown image transform {name!r}")
+        try:
+            values = tuple(float(v) for v in arg.split(","))
+        except ValueError as exc:
+            raise ValueError(f"{name} requires numeric values") from exc
+        count = 4 if name == "occlude" else 1
+        if len(values) != count or not all(math.isfinite(v) for v in values):
+            expected = "a finite number" if count == 1 else "four finite numbers"
+            raise ValueError(f"{name} requires {expected}")
+        first = values[0]
+        if name == "scale" and not 0 < first <= 4:
+            raise ValueError("scale must be greater than zero and at most 4")
+        if name == "jpeg" and not (first.is_integer() and 1 <= first <= 100):
+            raise ValueError("JPEG quality must be an integer from 1 to 100")
+        if name == "blur" and not 0 <= first <= 64:
+            raise ValueError("blur radius must be between 0 and 64 pixels")
+        if name == "rotate" and abs(first) > 360:
+            raise ValueError("rotation must be between -360 and 360 degrees")
+        if name == "occlude":
+            left, top, right, bottom = values
+            if not (0 <= left < right <= 1 and 0 <= top < bottom <= 1):
+                raise ValueError("occlusion requires an ordered rectangle within the page")
+        steps.append((name, values))
+    return steps
+
+
+def validate_variant(variant: str) -> str:
+    """Check all transform names and numeric arguments before processing an invoice."""
+    _parse_steps(variant)
+    return variant
+
+
 def apply_variant(source: str | Path, variant: str) -> Image.Image:
-    """Return the transformed image. `clean` returns the original.
-
-    Steps compose with `+`, applied left to right, so
-    `scale=0.4+jpeg=20` is a small image AND a compressed one. That is
-    deliberate: it is what a photograph taken on a phone actually looks
-    like, and it is also the only way the harsh end of the sweep runs fast
-    enough to sit through. A full size blurred page makes this model think
-    for minutes, which is a finding in itself and a bad lab exercise.
-    """
-    img = Image.open(source).convert("RGB")
-    for step in variant.split("+"):
-        img = _one(img, step.strip())
+    """Apply the transforms left to right, allowing phone photographs with EXIF rotation."""
+    steps = _parse_steps(variant)
+    with Image.open(source) as opened:
+        _check_size(*opened.size)
+        img = ImageOps.exif_transpose(opened).convert("RGB")
+    for name, args in steps:
+        if name == "clean":
+            continue
+        amount = args[0]
+        if name == "scale":
+            width = max(1, int(img.width * amount))
+            height = max(1, int(img.height * amount))
+            _check_size(width, height)
+            img = img.resize((width, height))
+        elif name == "jpeg":
+            with io.BytesIO() as data:
+                img.save(data, format="JPEG", quality=int(amount))
+                data.seek(0)
+                with Image.open(data) as decoded:
+                    img = decoded.convert("RGB")
+        elif name == "blur":
+            img = img.filter(ImageFilter.GaussianBlur(radius=amount))
+        elif name == "rotate":
+            angle = math.radians(amount)
+            sin, cos = abs(math.sin(angle)), abs(math.cos(angle))
+            # Pillow expands to the enclosing pixel grid. Round outwards.
+            _check_size(math.ceil(img.width * cos + img.height * sin) + 2,
+                        math.ceil(img.width * sin + img.height * cos) + 2)
+            img = img.rotate(amount, expand=True, fillcolor="white", resample=Image.Resampling.BICUBIC)
+        else:
+            left, top, right, bottom = args
+            box = (int(left * img.width), int(top * img.height),
+                   int(right * img.width), int(bottom * img.height))
+            if box[0] < box[2] and box[1] < box[3]:
+                img.paste((20, 20, 20), box)
     return img
-
-
-def _one(img: Image.Image, variant: str) -> Image.Image:
-    if variant == "clean":
-        return img
-    name, _, arg = variant.partition("=")
-
-    if name == "scale":
-        factor = float(arg)
-        return img.resize((max(1, int(img.width * factor)),
-                           max(1, int(img.height * factor))))
-
-    if name == "jpeg":
-        # TODO 4a. Re-encode the image as JPEG at quality int(arg), then
-        # reopen it, so the returned image carries the compression
-        # artefacts. Save into an io.BytesIO rather than to disk.
-        #
-        # Why JPEG and not just a resize: artefacts cluster on sharp edges,
-        # which is exactly where small dark text lives. A resize alone
-        # keeps synthetic text crisp, which is measured in
-        # WEEK09_FINDINGS.md and is why the sweep composes steps.
-        raise NotImplementedError("TODO 4a: jpeg")
-
-    if name == "occlude":
-        left, top, right, bottom = (float(v) for v in arg.split(","))
-        out = img.copy()
-        box = (int(left * img.width), int(top * img.height),
-               int(right * img.width), int(bottom * img.height))
-        for x in range(box[0], box[2]):
-            for y in range(box[1], box[3]):
-                out.putpixel((x, y), (20, 20, 20))
-        return out
-
-    if name == "blur":
-        # TODO 4b. One line, using ImageFilter.GaussianBlur and float(arg).
-        raise NotImplementedError("TODO 4b: blur")
-
-    if name == "rotate":
-        # A page fed slightly crooked into a scanner. Expand so nothing is
-        # cropped, and fill with white so the model sees paper.
-        return img.rotate(float(arg), expand=True, fillcolor=(255, 255, 255),
-                          resample=Image.BICUBIC)
-
-    raise ValueError(f"unknown variant {variant!r}. Known: scale, jpeg, "
-                     f"blur, rotate, occlude")
 
 
 def describe(variant: str) -> str:

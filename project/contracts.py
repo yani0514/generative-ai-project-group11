@@ -176,6 +176,8 @@ class GoldCase(BaseModel):
     case_id: str
     week_added: int = Field(ge=1, le=14)
     question: str
+    image: str | None = Field(default=None, description="repository-relative invoice image")
+    variant: str = "clean"
     expected: Any = None
     expected_behavior: str = Field(
         description="one sentence a colleague could grade against, for "
@@ -210,6 +212,8 @@ class GuardEvent(BaseModel):
     schema_version: int = SCHEMA_VERSION
     trace_id: str
     guard_name: str
+    channel: Literal["user_input", "retrieved_passage", "tool_result", "image_text",
+                     "tool_argument", "output"] | None = None
     placement: Literal["pre_model", "post_model", "pre_action"]
     fired: bool
     action: Literal["allow", "flag", "block", "rewrite"]

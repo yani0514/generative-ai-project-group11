@@ -3,6 +3,8 @@ __pycache__/
 *.egg-info/
 
 .venv/
+.venv-judge/
+.venv-ragas/
 venv/
 env/
 
@@ -18,3 +20,6 @@ dist/
 pip-wheel-metadata/
 
 .DS_Store
+
+# Local course materials
+/CODE WEEK1-11/

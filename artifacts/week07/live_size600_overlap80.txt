@@ -32,7 +32,7 @@ Q12  unanswerable        -         -        -   unanswerable
 
   dense: gold chunk in the top 5 on 10/11 questions
   dense beats keyword on 6, keyword beats dense on 1
-Results: D:\Yanislav\University of Luxembourg\Semester 5\Generative AI\generative-ai-project-group11\artifacts\week07\live_size600_overlap80.json
+Results: <PROJECT_ROOT>\artifacts\week07\live_size600_overlap80.json
 
 gold set loaded from: own
 gold set now holds 58 cases

@@ -137,8 +137,9 @@ Six entries. Template in `starter/DECISIONS_week06_section.md`.
 ## Homework
 
 - Build the A2A channel yourself from the marked sections.
-- Add an authorization check on the handle: today anyone holding it can read
-  the case. Week 12 will attack that.
+- This checkout binds case and fact handles to their owner. The two-server
+  check provisions synthetic credentials and verifies the authorization boundary.
+  [Run the memory checks](../../README.md#what-the-app-does) · [Authorization tests](tests/test_authorization.py)
 - `python -m project.verify` passing.
 
 ## If you finish early

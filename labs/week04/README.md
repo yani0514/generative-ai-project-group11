@@ -121,6 +121,8 @@ Write your prediction down before you run it.
 
 ## Working with the recording
 
+Run the recording from `labs/week04` with the project environment active.
+
 ```bash
 python starter/01_run.py --replay
 ```

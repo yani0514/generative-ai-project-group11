@@ -36,8 +36,8 @@ system), and outcome 12 (justifying trade-offs). The gold set feeds outcome
 Read AIE-Huyen chapter 5, in particular the sections on clear and explicit
 instructions and on in-context learning. Skim ADP-Gulli Appendix A.
 
-Have week 1 committed, and run `python 00_preflight.py` from the week 1 lab
-once so your model is loaded. The first schema-constrained call after a cold
+Have week 1 committed, and run `python labs/week01/starter/00_preflight.py` from the repository
+root so your model is loaded. The first schema-constrained call after a cold
 start takes several minutes while the grammar compiles. Every call after
 that takes about four seconds. Do not discover this at minute three.
 
@@ -71,11 +71,16 @@ to see a difference and nowhere near enough to be confident about one.
 
 ## Working with the recording
 
-Every model answer for every variant is recorded in `fixtures/replay.json`,
-sixty calls in all.
+The fixture contains sixty recorded calls. The zero-shot script writes a new
+ten-case gold set. To keep the assembled application's gold set intact, run
+the lab with a separate output directory containing a copy of the fixture.
+From the repository root in a POSIX shell:
 
 ```bash
-python starter/01_zero_shot.py --replay      # instant, no model
+week02_dir=$(mktemp -d)
+mkdir -p "$week02_dir/labs/week02/fixtures"
+cp labs/week02/fixtures/replay.json "$week02_dir/labs/week02/fixtures/"
+PROJECT_ROOT="$week02_dir" python labs/week02/starter/01_zero_shot.py --replay
 ```
 
 Write your scorer against the recording. It runs in well under a second, so

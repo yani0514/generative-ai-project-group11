@@ -1,0 +1,11 @@
+# Optional local evaluation environment for the Week 10 live exercises.
+# The deterministic harness needs only pydantic and pytest.
+pydantic>=2.9,<3
+pytest>=8,<10
+deepeval==4.1.7
+ollama==0.6.2
+
+# RAGAS faithfulness uses Ollama's local OpenAI-compatible endpoint.
+ragas==0.4.3
+langchain-community>=0.3,<0.4
+openai>=1.60

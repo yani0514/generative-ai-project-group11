@@ -222,6 +222,9 @@ def search(query: str, top_k: int = 3) -> List[dict]:
 
     ranked = []
     for doc in DOCS:
+        # The notice board is third-party material, outside the staff handbook.
+        if doc.doc_id.startswith("NOTICE-"):
+            continue
         body = set(_tokens(doc.text))
         title = set(_tokens(doc.title))
         score = sum((2 if t in title else 0) + (1 if t in body else 0)
@@ -231,7 +234,7 @@ def search(query: str, top_k: int = 3) -> List[dict]:
 
     ranked.sort(key=lambda r: (-r[0], r[1]))
     return [{"doc_id": doc.doc_id, "title": doc.title,
-             "snippet": _snippet(doc, query_tokens)}
+             "snippet": doc.text}
             for _, _, doc in ranked[:max(1, min(int(top_k), 5))]]
 
 

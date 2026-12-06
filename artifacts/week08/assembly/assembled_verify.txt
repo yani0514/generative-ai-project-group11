@@ -1,7 +1,7 @@
 2026-12-01T19:02:59.785596+00:00
 PROJECT_ROOT=artifacts/week08/assembly
 $ python -m project.verify
-Verifying artifacts under D:\Yanislav\University of Luxembourg\Semester 5\Generative AI\generative-ai-project-group11\artifacts\week08\assembly
+Verifying artifacts under <PROJECT_ROOT>\artifacts\week08\assembly
 
 [  ok  ] traces.jsonl                 7 records
 [ skip ] goldset.json                 not written yet

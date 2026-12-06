@@ -25,13 +25,14 @@ def offline(tmp_path, monkeypatch):
 
 def test_assembled_stages_and_advisory_plan(offline):
     t = pipeline.handle("Which form?", route="info")
-    assert t.notes["stubbed"] == ["vision", "checks"]
+    assert t.notes["stubbed"] == [] and t.week == 12
     assert "Suggested tool sequence: search_services, answer" in t.output
     review = next(s for s in t.steps if s.name == "agents.review")
     assert review.detail["reviewed"] is False and review.detail["verdict"] is None
     assert [r.trace_id for r in read_traces()] == [t.trace_id]
     image = pipeline.handle("Read this.", image="synthetic.png")
-    assert image.outcome == "refused" and all(s.detail["stub"] for s in image.steps)
+    assert image.outcome == "refused" and image.notes["call_failures"] == 2
+    assert all(not s.ok and not s.detail["stub"] for s in image.steps)
 
 
 def test_failed_gate_is_traced_once_without_submission(offline, monkeypatch):
@@ -66,8 +67,13 @@ def test_unattended_batch_records_every_case_and_only_times_out_at_gate(offline,
             for i, q in enumerate(["Which form?", "reader broken"])]
     gs = offline / "goldset.json"
     gs.write_text(GoldSet(cases=rows).model_dump_json(), encoding="utf-8")
-    assert run.main(["--batch", "--goldset", str(gs), "--repeat", "2"]) == 0
+    manifest = offline / "batch.json"
+    assert run.main(["--batch", "--goldset", str(gs), "--repeat", "2",
+                     "--batch-report", str(manifest)]) == 0
     traces = read_traces()
+    report = json.loads(manifest.read_text())
+    assert report["trace_ids"] == [t.trace_id for t in traces]
+    assert report["cases_per_pass"] == report["passes"] == 2
     assert [t.case_id for t in traces] == ["0", "1", "0", "1"]
     assert len({t.trace_id for t in traces}) == 4
     assert all(t.notes["source"] == "app" and t.notes["unattended"] for t in traces)

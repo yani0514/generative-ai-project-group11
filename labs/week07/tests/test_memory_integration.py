@@ -48,7 +48,7 @@ def test_private_semantic_scope_replacement_and_deletion(tmp_path, monkeypatch):
     assert MemoryStore.load(store.path).search("Alice", query) == []
 
 
-def test_public_cli_queries_only_a_reused_public_index(monkeypatch, capsys):
+def test_public_cli_queries_only_a_reused_public_index(tmp_path, monkeypatch, capsys):
     indexed = []
     queries = []
     public = search.Chunk("public1", "RB-ARRIVEE", "Deadline", "Deadline\nPublic information")
@@ -67,7 +67,9 @@ def test_public_cli_queries_only_a_reused_public_index(monkeypatch, capsys):
     monkeypatch.setattr(MemoryStore, "load", reject_private_read)
     monkeypatch.setattr(search, "load_chunks", lambda size, overlap: [public])
     monkeypatch.setattr(search, "DenseIndex", Index)
-    monkeypatch.setattr(sys, "argv", ["app.run", "--subject", "Alice", "address"])
+    monkeypatch.setenv("PROJECT_ROOT", str(tmp_path))
+    monkeypatch.setattr(run.pipeline.router, "respond", lambda *args: ("OK", {}))
+    monkeypatch.setattr(sys, "argv", ["app.run", "--subject", "Alice", "--route", "other", "address"])
     search.public_index.cache_clear()
     try:
         run.main()

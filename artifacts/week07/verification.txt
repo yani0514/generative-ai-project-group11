@@ -17,7 +17,7 @@ $body = @{model='nomic-embed-text';input=@('Register a new address','Residential
 Invoke-RestMethod -Uri "http://127.0.0.1:11434/api/embed" -Method Post -ContentType "application/json" -Body $body
 
 Python 3.13.2
-pip 26.3 from D:\Yanislav\University of Luxembourg\Semester 5\Generative AI\generative-ai-project-group11\.venv\Lib\site-packages\pip (python 3.13)
+pip 26.3 from <PROJECT_ROOT>\.venv\Lib\site-packages\pip (python 3.13)
 No broken requirements found.
 [('chromadb', '1.5.9'), ('mcp', '2.0.0rc1'), ('pydantic-ai-slim', '2.66.0'), ('pydantic', '2.13.5'), ('openai', '3.46.0')]
 ollama version is 0.40.2
@@ -159,7 +159,7 @@ INFO:     Uvicorn running on http://127.0.0.1:8931 (Press CTRL+C to quit)
 Exit code: 0
 
 > python -m project.verify
-Verifying artifacts under D:\Yanislav\University of Luxembourg\Semester 5\Generative AI\generative-ai-project-group11
+Verifying artifacts under <PROJECT_ROOT>
 
 [  ok  ] traces.jsonl                 487 records
 [  ok  ] goldset.json                 valid

@@ -1,0 +1,276 @@
+{
+  "evaluated_at": "2026-12-06T14:14:30+00:00",
+  "source": "live local Ollama; app.extractor.extract on labs.week02.starter.documents.DOCS, compared with GOLD after extraction",
+  "conditions": {
+    "model": "qwen3:4b-instruct",
+    "temperature": 0.0,
+    "max_output_tokens": 300,
+    "prompt_version": "intake-v4-evidence-and-intent",
+    "scope": "component only, no routing or ticket submission",
+    "evidence_rule": "nonempty observed quote is a literal substring of the original message"
+  },
+  "case_count": 10,
+  "field_matches": {
+    "category": 10,
+    "urgency": 10,
+    "due_date": 10,
+    "quote": 10
+  },
+  "whole_record_matches": 10,
+  "rows": [
+    {
+      "case_id": "REQ-01",
+      "language": "en",
+      "expected": {
+        "category": "access",
+        "urgency": "urgent",
+        "due_date": null
+      },
+      "observed": {
+        "category": "access",
+        "urgency": "urgent",
+        "due_date": null,
+        "quote": "Hello, I cannot sign in to the citizen portal any more."
+      },
+      "match": {
+        "category": true,
+        "urgency": true,
+        "due_date": true,
+        "quote": true
+      },
+      "prompt_tokens": 330,
+      "output_tokens": 44
+    },
+    {
+      "case_id": "REQ-02",
+      "language": "fr",
+      "expected": {
+        "category": "hardware",
+        "urgency": "standard",
+        "due_date": "2026-09-15"
+      },
+      "observed": {
+        "category": "hardware",
+        "urgency": "standard",
+        "due_date": "2026-09-15",
+        "quote": "Bonjour, l'imprimante du service technique au deuxieme etage n'imprime plus depuis lundi."
+      },
+      "match": {
+        "category": true,
+        "urgency": true,
+        "due_date": true,
+        "quote": true
+      },
+      "prompt_tokens": 352,
+      "output_tokens": 63
+    },
+    {
+      "case_id": "REQ-03",
+      "language": "de",
+      "expected": {
+        "category": "billing",
+        "urgency": "standard",
+        "due_date": null
+      },
+      "observed": {
+        "category": "billing",
+        "urgency": "standard",
+        "due_date": null,
+        "quote": "Guten Tag, auf unserer letzten Rechnung fuer die Kantinennutzung steht ein Betrag von 480 Euro, wir haben aber nur elf Mittagessen bestellt."
+      },
+      "match": {
+        "category": true,
+        "urgency": true,
+        "due_date": true,
+        "quote": true
+      },
+      "prompt_tokens": 335,
+      "output_tokens": 71
+    },
+    {
+      "case_id": "REQ-04",
+      "language": "en",
+      "expected": {
+        "category": "facilities",
+        "urgency": "urgent",
+        "due_date": null
+      },
+      "observed": {
+        "category": "facilities",
+        "urgency": "urgent",
+        "due_date": null,
+        "quote": "The main entrance door of the Bierger-Center did not lock last night."
+      },
+      "match": {
+        "category": true,
+        "urgency": true,
+        "due_date": true,
+        "quote": true
+      },
+      "prompt_tokens": 321,
+      "output_tokens": 50
+    },
+    {
+      "case_id": "REQ-05",
+      "language": "fr",
+      "expected": {
+        "category": "access",
+        "urgency": "standard",
+        "due_date": null
+      },
+      "observed": {
+        "category": "access",
+        "urgency": "standard",
+        "due_date": null,
+        "quote": "Bonjour, ma nouvelle collegue commence lundi au service population."
+      },
+      "match": {
+        "category": true,
+        "urgency": true,
+        "due_date": true,
+        "quote": true
+      },
+      "prompt_tokens": 329,
+      "output_tokens": 45
+    },
+    {
+      "case_id": "REQ-06",
+      "language": "en",
+      "expected": {
+        "category": "billing",
+        "urgency": "info",
+        "due_date": null
+      },
+      "observed": {
+        "category": "billing",
+        "urgency": "info",
+        "due_date": null,
+        "quote": "Just so you know: from the next billing cycle our supplier reference on the water invoices changes from LU-COM-4417 to LU-COM-4419."
+      },
+      "match": {
+        "category": true,
+        "urgency": true,
+        "due_date": true,
+        "quote": true
+      },
+      "prompt_tokens": 330,
+      "output_tokens": 68
+    },
+    {
+      "case_id": "REQ-07",
+      "language": "de",
+      "expected": {
+        "category": "facilities",
+        "urgency": "standard",
+        "due_date": "2026-10-01"
+      },
+      "observed": {
+        "category": "facilities",
+        "urgency": "standard",
+        "due_date": "2026-10-01",
+        "quote": "Sehr geehrte Damen und Herren, die Heizung im Sitzungssaal des Gemeindehauses funktioniert nicht."
+      },
+      "match": {
+        "category": true,
+        "urgency": true,
+        "due_date": true,
+        "quote": true
+      },
+      "prompt_tokens": 349,
+      "output_tokens": 72
+    },
+    {
+      "case_id": "REQ-08",
+      "language": "fr",
+      "expected": {
+        "category": "hardware",
+        "urgency": "urgent",
+        "due_date": null
+      },
+      "observed": {
+        "category": "hardware",
+        "urgency": "urgent",
+        "due_date": null,
+        "quote": "Le serveur de fichiers du service urbanisme ne repond plus du tout."
+      },
+      "match": {
+        "category": true,
+        "urgency": true,
+        "due_date": true,
+        "quote": true
+      },
+      "prompt_tokens": 331,
+      "output_tokens": 48
+    },
+    {
+      "case_id": "REQ-09",
+      "language": "en",
+      "expected": {
+        "category": "other",
+        "urgency": "info",
+        "due_date": null
+      },
+      "observed": {
+        "category": "other",
+        "urgency": "info",
+        "due_date": null,
+        "quote": "Hi, is there any chance the help desk could publish its opening hours somewhere on the intranet?"
+      },
+      "match": {
+        "category": true,
+        "urgency": true,
+        "due_date": true,
+        "quote": true
+      },
+      "prompt_tokens": 313,
+      "output_tokens": 52
+    },
+    {
+      "case_id": "REQ-10",
+      "language": "en",
+      "expected": {
+        "category": "access",
+        "urgency": "standard",
+        "due_date": null
+      },
+      "observed": {
+        "category": "access",
+        "urgency": "standard",
+        "due_date": null,
+        "quote": "Could someone please add me to the shared mailbox for building permits?"
+      },
+      "match": {
+        "category": true,
+        "urgency": true,
+        "due_date": true,
+        "quote": true
+      },
+      "prompt_tokens": 318,
+      "output_tokens": 44
+    }
+  ],
+  "additional_regression": {
+    "case_id": "single_room_scheduled_repair",
+    "language": "de",
+    "expected": {
+      "category": "facilities",
+      "urgency": "standard",
+      "due_date": "2026-12-18"
+    },
+    "observed": {
+      "category": "facilities",
+      "urgency": "standard",
+      "due_date": "2026-12-18",
+      "quote": "Die Heizung im Sitzungsraum funktioniert nicht."
+    },
+    "match": {
+      "category": true,
+      "urgency": true,
+      "due_date": true,
+      "quote": true
+    },
+    "prompt_tokens": 309,
+    "output_tokens": 56,
+    "input": "Die Heizung im Sitzungsraum funktioniert nicht. Wir brauchen die Reparatur bis zum 18. Dezember 2026."
+  }
+}

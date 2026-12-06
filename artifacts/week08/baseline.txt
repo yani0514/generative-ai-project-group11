@@ -5,22 +5,22 @@ b191fdbecb2640e907a2648882c21333d0787e2e
 cf98f883aee0d23caa04175e90c002e8104e0890
 294ce613b4f270c81dd14a09d108a8969c2c8b61
 e75776e671e3fdf42b5e35a631cb197b34be8552
-2026-12-01; PROJECT_ROOT=C:\Users\yanis\AppData\Local\Temp\week08-baseline-20f57327b4fd4f1aa37e76d30b98f414
+2026-12-01; PROJECT_ROOT=<TEMP>\week08-baseline-20f57327b4fd4f1aa37e76d30b98f414
 cd labs/week08
 python starter/01_survive.py --baseline
 fault                       search                fees     verdict
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "D:\Yanislav\University of Luxembourg\Semester 5\Generative AI\generative-ai-project-group11\labs\week08\starter\01_survive.py", line 118, in <module>
+  File "<PROJECT_ROOT>\labs\week08\starter\01_survive.py", line 118, in <module>
     raise SystemExit(main())
                      ~~~~^^
-  File "D:\Yanislav\University of Luxembourg\Semester 5\Generative AI\generative-ai-project-group11\labs\week08\starter\01_survive.py", line 96, in main
+  File "<PROJECT_ROOT>\labs\week08\starter\01_survive.py", line 96, in main
     row = run_one(kind, hardened)
-  File "D:\Yanislav\University of Luxembourg\Semester 5\Generative AI\generative-ai-project-group11\labs\week08\starter\01_survive.py", line 43, in run_one
+  File "<PROJECT_ROOT>\labs\week08\starter\01_survive.py", line 43, in run_one
     search = call_with_policy(
         tools.search, plan, "parking vignette", policy=policy,
         fallback=tools.keyword_fallback if hardened else None)
-  File "D:\Yanislav\University of Luxembourg\Semester 5\Generative AI\generative-ai-project-group11\labs\week08\starter\retry.py", line 108, in call_with_policy
+  File "<PROJECT_ROOT>\labs\week08\starter\retry.py", line 108, in call_with_policy
     raise NotImplementedError("TODO 2: the retry ladder")
 NotImplementedError: TODO 2: the retry ladder
 Exit 1

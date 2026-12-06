@@ -23,6 +23,10 @@ class Plan(BaseModel):
     _output_tokens: int = PrivateAttr(default=0)
 
 
+class _PlannerOutput(Plan):
+    steps: list[Literal["search_services", "compute", "answer"]] = Field(min_length=1, max_length=6)
+
+
 class Verdict(BaseModel):
     decision: Literal["approve", "reject"]
     reason: str = Field(max_length=200)
@@ -32,7 +36,7 @@ planner_model = pydantic_ai_model(LARGE)
 # The outer retry policy counts each request. Disable implicit SDK retries.
 planner_model.client.max_retries = 0
 planner = Agent(
-    planner_model, output_type=NativeOutput(Plan), retries=0,
+    planner_model, output_type=NativeOutput(_PlannerOutput), retries=0,
     system_prompt=(
         "Plan a short answer for a Luxembourg commune help desk. Set goal to "
         "a short description of the resident's question. Write one to six "

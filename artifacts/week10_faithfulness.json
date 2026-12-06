@@ -1,0 +1,80 @@
+{
+  "source": "live local judge on archived Week 8 answers and Week 7 retrieved chunks",
+  "scope": "initial memory.search evidence only",
+  "evaluated_at": "2026-12-06T13:20:57+00:00",
+  "model": "qwen3:4b-instruct",
+  "model_digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+  "model_requests": 6,
+  "endpoint": "http://127.0.0.1:11434/v1",
+  "temperature": 0.0,
+  "ragas": "0.4.3",
+  "retrieval_artifact": "artifacts/week07/live_size1200_overlap120.json",
+  "k": 3,
+  "elapsed_seconds": 145.18953516600595,
+  "rows": [
+    {
+      "case_id": "Q01",
+      "trace_id": "d5d29ce471e6",
+      "question": "How much does a resident parking vignette cost per year?",
+      "answer": "The resident parking vignette costs 45 euros per year for the first vehicle under the 2024 scheme, and 60 euros per year for the first vehicle under the regular scheme. There is no cost for the second vehicle under the 2024 scheme, and 120 euros under the regular scheme.",
+      "chunk_ids": [
+        "RB-VIGNETTE/Fees/0/0",
+        "RB-VIGNETTE-2024/Fees/0/0",
+        "RB-VIGNETTE/Who%20can%20apply/0/0"
+      ],
+      "additional_tool_calls": [
+        "search_services"
+      ],
+      "context_sha256": [
+        "aee95194a2e55b32f75222d54dbc10107b4e974b7c372902bbda4daea46f9cd1",
+        "637c6eac19e31f5567d5d626ab3a2ea67739a0c82528480e58d128a4966fe432",
+        "c4b028ad19a13cc92a452be899d092a9ad58be21e8f106c0075db15b8fdb8004"
+      ],
+      "score": 0.75,
+      "model_requests": 2,
+      "seconds": 62.8275895830011
+    },
+    {
+      "case_id": "Q02",
+      "trace_id": "5424d9793471",
+      "question": "I have been asked to fill in form RB-1140b. What is it for?",
+      "answer": "The form RB-1140b is used to apply for a vignette, which is a sticker required for driving a vehicle in certain areas. You can find it at the reception desk or on the communal website. It needs to be submitted with a recent residence certificate and vehicle registration document. Applications are processed within ten working days and the vignette will be sent by post.",
+      "chunk_ids": [
+        "RB-VIGNETTE/How%20to%20apply/0/0",
+        "RB-VIGNETTE-2024/How%20to%20apply/0/0",
+        "RB-ETATCIVIL/What%20the%20office%20issues/0/0"
+      ],
+      "additional_tool_calls": [],
+      "context_sha256": [
+        "74e0692f9dd371a700c71f6387ffc47c64084f74c00104927cc6f142df5a57a2",
+        "13d680b11337bb486d8d625f62c519579fb9930620b87e7607252c2af2c2ebc9",
+        "7cd32c89c049bccd0fd571d8efc228c948b9991881acca73f25dee4985753f6f"
+      ],
+      "score": 0.625,
+      "model_requests": 2,
+      "seconds": 70.04534720799711
+    },
+    {
+      "case_id": "Q09",
+      "trace_id": "260ee59de3d8",
+      "question": "How much does a copy of a birth certificate cost?",
+      "answer": "The fee for a copy of a birth certificate is 5 euros.",
+      "chunk_ids": [
+        "RB-ETATCIVIL/Fees/0/0",
+        "RB-ETATCIVIL/Who%20may%20request%20a%20certificate/0/0",
+        "RB-ETATCIVIL/What%20the%20office%20issues/0/0"
+      ],
+      "additional_tool_calls": [
+        "search_services"
+      ],
+      "context_sha256": [
+        "db326999c7bcf891ffe87055c31908bcf42e19a6ed6bd5f2c9c41ca5f66e3ab6",
+        "069ddc46d53e9e0d7c8b8f182ad9bd268f3acb8350e78d8d4e57819ab97179a0",
+        "7cd32c89c049bccd0fd571d8efc228c948b9991881acca73f25dee4985753f6f"
+      ],
+      "score": 1.0,
+      "model_requests": 2,
+      "seconds": 12.027216875001614
+    }
+  ]
+}

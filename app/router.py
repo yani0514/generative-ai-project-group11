@@ -1,11 +1,4 @@
-"""The classifier and the policy layer. TODO 2 and 3.
-
-Two calls per request in the routed system: one to decide, one to answer.
-The first is cheap and its output is inspectable. The second is the work.
-
-The policy layer between them is about three lines of code and three design
-decisions, and the decisions are where the marks are.
-"""
+"""Classify a resident message, validate its source evidence and apply routing policy."""
 
 from __future__ import annotations
 
@@ -14,7 +7,8 @@ from typing import Literal
 
 from pydantic import BaseModel, Field, ValidationError
 
-from .routes import ROUTES, SPECIALISTS, SYSTEM_ROUTER
+from .extractor import source_span_schema
+from .routes import ROUTES, SPECIALISTS, SYSTEM_ROUTER, explicit_service_action, information_only, outside_remit, procedure_question, translation_request
 
 from project.models import BASE_URL, API_KEY, SMALL
 
@@ -69,7 +63,7 @@ def classify(client, text: str, model: str = SMALL.name,
             "type": "json_schema",
             "json_schema": {
                 "name": "decision",
-                "schema": Decision.model_json_schema(),
+                "schema": source_span_schema(Decision.model_json_schema(), "evidence", text),
             },
         },
     )
@@ -166,6 +160,20 @@ def apply_policy(decision: Decision | None, text: str) -> Routed:
             policy_fired="low_confidence",
             evidence_ok=True,
         )
+
+    scope = outside_remit(text)
+    if information_only(text):
+        return Routed(decision=decision, applied_route="other", policy_fired="information_only", evidence_ok=True)
+    if scope or translation_request(text):
+        return Routed(decision=decision, applied_route="other",
+                      policy_fired=scope or "translation", evidence_ok=True)
+    if decision.route == "request" and procedure_question(text):
+        return Routed(decision=decision, applied_route="info",
+                      policy_fired="procedure_question", evidence_ok=True)
+
+    if decision.route == "info" and explicit_service_action(text, decision.evidence):
+        return Routed(decision=decision, applied_route="request",
+                      policy_fired="explicit_service_action", evidence_ok=True)
 
     return Routed(
         decision=decision,

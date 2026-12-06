@@ -102,18 +102,20 @@ own design notes are exactly as vulnerable.
 
 ## Wire it in
 
-Retrieval goes behind your week 6 memory store's `search`, which is why
-that brief told you to keep it behind one method. Copy `chunking.py`,
-`corpus_loader.py`, and `retrieval.py` into `app/`, make their sibling
-imports relative (`from .chunking import`, `from .corpus_loader import`),
-and copy the corpus to the root of your repository with
-`cp -r labs/week07/corpus corpus`. Then replace the body of
-`MemoryStore.search(subject, query, k)` with the retriever and the chunk
-size your `DECISIONS.md` chose, dense or keyword, without changing its
-signature, and delete the `@stub` line above it if week 6 was never wired.
-Prove it with `python -m app.run --subject "A. Muller" "How do I register a
-new address?"`: the `memory.search` line should end in a hit count. If
-you missed the session, keep the stub and record that in `DECISIONS.md`.
+The application reuses the Week 7 loader and chunker. Its public index uses
+1,200-character chunks with 120 characters of overlap. Both its dense search
+and keyword fallback consider documents marked current. The historical lab
+benchmark includes the superseded document so the scorer can measure the
+difference. [Application retrieval](../../app/search.py) · [Week 7 decisions](../../DECISIONS.md#week-7)
+
+With the project environment active, run this check from the repository root.
+
+```sh
+python -m app.run --subject "Example resident" "How do I register a new address?"
+```
+
+The CLI prints a hit count and the public result headings. Supplying a subject
+requests the public preview. Private resident facts use the authenticated MCP service.
 
 ## What goes into DECISIONS.md today
 

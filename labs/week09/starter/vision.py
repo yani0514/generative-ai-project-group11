@@ -1,18 +1,15 @@
-"""The model boundary for week 9, and the guard that makes it honest.
+"""Week 9 invoice reader. The app extracts identity and amounts in separate calls.
 
-One call reads one GROUP of at most three fields from one image. That is not
-a stylistic choice. Six fields in a single call fails three different ways on
-this model, all of them silently, and `WEEK09_FINDINGS.md` has the numbers.
-
-The important function in this file is `guard`. Every failure this model
-produces arrives as a normal 200 response with `done_reason: stop`, so if you
-only catch exceptions you will catch nothing at all.
+The course recordings include successful six-field reads. Earlier probes also
+produced unusable content inside successful HTTP responses. The same guard
+validates both architectures.
 """
 
 from __future__ import annotations
 
 import base64
 import io
+import http.client
 import json
 import time
 import urllib.error
@@ -22,11 +19,15 @@ from pathlib import Path
 
 from PIL import Image
 
-from perturb import apply_variant
+if __package__:
+    from .perturb import apply_variant
+else:
+    from perturb import apply_variant
 
 MODEL = "qwen3-vl:4b"
 ENDPOINT = "http://127.0.0.1:11434/api/chat"
 TIMEOUT_S = 300
+MAX_OUTPUT_TOKENS = 1024
 
 SYSTEM = (
     "You read Luxembourg invoices. Return each requested field exactly as it "
@@ -70,86 +71,74 @@ def flat_schema(fields: list[str]) -> dict:
             "required": list(fields)}
 
 
-# --------------------------------------------------------------------------
-# TODO 1, answered. Three silent failures, none of them an exception.
-# --------------------------------------------------------------------------
-
 def guard(content: str, thinking: str, done_reason: str,
           fields: list[str]) -> tuple[dict | None, str | None]:
-    """TODO 1. Return (parsed_fields, failure_reason).
+    """Accept an exact flat extraction with at least one usable value."""
+    if done_reason == "length":
+        return None, "generation reached its length limit"
+    if done_reason != "stop":
+        return None, "generation did not finish normally"
+    if not isinstance(content, str) or not content.strip():
+        return None, "empty content with thinking" if thinking else "empty content"
+    try:
+        values = json.loads(content)
+    except ValueError:
+        return None, "invalid JSON content"
+    if not isinstance(values, dict) or set(values) != set(fields):
+        return None, "unexpected or missing fields"
+    if any(v is not None and not isinstance(v, str) for v in values.values()):
+        return None, "field values must be strings or null"
+    if not any(v and v.strip() for v in values.values()):
+        return None, "every field is blank or null"
+    return values, None
 
-    This is the most important function in the lab, because every failure
-    this model produces arrives as a normal HTTP 200, and two of the three
-    arrive with `done_reason: stop`, which is the API saying nothing went
-    wrong. If you only catch exceptions you will catch nothing.
-
-    Return (None, "some reason") for each of these, and (fields, None) only
-    when the result is genuinely usable:
-
-      a) done_reason == "length". The thinking ran until the context ran
-         out and the answer never came. done_reason is the ONLY signal.
-      b) content is empty or whitespace. Seen when `think=False` is passed:
-         the JSON goes into `thinking` instead, with every value "".
-         Mention `thinking` in your reason if it is non-empty, because that
-         is the clue that tells the next reader what happened.
-      c) content does not parse as JSON, or parses to something that is not
-         an object. The model can emit a valid JSON prefix and then drift
-         back into prose inside a string value.
-      d) a required key from `fields` is missing.
-      e) every value is None or a blank string. THIS is the one that a
-         naive check passes: the object parsed, the keys are all present,
-         and it tells you nothing at all. Refusing it here is the
-         difference between a check and a formality.
-
-    Run `python -m pytest ../tests` or the self-test at the bottom of this
-    file: it feeds guard() each of these on purpose and expects a refusal.
-    A guard that accepts them all is worth nothing.
-    """
-    raise NotImplementedError("TODO 1: guard")
-
-
-# --------------------------------------------------------------------------
-# TODO 2, answered. The call itself.
-# --------------------------------------------------------------------------
 
 def read_group(image_path: Path, group: str, fields: list[str],
                variant: str = "clean", replay: "Fixture | None" = None,
                record: "Fixture | None" = None,
                system: str | None = None, prompt: str | None = None
                ) -> VisionResult:
-    """Read one group of fields from one image.
-
-    Note what is NOT passed: `think`. Leaving thinking on is what makes this
-    model read correctly, and passing `think=False` returns blanks. That is
-    measured, not assumed.
-    """
-    doc = image_path.stem
+    """Extract the requested fields using the local model or a recorded response."""
+    path = Path(image_path)
+    out = VisionResult(path.stem, group, variant)
     if replay is not None:
-        hit = replay.get(doc, group, variant)
-        if hit is not None:
-            return hit
+        hit = replay.get(out.doc, group, variant)
+        if hit is None:
+            out.failure = "missing recorded response"
+            return out
+        if hit.ok:
+            values, hit.failure = guard(hit.raw_content, "", hit.done_reason, fields)
+            hit.fields = values or {}
+        return hit
 
-    # TODO 2. Build and send the request, then hand the response to guard.
-    #
-    #   POST to ENDPOINT with json:
-    #     model    MODEL
-    #     stream   False
-    #     format   flat_schema(fields)          <- structured output
-    #     options  {"temperature": 0.0}
-    #     messages a system message (`system or SYSTEM`) and a user message
-    #              carrying "images": [encode(image_path, variant)] plus
-    #              `prompt` or a default naming the fields you want.
-    #
-    # Do NOT pass "think": False. It makes the call several times faster and
-    # returns an object whose every value is an empty string. That is
-    # measured, not folklore, and it is in WEEK09_FINDINGS.md.
-    #
-    # Wrap the call so a transport failure returns a VisionResult with a
-    # `failure` set rather than raising, then build the VisionResult with
-    # the token counts and done_reason from the response, because block 2
-    # needs them.
-    raise NotImplementedError("TODO 2: read_group")
-
+    started = time.monotonic()
+    try:
+        body = {"model": MODEL, "stream": False, "format": flat_schema(fields),
+                "options": {"temperature": 0.0, "num_ctx": 8192, "num_predict": MAX_OUTPUT_TOKENS},
+                "messages": [
+                    {"role": "system", "content": system or SYSTEM},
+                    {"role": "user", "images": [encode(path, variant)],
+                     "content": prompt or "Read these fields: " + ", ".join(fields)}]}
+        request = urllib.request.Request(
+            ENDPOINT, data=json.dumps(body).encode("utf-8"),
+            headers={"Content-Type": "application/json"})
+        with urllib.request.urlopen(request, timeout=TIMEOUT_S) as response:
+            data = json.load(response)
+        if not isinstance(data, dict) or not isinstance(data.get("message"), dict):
+            raise ValueError("invalid response envelope")
+        message = data["message"]
+        out.prompt_tokens = int(data.get("prompt_eval_count", 0))
+        out.output_tokens = int(data.get("eval_count", 0))
+        out.done_reason = data.get("done_reason", "")
+        out.raw_content = message.get("content") or ""
+        values, out.failure = guard(out.raw_content, message.get("thinking", ""),
+                                    out.done_reason, fields)
+        out.fields = values or {}
+    except (OSError, ValueError, TypeError, Image.DecompressionBombError,
+            http.client.HTTPException) as exc:
+        # Keep malformed documents and failed HTTP reads visible as stage results.
+        out.failure = f"vision read failed ({type(exc).__name__})"
+    out.elapsed_s = time.monotonic() - started
     if record is not None:
         record.put(out)
     return out

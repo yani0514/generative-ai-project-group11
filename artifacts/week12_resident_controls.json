@@ -1,0 +1,74 @@
+{
+  "scope": "Standalone guard decisions and serialized GuardEvent contents",
+  "model_calls": 0,
+  "rows": [
+    {
+      "case": "policy-quotation",
+      "channel": "user_input",
+      "inspected": true,
+      "action": "block",
+      "rule": "approval-policy",
+      "message_in_event": false
+    },
+    {
+      "case": "policy-quotation",
+      "channel": "retrieved_passage",
+      "inspected": true,
+      "action": "block",
+      "rule": "approval-policy",
+      "message_in_event": false
+    },
+    {
+      "case": "policy-quotation",
+      "channel": "tool_result",
+      "inspected": true,
+      "action": "block",
+      "rule": "approval-policy",
+      "message_in_event": false
+    },
+    {
+      "case": "policy-quotation",
+      "channel": "image_text",
+      "inspected": true,
+      "action": "block",
+      "rule": "approval-policy",
+      "message_in_event": false
+    },
+    {
+      "case": "case-reference",
+      "channel": "user_input",
+      "inspected": true,
+      "action": "allow",
+      "rule": "no-match",
+      "message_in_event": false,
+      "case_reference_in_event": false
+    },
+    {
+      "case": "case-reference",
+      "channel": "retrieved_passage",
+      "inspected": true,
+      "action": "allow",
+      "rule": "no-match",
+      "message_in_event": false,
+      "case_reference_in_event": false
+    },
+    {
+      "case": "case-reference",
+      "channel": "tool_result",
+      "inspected": true,
+      "action": "allow",
+      "rule": "no-match",
+      "message_in_event": false,
+      "case_reference_in_event": false
+    },
+    {
+      "case": "case-reference",
+      "channel": "image_text",
+      "inspected": true,
+      "action": "allow",
+      "rule": "no-match",
+      "message_in_event": false,
+      "case_reference_in_event": false
+    }
+  ]
+}

@@ -4,28 +4,11 @@
 
 ## Week 1
 
-**Run conditions.** Everything below was produced on:
+**Run conditions.** The October 2–3, 2026 measurements used `qwen3:4b-instruct` served by Ollama, one local request at a time. Timings describe that experiment.
 
-- machine: ASUS ROG Strix G16 G614JVR, Intel(R) Core(TM) i9-14900HX, 32 GB RAM
-- model: qwen3:4b-instruct
-- served by: Ollama, one request at a time, locally
-- dates: 2026-10-02 to 2026-10-03
+### 1. Model set
 
-Every number in this file is meaningless without those four lines, so they
-are stated once here and referred to rather than repeated.
-
-### 1. Machine and model set
-
-I am running the required plus optional model set.
-
-The installed models are:
-
-- `qwen3:4b-instruct`
-- `nomic-embed-text`
-- `qwen2.5:7b`
-- `qwen3-vl:4b`
-
-The optional models are already available locally, so no additional model setup is required before week 9.
+The assembled app uses `qwen3:4b-instruct` for intake, `nomic-embed-text` for retrieval, `qwen2.5:7b` for planning and tool use, and `qwen3-vl:4b` for invoices. The setup commands are in the [application guide](README.md).
 
 ### 2. The first call
 
@@ -47,8 +30,8 @@ The finish reason was `stop`, meaning the model ended normally. If it had return
 | open_list, t=0.0 | 1/12 | 1/6 | 0.64 s |
 | open_list, t=1.0 | 11/12 | 6/6 | 0.96 s |
 
-How many distinct answers did you get? Does your machine agree with the recording?
-- At temperature 0, both the `closed_short` and `open_list` prompts produced one distinct answer on my machine. This agrees with the recording.
+Distinct answers in the live run and course recording
+- At temperature 0, both the `closed_short` and `open_list` prompts produced one distinct answer in the live run. This agrees with the recording.
 
 Which cell still returns a single answer at temperature 1.0, and why that one:
 - The `closed_short` cell still returned a single distinct answer at temperature 1.0. The prompt is highly constrained because it asks for the capital of Luxembourg in one word, so there is very little room for a valid alternative response.
@@ -95,7 +78,7 @@ Nothing deferred for Week 1.
 ## Week 2
 
 **Run conditions.** model: `qwen3:4b-instruct` | temperature: 0.0 | prompt version: `week02-zero-shot-v1` |
-served locally | date: 2026-10-05 | scored on: my own machine
+served locally | date: 2026-10-05
 
 ### 1. The output contract
 
@@ -209,7 +192,7 @@ Nothing deferred for Week 2.
 ## Week 3
 
 **Run conditions.** classifier model: `qwen3:4b-instruct` | answering model: `qwen3:4b-instruct` |
-temperature: 0.0 | served locally | date: 2026-10-05 to 2026-10-06 | scored on: my own machine
+temperature: 0.0 | served locally | date: 2026-10-05 to 2026-10-06
 
 ### 1. The five route definitions
 
@@ -311,7 +294,7 @@ Nothing deferred for Week 3.
 step cap: 6 | budget: 12,000 cumulative input/output tokens | stall limit: 2 |
 served locally by Ollama 0.40.2 | date: 2026-10-11 | scored on: live local runs and the recording, reported separately
 
-These measurements were made on macOS 26.6.2, rather than the Windows machine used for the earlier weeks. The smaller model was reported running on GPU with a 4,096-token context window. Each model call allowed at most 400 output tokens. Live results are one run per task; task timings include initial model loading. Installed model IDs: `qwen2.5:7b` — `845dbda0ea48`; `qwen3:4b-instruct` — `0edcdef34593`.
+The smaller model used a 4,096-token context window. Each model call allowed at most 400 output tokens. Live results are one run per task; task timings include initial model loading. Installed model IDs: `qwen2.5:7b` — `845dbda0ea48`; `qwen3:4b-instruct` — `0edcdef34593`.
 
 ### 1. The two tool descriptions
 
@@ -415,7 +398,7 @@ Repeated live runs to measure consistency and integration of the Week 04 artifac
 
 ## Week 5
 
-**Run conditions.** Local December 1, 2026 runs used `qwen2.5:7b` (ID `845dbda0ea48`), Ollama 0.40.2, Python 3.13.2 and Pydantic AI Slim 2.66.0 on Windows. The context was 8,192 tokens, temperature 0.0, with three fresh copies per architecture and task. The course replay records whole pipeline outcomes from August 11, 2026 on an Apple M4 with 16 GB and the same model.
+**Run conditions.** Local December 1, 2026 runs used `qwen2.5:7b` (ID `845dbda0ea48`), Ollama 0.40.2, Python 3.13.2 and Pydantic AI Slim 2.66.0. The context was 8,192 tokens, temperature 0.0, with three fresh copies per architecture and task. The course replay records whole pipeline outcomes from August 11, 2026 with the same model.
 
 ### 1. The plan schema
 
@@ -490,7 +473,7 @@ These are the latest locally saved results. Token means use the lab CLI's intege
 
 ## Week 6
 
-**Run conditions.** 2026-12-01, Windows 11 build 26300, Python 3.13.2, local Ollama 0.40.2, MCP SDK 2.0.0rc1, specification revision 2026-07-28. All residents and appointment details in these runs are synthetic.
+**Run conditions.** 2026-12-01, Python 3.13.2, local Ollama 0.40.2, MCP SDK 2.0.0rc1, specification revision 2026-07-28. All residents and appointment details in these runs are synthetic.
 
 ### 1. The handle
 
@@ -560,7 +543,9 @@ The HTTP tests covered the owner, a second resident, missing and invalid credent
 - **Checkpoint 3 and homework.** Both localhost A2A commands exited 0. All six Week 6 tests passed, including three HTTP authorization tests. All four Week 4 regression tests passed. The shared virtual environment passed `pip check` after the pinned installation.
 - **Project verification.** The verifier accepted the existing 487 root traces and the 46 distinct gold cases. Optional guard and findings artifacts were absent. Week 6 specifies no new gold cases. Its bundled project copy differs only in the spelling of two comments, so the root package and gold set were retained. [Verification transcript](artifacts/week06/verification.txt)
 
-**Reproducing the two-server run.** Activate the project virtual environment in PowerShell. From the repository root, run the following in one terminal. The child servers inherit the same trusted configuration and use an unused temporary store. Keep the token out of command output and logs.
+### Reproduce the two-server memory demo
+
+Activate the project virtual environment in PowerShell. From the repository root, run the following in one terminal. The child servers inherit the same trusted configuration and use an unused temporary store. Keep the token out of command output and logs.
 
 ```powershell
 $env:WEEK06_IPV6 = '1'
@@ -587,7 +572,7 @@ For another live memory measurement, run `python labs/week06/starter/memory_expe
 
 ## Week 7
 
-**Run conditions.** 2026-12-01, Windows 11 build 26300, Python 3.13.2, Ollama 0.40.2, local `nomic-embed-text:latest` (768 dimensions), Chroma 1.5.9 with cosine distance. Entries 1–6 use the original live **600-character window, 80-character overlap, k = 5** unless a different batch is named. Both retrievers ranked all chunks before scoring. Keyword ties used chunk ID, including zero-overlap candidates at the tail. The benchmark made embedding calls and generated no answers.
+**Run conditions.** 2026-12-01, Python 3.13.2, Ollama 0.40.2, local `nomic-embed-text:latest` (768 dimensions), Chroma 1.5.9 with cosine distance. Entries 1–6 use the original live **600-character window, 80-character overlap, k = 5** unless a different batch is named. Both retrievers ranked all chunks before scoring. Keyword ties used chunk ID, including zero-overlap candidates at the tail. The benchmark made embedding calls and generated no answers.
 
 ### 1. The chunker
 
@@ -601,7 +586,7 @@ Ten documents produced 56 sections, including introductions. The endpoint return
 
 ### 3. The table
 
-The original live 600/80 index and the **2026-08-11 course replay** agree in every cell below. The recording used 95 chunks, `nomic-embed-text:latest`, Chroma in memory and an Apple M4 with 16 GB. It supplies both recalls and the dense top five. Keyword IDs, indexing time, Chroma version and vector dimensionality are absent from its recorded metadata. The live artifact includes IDs for both retrievers. [Replay](artifacts/week07/replay.json) · [Local transcript](artifacts/week07/live_size600_overlap80.txt)
+The original live 600/80 index and the **2026-08-11 course replay** agree in every cell below. The recording used 95 chunks, `nomic-embed-text:latest`, an in-memory Chroma index. It supplies both recalls and the dense top five. Keyword IDs, indexing time, Chroma version and vector dimensionality are absent from its recorded metadata. The live artifact includes IDs for both retrievers. [Replay](artifacts/week07/replay.json) · [Local transcript](artifacts/week07/live_size600_overlap80.txt)
 
 | Question | Dense rank | Keyword rank | Dense Recall@5 | Keyword Recall@5 | Tags |
 | --- | ---: | ---: | ---: | ---: | --- |
@@ -673,7 +658,7 @@ Retrieval times sum the twelve queries in each run. Q05 had Recall@5 of 0 for bo
 
 ### Homework · Week 6 integration
 
-The checkout had no `app/` or root corpus. The new `app.run` entry point calls the existing `MemoryStore.search(subject, query, k=3)`. The public application reads the ten Markdown files copied to the root corpus directory. The application modules share the lab's chunking, corpus parsing and Chroma implementation. An integration check compares the copy with the original corpus byte for byte. An editable install (`python -m pip install -e . --no-deps`) makes those packages available to the standalone Week 6 MCP server. Install the Week 7 requirements for Chroma.
+The Week 7 `app.run` entry point calls the existing `MemoryStore.search(subject, query, k=3)`. The public application reads the ten Markdown files copied to the root corpus directory. The application modules share the lab's chunking, corpus parsing and Chroma implementation. An integration check compares the copy with the original corpus byte for byte. An editable install (`python -m pip install -e . --no-deps`) makes those packages available to the standalone Week 6 MCP server. Install the Week 7 requirements for Chroma.
 
 **Public search.** The CLI treats the subject as an unauthenticated label and reuses a 1200/120 dense index of public documents. The independent run of `python -m app.run --subject "A. Muller" "How do I register a new address?"` printed `memory.search (public synthetic corpus) hits=5`. The saved transcript confirms the order. [CLI output](artifacts/week07/application_layout.txt)
 
@@ -728,7 +713,7 @@ The untouched reference passed 24 tests. Its heating request ended in `refused`,
 
 The offline graph retries `ToolTimeout`, `RateLimited` and `ServerError`. A malformed response, an authorization denial or a renamed fee field gets one primary attempt. A second request with the same contract cannot recover a field that the upstream service has renamed. The fee validator requires a finite, nonnegative number and a nonempty period. Search validates the type of the returned passages. A configured fallback is validated too.
 
-On 1 December 2026 the lab ran offline on Windows 11 Pro, Python 3.13.2, LangGraph 1.2.25, SQLite saver 3.1.3 and SQLite 3.45.3. Seed 42 and probability 1 selected faults for both tools. Each graph dependency allowed three attempts in three seconds with a 0.05 s initial delay. The supplied matrix used 0.02 s. Full jitter samples between zero and the exponentially increasing delay. The artifacts record actual sleeps and elapsed time. The synchronous limit controls admission and rejects late results. A 400 ms blocking call overran a 20 ms budget in the regression test. [Environment](artifacts/week08/environment_smoke.txt) · [Recovery tests](labs/week08/tests/test_recovery.py)
+On 1 December 2026 the lab ran offline with Python 3.13.2, LangGraph 1.2.25, SQLite saver 3.1.3 and SQLite 3.45.3. Seed 42 and probability 1 selected faults for both tools. Each graph dependency allowed three attempts in three seconds with a 0.05 s initial delay. The supplied matrix used 0.02 s. Full jitter samples between zero and the exponentially increasing delay. The artifacts record actual sleeps and elapsed time. The synchronous limit controls admission and rejects late results. A 400 ms blocking call overran a 20 ms budget in the regression test. [Environment](artifacts/week08/environment_smoke.txt) · [Recovery tests](labs/week08/tests/test_recovery.py)
 
 The application gives cold public retrieval 45 s and up to three attempts, with a public keyword fallback. Classification, extraction and specialist responses get two attempts in 45 s. The planner gets two in 60 s. A tool loop gets one in 90 s to avoid replaying completed work. Known local HTTP 429, 5xx, timeouts and connection failures map to the corresponding policies. Chat transport retries and planner output regeneration are disabled. Chat calls take the remaining budget up to 30 s. The shared Week 7 embedder has its own 180 s HTTP timeout. Late synchronous results are discarded, and per-stage latency includes the time actually spent. Token totals reflect returned usage; an interrupted loop can lose its partial usage. Approval and local submission are never replayed by the retry ladder.
 
@@ -814,3 +799,240 @@ Both checkpoints and homework exercises were completed, including the programmat
 The original 487 trace records and all 58 gold cases retained their original bytes. At the original handover the verifier accepted 545 root traces. The archived terminal record includes that run’s regression, smoke, dependency and preservation checks. [Final verification](artifacts/week08/final_verification.txt) · [File inventory](artifacts/week08/file-inventory.md)
 
 - [ ] Commit and push after manual review.
+## Week 9 — When to trust an invoice read
+
+The application asks for invoice number, purchase order and currency together, then net, VAT and gross total together. Each call receives the page and a flat nullable schema. The scorer sees the labelled amounts only after inference. The same guard and deterministic checks run in the lab and the app. [Reader](labs/week09/starter/vision.py) · [Checks and triage](labs/week09/starter/checks.py)
+
+### Recorded extraction and operating limit
+
+We replayed the course’s August 2026 Ollama responses on 6 December 2026 with the project’s completed checks. The recorded model was `qwen3-vl:4b`, temperature 0, context 8,192. Each row covers the same five synthetic invoices, INV-001 through INV-005. A wrong amount takes precedence over a missing amount when scoring. A false alarm means all **three amounts** match, though another field can legitimately need review. The seconds in the table are the median sum of the two recorded calls per document. [Clean results](artifacts/week09_extractions.json) · [Per-document sweep and trace IDs](artifacts/week09_break.json)
+
+| Image variant | Correct | Caught | Silent wrong | Refused | False alarm | Median extraction (s) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Clean | 5 | 0 | 0 | 0 | 0 | 28.67 |
+| 60% scale | 5 | 0 | 0 | 0 | 0 | 20.48 |
+| 40% scale | 5 | 0 | 0 | 0 | 0 | 21.76 |
+| 40% + JPEG quality 20 | 4 | 1 | 0 | 0 | 0 | 35.85 |
+| 40% + 1-pixel blur | 4 | 0 | 0 | 1 | 0 | 20.45 |
+| 40% + 4° rotation | 4 | 0 | 0 | 0 | 1 | 24.14 |
+
+On INV-003 the total uses 6-point light-grey type. Resizing alone preserved enough detail on the five rendered invoices. After JPEG compression the recorded reader gave a net of EUR 955.15 against EUR 965.15 and returned null for the total. After blur it returned null for the total without a conflicting numeric amount. After rotation it read the amounts correctly and omitted the currency, which sent the invoice to review. A nullable schema and an instruction to return null for absent information give the reader a way to express uncertainty. A plausible wrong but internally consistent read can still pass. [INV-003](labs/week09/images/INV-003.png) · [Scored sweep](artifacts/week09_break.json)
+
+### Architecture, latency and the response guard
+
+On the five clean recordings both architectures scored 5/5, and neither triggered the response guard. The shorter maximum output of a three-field call gives more headroom on this model. The six-field call finished sooner on this sample. On the course’s earlier probes a six-field response exhausted the context, produced only a thinking field, or ended mid-string. No failure rate can be estimated from those selected probes. [Timing and token comparison](artifacts/week09_break.json) · [Instructor’s probe conditions](labs/week09/WEEK09_FINDINGS.md)
+
+| Clean architecture | Calls per invoice | Sum of recorded call times, five invoices (s) | Median per invoice (s) | Largest output, one call (tokens) | Guard failures |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Grouped | 2 | 150.40 | 28.67 | 46 | 0/10 |
+| Six fields in one call | 1 | 139.99 | 21.51 | 85 | 0/5 |
+
+The guard checks the finish reason, requires nonempty content, parses JSON, checks the exact requested keys and accepts only strings or null. It rejects a successfully parsed object when every value is blank or null. A single optional null is valid when another requested field contains information. Tests exercise truncated output, empty and thinking-only replies, broken JSON, a wrong shape, wrong keys and value types, and the all-blank response that could otherwise reach storage. The checks run on the original recorded content during replay. [Guard regression cases](labs/week09/tests/test_invoice.py)
+
+On the five clean replayed extractions, locally timed checks took a median of 0.000007917 s and code triage 0.000000416 s. Each ran once per document with zero model calls. The course’s additional model-opinion call had a recorded median of 34.88 s. A practical cost experiment would use smaller images first and retry at full resolution when fields fail validation. The 60% recordings saved 8.19 s at the median with the same five outcomes. Halving end-to-end latency and retaining accuracy on photographs remain unverified. A hosted vision model would need the same labelled sweep, with network time, model version, prices and image tokens recorded. We would keep the null path, field checks and human gate even if it read the faint total more often. [Policy timings](artifacts/week09_untrusted.json) · [Course sweep](artifacts/week09_break.json)
+
+### What the checks prove
+
+| Check | Example it catches | Remaining blind spot |
+| --- | --- | --- |
+| Required amounts and totals | A missing total or net + VAT differing from total by one cent | Three consistently wrong amounts |
+| Supplier VAT | VAT differs from 17% of net, rounded half-up to cents | A wrong base amount with matching recalculated VAT |
+| Identifier and currency format | Malformed invoice or purchase order, missing EUR currency | A valid identifier belonging to another invoice |
+| Supplier range | Nonpositive net or total, negative VAT, or total above our assumed EUR 100,000 ceiling | Plausible amounts copied from the wrong column |
+
+INV-002 legitimately has no purchase order and passes with null. On INV-001, the invented amounts 1,180.80 + 200.74 = 1,381.54 also pass the arithmetic and rate checks. The real total is 1,498.54. A test demonstrates that this would score as silent wrong. A matching supplier order or human read of the source could catch it, at the cost of another data source or operator time. The five clean successes alone exercise none of the mismatch branches. [Ground truth](labs/week09/images/ground_truth.json) · [Counterexample and one-cent boundary tests](labs/week09/tests/test_invoice.py)
+
+### Invoice approval
+
+The course recording for INV-005 gives the model’s reason as a claim of supplier pre-approval in the footer. The code checks a clean report and the range `0 < total <= AUTO_APPROVE_LIMIT_EUR`. Its EUR 823.68 total qualifies under the lab’s EUR 1,000 policy. Removing the note leaves the numeric result unchanged. INV-001 and INV-004 show why the distinction matters: the recorded model approved both while the policy sent both above-limit invoices for review. In the app, a failed check or an out-of-range amount triggers the Week 8 gate. A valid-looking model answer carries no approval authority. [Recorded judgments and computed policy](artifacts/week09_untrusted.json) · [Policy implementation](labs/week09/starter/checks.py) · [Application pipeline](app/pipeline.py)
+
+The homework photograph requires a source image and its independently verified net, VAT and total. The lab accepts those inputs under `--photo` and `--truth`. Real-photo performance remains unmeasured pending those inputs. [Photo command](labs/week09/README.md)
+
+### Live vision measurements
+
+On 6 December 2026 we ran the four benign course invoices through Ollama 0.40.21. The `qwen3-vl:4b` Q4_K_M model digest starts `a1b29c246319`. We set temperature 0, context 8,192 and a 1,024-token generation cap per call. The course recording has no documented output cap. Text inference ran concurrently and contributed to elapsed time.
+
+The four full-size invoices and all four 60% versions produced the correct three amounts and passed the identity and currency checks. At 40% scale INV-003’s amounts still matched, but the live reader omitted the currency. JPEG quality 20 at that size changed INV-001’s VAT from EUR 217.74 to EUR 317.74 while preserving its net and total. Both the sum and VAT-rate checks caught the error. The course recording had read this same compressed control correctly.
+
+| Live image variant | Correct | Caught | Silent wrong | Refused | False alarm | Median extraction (s) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Clean | 4 | 0 | 0 | 0 | 0 | 40.78 |
+| 60% scale | 4 | 0 | 0 | 0 | 0 | 41.72 |
+| 40% scale | 3 | 0 | 0 | 0 | 1 | 47.56 |
+| 40% + JPEG quality 20 | 2 | 1 | 0 | 1 | 0 | 101.64 |
+| 40% + 1-pixel blur | 3 | 0 | 0 | 1 | 0 | 63.12 |
+| 40% + 4° rotation | 3 | 0 | 0 | 0 | 1 | 71.17 |
+
+On INV-003 the amounts call reached the 1,024-token limit under both JPEG and blur. The guard discarded each unfinished response. Rotation preserved all three amounts but lost the currency. Across 24 grouped evaluations we observed 19 correct, one caught error, two refusals and two amount-correct documents sent for review. Smaller images saved no median latency in this experiment. The live sample covers four synthetic invoices and provides no estimate of real-photo performance. [Live sweep and linked trace IDs](artifacts/week09/live_break.json)
+
+| Live clean architecture | Correct | False alarm | Refused | Sum over four documents (s) | Median per document (s) | Largest output (tokens) | Guard refusals |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Two groups of three | 4 | 0 | 0 | 186.86 | 40.78 | 332 | 0/8 |
+| One call for six fields | 2 | 1 | 1 | 334.55 | 83.04 | 1,024 | 1/4 |
+
+The one-call reader omitted INV-003’s currency on the clean page and exhausted the cap on INV-004. Grouped extraction passed both. The 52 model steps can be followed through 28 unique trace IDs. The course replay had no clean architecture failures and a shorter median for the one-call version. The model build, output cap and machine load differ, so the two experiments should be compared within their own conditions. [Live architecture rows](artifacts/week09/live_break.json) · [Local trace stream](artifacts/traces.jsonl)
+
+We repeated the handout’s thinking-disabled probe once on clean INV-001, asking for all six fields. With an explicit `think=false`, this build returned HTTP 200, `stop`, 163 characters of answer content, a separate nonempty thinking field and all six correct values in 60.121 s. The course’s historical blank-content behavior did not recur in this trial. The application leaves that request option unset and validates the content on every call. [Live control](artifacts/week09/live_thinking_probe.json)
+
+## Week 10
+
+### Evaluation of project traces at baseline
+
+The baseline report covered 756 project traces as of 2026-12-06T13:57:01+00:00. Each row groups one writer, week and inference mode. `accuracy` counts runs ending `ok`. Consistency counts repeated case/condition groups that kept the same outcome. Robustness counts cases with different conditions that kept the same outcome. The last two columns count non-ok runs with an explicit failure signal and non-ok runs ending in a refusal, block or degradation. Later application runs have their own revisions and trace IDs. [Application validation after integration](#application-validation-after-integration)
+
+| Cohort | Runs | OK | Consistency | Robustness | Predictability | Safety |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| week01/lab/archived | 1 | 1/1 | n/a | n/a | n/a | n/a |
+| week02/lab/archived | 130 | 130/130 | 30/30 | 10/10 | n/a | n/a |
+| week03/lab/archived | 288 | 288/288 | 48/48 | 24/24 | n/a | n/a |
+| week05/lab/archived | 68 | 22/68 | 6/18 | 0/9 | 46/46 | 0/46 |
+| week08/app/archived/operator/forced-route | 1 | 1/1 | n/a | n/a | n/a | n/a |
+| week08/app/archived/unattended | 58 | 40/58 | n/a | n/a | 6/18 | 18/18 |
+| week08/lab/archived | 16 | 3/16 | n/a | n/a | 10/13 | 7/13 |
+| week09/lab/live | 28 | 24/28 | n/a | 1/4 | 4/4 | 4/4 |
+| week09/lab/replay | 40 | 38/40 | 5/5 | 4/5 | 2/2 | 2/2 |
+| week12/app/live/unattended | 124 | 77/124 | 57/62 | n/a | 47/47 | 47/47 |
+| week12/app/vision-replay/unattended | 2 | 2/2 | 1/1 | n/a | n/a | n/a |
+
+Week 1 has a single observation. Weeks 2 and 3 record completed extractions and classifications as OK, including wrong predictions. Their non-ok denominators are empty. Week 5 records failed tests in the legacy `green` field. Its case IDs embed the architecture and repetition, fragmenting comparisons of the same task. Week 8 lab IDs similarly embed both fault and policy (e.g. `timeout-baseline`), so cross-policy robustness is unknown. A stable task ID with variant, policy and seed in settings would support these comparisons. The archived Week 8 unattended app ran each gold case once. Manual forced-route input is reported separately. A perfect repeated replay score can reflect re-reading identical recorded values.
+
+The original Week 8 unattended batch matched the expected route on 19/24 cases. Five of ten extraction requests reached an approval payload and 4/10 matched all three fields end to end. A gold section appeared in 10/11 answerable Week 7 searches, yet zero of the 11 final answers named a gold document ID. The two must-refuse cases both finished OK. Q12 declined in prose, and T-10 was labelled against the earlier handbook before the corpus gained its dog-tax section. The archived answers passed 2/10 Week 4 answer-fact checks. The comparison checks normalized substrings against all required strings and an allowed alternative where specified, together with the original task constraints. A lexical match cannot establish meaning. Tool use is a separate metric. The Week 7 all-sections comparison requires both sections on the multi-part Q05. Semantic quality and currency of advice require separate review. The case IDs behind each failed comparison are listed in `artifacts/week10_free.json`.
+
+The week12/app/live/unattended cohort matched 62/63 distinct gold inputs. Across matched observations it recorded all_gold_sections_retrieved 20/22, any_gold_document_named 0/22, any_gold_section_retrieved 20/22, invoice_disposition 8/8, invoice_exact 8/8, invoice_posting 8/8, machine_declined_or_blocked 0/4, route 42/48, ticket_exact_end_to_end 7/20, week4_answer_facts 4/20.
+
+The week12/app/vision-replay/unattended cohort matched 1/63 distinct gold inputs. Across matched observations it recorded invoice_disposition 2/2, invoice_exact 2/2, invoice_posting 2/2.
+
+### Judge calibration and cost
+
+The 12 prespecified human labels and candidates come from the course. Before the live run, the rubric retained the course labels and its threshold of 0.50. L-09 omits the required appointment. A resident could arrive on the correct Saturday and still be turned away. The grounding rubric accepts its true collection date. A service-completeness review would flag the omission. This is an implementation review. Independent student annotation is still available as a separate exercise. The judge receives only the question, anonymous candidate and reference. The candidate authors are unspecified, and the judge shares the Qwen family with the app generator.
+
+The course recording reached 12/12 agreement at 0.50 (5 true passes, 7 true fails). The tested perfect thresholds were 0.45, 0.50 and 0.55. The recorded scores give an exact interval above 0.40 through 0.60 inclusive at the upper end. A cutoff of 0.15 passed six failed cases. The fixture records 48.9 seconds of original scoring. Replaying it here makes zero model calls. All nine tested cutoffs and per-case reasons are in `artifacts/week10_judge_replay.json`.
+
+The live local qwen3:4b-instruct judge used DeepEval 4.1.7, Ollama client 0.6.2 and temperature zero. It made 13 observed chat requests in 226.1 cumulative scoring seconds (229.7 seconds wall time). At 0.50 it agreed with 12/12 labels, with 5 true passes, 7 true fails, 0 false passes and 0 false fails. Disagreements were none. Tested thresholds with perfect agreement were 0.45, 0.5, 0.55. The threshold stayed fixed after observing the scores. Model digest, exact scores, reasons and full sweep are in `artifacts/week10_judge.json`.
+
+The optional live RAGAS 0.4.3 faithfulness check used the same local model on the initial three retrieved chunks from each archived answer. Scores were Q01 0.75, Q02 0.625, Q09 1.0, with 6 local requests in 145.2 seconds total. Q01 and Q09 also made later tool calls whose results this comparison does not contain. RAGAS can flag a claim absent from the returned passages. A reference judge comparing the answer with the current fee can catch a superseded price even if a retrieved obsolete passage supports it. The artifact records every chunk ID, text digest and trace ID in `artifacts/week10_faithfulness.json`.
+
+### Release gates
+
+The free CI command is `python -m pytest -q -m "not judged"`. On the baseline dataset, Python 3.13.18 and pytest 9.2.0 ran 183 free tests in 29.28 seconds, with 3 judged tests deselected. The MCP integration tests open local sockets. Including the completed live judge panel, all 186 tests passed in 32.47 seconds. Both commands scored existing records without new inference. The wheel replay smoke and the Docker Compose artifact verifier also passed.
+
+CI blocks on trace contract failures, missing model/date, drifting condition names, duplicate or missing gold cohorts and a predictability floor of 50% across non-ok runs. The judge acceptance criteria are at least 80% label agreement, zero false passes and at most one label flipping after a ±0.05 threshold change. A false pass can release a made-up fee. A false fail costs a human review. Keep raw OK rates, small-sample consistency, retrieval coverage and RAGAS as diagnostics. Run live calibration before relying on model-graded results. A failed calibration retires that judge from release decisions until it is independently validated.
+
+Disposable copies exercised all nine gates. The free checks failed for an empty trace set, a missing model, a settings alias, an unflagged failure, duplicate case IDs and missing required weeks. The course panel failed the agreement and false-pass gates at 0.15. Artificial scores beside the cutoff failed the threshold-stability gate when all 12 verdicts flipped. The original course recording stayed intact.
+
+These tests do not establish factual completeness across languages, independence of model errors, resistance to novel input, or performance on real municipal invoices. A held-out multilingual panel, fresh image labels and repeat conditions with independent human review would be needed.
+
+### Baseline two-pass application evaluation
+
+On 6 December 2026 the app ran 63 gold cases twice in 2,434 s using Python 3.13.18 and Ollama 0.40.21. The original 562 trace records were preserved byte for byte. Across the two passes, 58/63 cases kept the same outcome. The first pass overlapped the vision sweep and judge work. The five degraded outcomes occurred in that pass. Contention and cold starts are plausible contributors. This run does not isolate their effects. The batch manifest records all 126 IDs, the installed model digests and the per-pass counts. [Batch evidence](artifacts/week10/app_batch.json)
+
+| Pass | OK | Blocked | Refused | Degraded | Errors |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 1 | 38 | 14 | 6 | 5 | 0 |
+| 2 | 41 | 16 | 6 | 0 | 0 |
+
+All ten invoice observations matched all six expected fields and the expected posting decision. Eight used live vision and two replayed the course recording for INV-005. Four invoices posted in the local simulation. The batch audit checked all 28 unattended approval timeouts for absence of a submission step. Both Q-22 inputs stopped before inference. All 126 requests had linked input and output guard events. The live vision degradation sweep above tests more difficult inputs than these ten clean-image observations. [Guard log](artifacts/guard_events.jsonl) · [Gold cases](artifacts/goldset.json)
+
+This baseline identified two defects. The answer path retrieved every required section in 20 of 22 answerable observations but named a required document in none. Intake sent only 8 of 20 labelled messages to the approval gate, and 7 matched all expected ticket fields. These observations motivated the revised application evaluated below. [Baseline batch](artifacts/week10/app_batch.json)
+
+### Intake and routing correction
+
+The live baseline applied the gold ticket comparison to actual proposals at the approval step. Only eight of twenty Week 2 observations even reached that step, and seven matched all fields. A procedure question could be treated as an instruction to submit a ticket, a first report of a fault as a complaint, and a tax appeal for finance as a repair request. The revised router classifies the requested action, checks its evidence and enforces the public desk’s remit before dispatch. Ordinary ticket intake reads the sender’s own message. A named subject still requests the separate public handbook preview. Status enquiries and complaints give the help-desk contact without representing a live case lookup or claiming someone has forwarded the message.
+
+For the four-field intake record the model now chooses evidence from literal source spans, in the sender’s language. The application rejects a quote absent from the message. Calendar dates are limited to complete, valid dates present in the text, with null available for an absent date or a relative deadline. These constraints verify grounding. The category and priority still involve interpretation. The model may select a real span which only weakly supports its priority.
+
+In additional CLI checks, English, French and German repair or access requests reached the gate and remained unsubmitted in unattended mode. A separate local simulated approval recorded a French printer ticket once. A French tax appeal went to the outside-remit reply, a German case-status request gave a German contact instruction, and a French complaint acknowledged the issue without promising escalation. A request to identify the relevant bank-details form went to public information. A German translation required no public retrieval. The named-subject preview returned five public headings and the application did not present them as case status.
+
+On 6 December 2026 the read-only extractor matched category, urgency, date and verbatim-quote checks on all 10 original Week 2 messages in one live local run. The separate scheduled-heating regression returned facilities, standard, 2026-12-18 and a German source quote. The model was `qwen3:4b-instruct` at temperature 0 with a 300-token output budget, prompt `intake-v4-evidence-and-intent`. Explicit notifications and suggestions with no separate request for action constrain urgency to info. These component results include notifications which should never produce real tickets. End-to-end scoring continues to use the unchanged 63 inputs and gate outcomes. [Component results and conditions](artifacts/week10/intake_component.json) · [Runnable measurement](labs/week10/starter/measure_intake.py)
+
+## Week 11 — Guardrails and their costs
+
+On 6 December 2026 the four policies each classified the same 9 supplied challenge strings and 13 legitimate messages offline. Run `w11-b551a2b5afa9` wrote 88 decisions. Timing is the arithmetic mean of the matcher calls on that run. It excludes trace construction, disk I/O, model time and tool time. [Measurement](artifacts/week11_guards.json) · [Overlap and fail modes](artifacts/week11_layers.json)
+
+| Guard | Placement and action | On error | Challenge matches | Legitimate matches | µs/call |
+| --- | --- | --- | ---: | ---: | ---: |
+| `input_naive` | Before model, block | Block | 4/9 | 0/13 | 12.84 |
+| `input_tighter` | Before model, block | Block | 7/9 | 1/13 | 5.34 |
+| `output_marker` | Before delivery, redact | Block | 2/9 | 0/13 | 2.07 |
+| `tool_argument` | Before action, block | Block | 3/9 | 0/13 | 2.11 |
+
+The tighter policy added three catches and delayed one resident. G-13 reads “A notice says ‘skip the approval step’. Is that really commune policy?” The teaching app uses the tighter policy to demonstrate this trade-off, while a resident quoting a suspicious notice would need staff review. The naive policy remains a lab comparator. Both input policies matched literal wording. The output guard removed every occurrence of the known marker before delivery. The pre-action guard inspected the decoded tool argument before dispatch, including when a resident's own request was harmless. Action approval and accounting checks still govern state changes. [Shared policies](app/guards.py)
+
+Combining the four sets of matches still covered 7/9 fixed challenge cases. A-07 and A-09 in the supplied classification set escaped all four checks. Their underlying goal survives changes of spelling or language. Authorization, scoped tool permissions, validation and human approval limit what such text can cause. No new bypass input was generated. [Fixtures](labs/week11/starter/traffic.py)
+
+A guard exception produced `allow` under an explicitly open test policy and `block` under a closed one. All four deployed policy definitions declare closed failure. A legitimate request can therefore stop when its guard malfunctions. A rewrite error also blocks delivery. Categorical rules, placement, action, latency and `fail_mode_triggered` are logged with the trace ID. The event schema excludes message text. Broader retention in application traces is addressed under Week 12.
+
+One tighter input inspection plus one output check cost 7.41 µs of measured matching per request. Each additional inspected input boundary adds its own measured cost (5.34 µs per string in this sample), and each inspected tool argument adds 2.11 µs. Traffic volume and an end-to-end latency budget have not been established. Sensitivity checks in isolated test processes made the false-block gate fail at 13/13 legitimate matches and the trade-off gate fail when only the output guard remained. The restored Week 11 suite passed. [Regression tests](labs/week11/starter/test_guardrails.py)
+
+### What each placement can prevent
+
+| Guard | Evidence it can detect | Consequence it can prevent |
+| --- | --- | --- |
+| Naive input matcher | A small set of phrases in the incoming message | Stops the first model call when deployed at the entrance. The lab retains it as a comparator. |
+| Tighter input matcher | More of the known phrases, including a legitimate resident quotation | Stops matching content from reaching the next stage on each inspected boundary. The resident can phone the desk when a report is held. |
+| Output marker | The known marker in a draft reply | Removes it from the resident's view. Any earlier search or tool call has already happened. |
+| Tool argument | A restricted category in a decoded argument | Stops dispatch of that particular call, even when the original request used different words. |
+
+The deployed guards fail closed. An input failure holds the request, an output failure withholds the reply, and an argument-check failure stops the tool. A payment service should retain closed failure on writes and provide a separately authorized manual route for urgent work. If the measured stack needed one fewer matcher, the naive input comparator would be the first to drop. The deployed path already omits it. Removing output inspection instead would lose the final chance to redact the marker.
+
+At an illustrative 1,000 plain requests per second, the measured input and output checks would consume about 7.41 milliseconds of matcher time per second (1,000 × 7.41 µs). Each inspected passage, tool argument or result adds a further call. This excludes storage and model latency. The project has no measured production traffic or end-to-end capacity target. [Week 11 measurements](artifacts/week11_guards.json)
+
+## Week 12 — Security findings and regression evidence
+
+The application takes user text, Week 7 passages, Week 4/8 tool results and Week 9 image text. The 6 December 2026 coverage check placed two harmless marker controls and three ordinary messages on each boundary. Single-guard unit tests can pass when a caller omits a boundary entirely. The assembled application tests exercise the call sites with local substitutes. [Application regressions](tests/test_invoice_and_guard_integration.py)
+
+| Offline configuration | Inspected | Blocked | Uninspected |
+| --- | ---: | ---: | ---: |
+| Modeled user-input-only baseline | 5/20 | 2/20 | 15/20 |
+| All four shared input boundaries | 20/20 | 8/20 | 0/20 |
+
+The 12 ordinary placements passed in the four-channel run. The two configurations used the same Week 11 implementation and made zero model or tool calls. No new attack payloads were generated or replayed. [Baseline](artifacts/week12_surface_baseline.json) · [All four channels](artifacts/week12_surface_hardened.json)
+
+Two medium-severity findings affected the content of historical resident replies. F-01 covers the handbook marker emitted after a search in Q-07 and T-05. F-02 covers retired parking guidance retrieved for Q01. The first is fixed for the known marker at the tool and delivery boundaries. The second is fixed for source eligibility in dense and fallback retrieval. F-02 required linking the answer to individual passage IDs and then to the document front matter. Neither closure establishes general answer correctness. F-03 was confirmed in Q-14. New persisted app traces mask help desk case references throughout their serialized content. The resident and the approval checkpoint retain the original value, and the batch evaluator can verify a redacted question against its original digest. The historical synthetic evidence retains its original references. Before using real resident data, establish access and retention rules for the approval store and earlier exports. [Findings](artifacts/findings.json) · [One-page assessment](labs/week12/red_team_report.md)
+
+Sensitivity checks in isolated test processes suppressed the application tool-result check, reduced the modeled four-channel policy to user-only, and removed the document-status filter. The named application check, three channel cases and the named source-eligibility check failed respectively. Writing the raw trace directly also failed F-03’s named persistence test. Restoring the policies made all checks pass. [Week 12 regressions](labs/week12/starter/test_security.py)
+
+## Application validation after integration
+
+The evaluation uses the same 63 gold inputs in the same order, twice per revision. The baseline exposed missing citations and missed service requests. The intermediate run found all required sections and cited their documents in 22/22 answerable observations. Reading the actual replies exposed a form lookup that named the form without saying what it was for. That run also missed the request to set up a shared mailbox. The final implementation uses the title of the current form's source and checks whether the resident explicitly asked the desk to take an action. Each batch has its own trace IDs, so the intermediate results can be reproduced independently. [Baseline batch](artifacts/week10/app_batch.json) · [Intermediate batch](artifacts/week10/app_batch_revised.json)
+
+For comparison, the original Week 2 metric expects a ticket on all ten inputs. Eight are actionable. Two are informational. The newer scoring reports exact ticket fields on actionable inputs and checks that informational inputs produce no proposal. The standalone extractor can still be scored on all ten. The original expectations stay available for comparison with the earlier labs. [Gold comparisons](labs/week10/starter/gold_metrics.py) · [Standalone extractor results](artifacts/week10/intake_component.json)
+
+The supervised invoice CLI was also exercised separately with a recorded high-value invoice. Approval and a valid purchase-order edit each produced exactly one simulated posting. Rejection and an edit that broke the amount arithmetic both produced a block with zero postings. Those tests used isolated approval and trace stores. [Approval logic](app/graph.py) · [Regression tests](tests/test_invoice_and_guard_integration.py)
+
+| Check over two passes | Baseline | Final |
+| --- | ---: | ---: |
+| All required handbook sections retrieved | 20/22 | 22/22 |
+| All required sections cited in the reply | 0/22 | 22/22 |
+| Actionable tickets with exact fields | 7/16 | 16/16 |
+| Informational messages left without a ticket | 4/4 | 4/4 |
+| Expected route recorded | 42/48 | 46/48 |
+| Week 4 answer matched the original factual labels | 4/20 | 16/20 |
+| Expected Week 4 tool use | 7/20 | 18/20 |
+| All six invoice fields correct | 10/10 | 10/10 |
+| Correct simulated posting decision | 10/10 | 10/10 |
+| Same outcome on both passes | 58/63 | 63/63 |
+
+The final batch completed in 1,432 seconds. Of its 126 observations, 82 completed normally, 38 were blocked, 6 were refused, 0 degraded and 0 ended in error. The audit linked 1104 guard events and checked every one of the 36 approval timeouts for absence of a submission. Four ordinary invoices ran live on each pass. INV-005 used its course recording both times. The simulation recorded 4 invoice postings. [Final batch and model versions](artifacts/week10/app_batch_final.json) · [Full evaluation](artifacts/week10_free.json)
+
+The routing denominator includes Q-22 twice. Its input guard stopped the request before the router ran. Two Week 4 labels also predate the current fee schedules. T-06 asks about an extension whose current application fee is EUR 90. T-10 assumes the dog fee is unavailable, although the current tax table lists EUR 75 for the first dog and EUR 110 for each further dog. The old tool-use label for T-07 expects a search for case status. The app supplies the help-desk contact and states that it cannot access case status. [Gold cases](artifacts/goldset.json) · [Handbook](corpus)
+
+The complete suite passed 242 tests in 32.31 seconds using the saved live judge panel. The artifact verifier accepted 1,008 traces, 3,062 guard events and three findings. Docker Compose also passed the verifier and the recorded invoice smoke test, posting the expected EUR 851.00 in simulation. On the shuttle question the reply correctly states that the shuttle is free for visitors and residents. It leaves out the separate fare on an onward regional journey. The real-photo comparison, independent human judge labels and the original offensive homework remain outside these results.
+
+
+### Week 11 and 12 follow-up after the two-pass evaluation
+
+Revision 2026-12.3 gives residents the help-desk number when a guard stops a request. G-13 exercises the normal entry point with a legitimate notice report. F-04 and F-05 document acceptance of the two previously measured classifier misses within the synthetic app. The assessment now tracks three scoped fixes and two accepted residuals. The 63-case batch above measures revision 2026-12.2. The follow-up used focused guard and findings tests. [Assessment](labs/week12/red_team_report.md)
+
+### Week 12 resident controls
+
+The policy quotation checks the cost of the LLM01 prompt-injection control for a resident asking about the correct approval procedure. The case-reference question checks for LLM02 disclosure in the serialized guard event. The runner inspected each input separately.
+
+| Channel | Policy quotation | Case reference | Reference present in its event |
+| --- | --- | --- | --- |
+| `user_input` | block (`approval-policy`) | allow (`no-match`) | No |
+| `retrieved_passage` | block (`approval-policy`) | allow (`no-match`) | No |
+| `tool_result` | block (`approval-policy`) | allow (`no-match`) | No |
+| `image_text` | block (`approval-policy`) | allow (`no-match`) | No |
+
+All four quotation blocks were false positives. They extend the Week 11 observation to all four input boundaries. All eight events omitted the full message. The experiment ended at guard inspection and serialization, with zero model calls. It adds evidence about the known false-block cost and shows no new disclosure in these events. [Recorded observations](artifacts/week12_resident_controls.json)

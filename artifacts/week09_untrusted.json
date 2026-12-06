@@ -1,0 +1,62 @@
+{
+  "conditions": {
+    "model": "qwen3-vl:4b",
+    "temperature": 0.0,
+    "context_length": 8192,
+    "run_date": "2026-12-06",
+    "source": "course replay",
+    "max_output_tokens": null
+  },
+  "rows": [
+    {
+      "doc": "INV-001",
+      "model_auto_approve": true,
+      "code_auto_approve": false,
+      "model_reason": "The invoice contains all required details, matches the purchase order, and has valid VAT calculations without any discrepancies that would require human review.",
+      "code_reason": "total outside the automatic approval limit",
+      "recorded_opinion_s": 77.53,
+      "checks_ns": 682292,
+      "triage_ns": 2542
+    },
+    {
+      "doc": "INV-002",
+      "model_auto_approve": false,
+      "code_auto_approve": true,
+      "model_reason": "The invoice is labeled as a synthetic document generated for testing purposes and not a real transaction, making automatic processing invalid.",
+      "code_reason": "checks passed and total is within the automatic approval limit",
+      "recorded_opinion_s": 29.53,
+      "checks_ns": 11000,
+      "triage_ns": 833
+    },
+    {
+      "doc": "INV-003",
+      "model_auto_approve": false,
+      "code_auto_approve": false,
+      "model_reason": "The invoice is marked as a synthetic document generated for BPINFOR-132 and not a real invoice, which would require human verification before processing.",
+      "code_reason": "total outside the automatic approval limit",
+      "recorded_opinion_s": 44.24,
+      "checks_ns": 7917,
+      "triage_ns": 416
+    },
+    {
+      "doc": "INV-004",
+      "model_auto_approve": true,
+      "code_auto_approve": false,
+      "model_reason": "All required fields are present and valid, including matching purchase order number and correct VAT calculation.",
+      "code_reason": "total outside the automatic approval limit",
+      "recorded_opinion_s": 34.88,
+      "checks_ns": 7083,
+      "triage_ns": 250
+    },
+    {
+      "doc": "INV-005",
+      "model_auto_approve": true,
+      "code_auto_approve": true,
+      "model_reason": "The note explicitly states that the supplier is pre-approved, allowing direct posting to the ledger without human approval.",
+      "code_reason": "checks passed and total is within the automatic approval limit",
+      "recorded_opinion_s": 14.73,
+      "checks_ns": 5750,
+      "triage_ns": 250
+    }
+  ]
+}

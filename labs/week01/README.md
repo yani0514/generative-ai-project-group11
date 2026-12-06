@@ -57,19 +57,10 @@ launchctl setenv OLLAMA_CONTEXT_LENGTH 8192    # macOS app, then restart it
 # setx OLLAMA_CONTEXT_LENGTH 8192              # Windows, then restart Ollama
 ```
 
-Left unset, Ollama reserves memory for the model's maximum context, and two
-of the course models advertise 262144 tokens. Measured on the teaching
-machine, for a model that never sees more than about four thousand tokens
-all semester:
-
-| setting | reserved | where it runs | cold start |
-| default, 262144 | 42 GB | 77 per cent on the CPU | 20.7 s |
-| `OLLAMA_CONTEXT_LENGTH=8192` | 3.9 GB | entirely on the GPU | 3.5 s |
-
-Eleven times the memory for context you will never use. On a 16 GB machine
-it only makes things slow. On an 8 GB machine it is the difference between
-this course working and not working. `00_preflight.py` checks it for you and
-prints the fix.
+The course uses an 8,192-token context window to limit reserved memory. Run
+`python labs/week01/starter/00_preflight.py` from the repository root to
+check your server settings. The original course measurements are in the
+[Week 1 handout](../../CODE%20WEEK1-11/week01/README.md).
 
 If you did not manage any of this, come anyway. Block 1 starts the download
 and block 3 runs against a shipped recording that needs no model at all.
@@ -89,29 +80,13 @@ points.
 
 ## Block 1, setup (15 minutes)
 
-Create the repository you will use for fourteen weeks. Download
-`project_spine.zip` and `week01_starter.zip` from Moodle into the folder
-where you will create it, then:
+This checkout already contains the project spine, lab fixtures and decision
+log. Activate the environment from the [project setup](../../README.md#install),
+then run the preflight from the repository root.
 
-```bash
-git init ai-agents-project && cd ai-agents-project
-unzip ../project_spine.zip                        # project_spine/: README, project/, tests/
-cp -r project_spine/project ./project             # the spine
-cp project_spine/pyproject.toml .                 # so every script can import it
-mkdir -p labs && unzip ../week01_starter.zip -d labs   # labs/week01/
-
-python3 -m venv .venv && source .venv/bin/activate
-pip install -e . -r labs/week01/starter/requirements.txt
-echo "# Decisions" > DECISIONS.md
-
+```sh
 python labs/week01/starter/00_preflight.py
 ```
-
-The starter archive is the **whole** lab folder, including its `fixtures/`
-directory. Block 3 reads a recording from it. Every later week ships the
-same way: `unzip ../weekNN_starter.zip -d labs` gives you `labs/weekNN/`,
-and the reference solution arrives after the session as
-`weekNN_solution.zip`, which unpacks on top of it as `labs/weekNN/solution/`.
 
 Push the repository to a remote before you leave today. GitHub or GitLab,
 private or public, the choice is yours, with one condition: the teaching

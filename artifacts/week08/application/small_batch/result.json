@@ -4,7 +4,7 @@
     "app.run",
     "--batch",
     "--goldset",
-    "D:\\Yanislav\\University of Luxembourg\\Semester 5\\Generative AI\\generative-ai-project-group11\\artifacts\\week08\\application\\small_batch\\goldset.json"
+    "artifacts/week08/application/small_batch/goldset.json"
   ],
   "exit": 0,
   "seconds": 44.416,

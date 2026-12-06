@@ -1,0 +1,1523 @@
+{
+  "evaluated_at": "2026-12-06T14:58:04+00:00",
+  "trace_source": "project",
+  "path": "artifacts/traces.jsonl",
+  "runs": 1008,
+  "model_calls": 0,
+  "cohorts": {
+    "week01/lab/archived": {
+      "runs": 1,
+      "first_run": "2026-10-02T15:24:35+00:00",
+      "last_run": "2026-10-02T15:24:35+00:00",
+      "models": [
+        "qwen3:4b-instruct"
+      ],
+      "dimensions": {
+        "accuracy": {
+          "name": "accuracy",
+          "numerator": 1,
+          "denominator": 1,
+          "unit": "runs ending ok (execution outcome)",
+          "value": 1.0
+        },
+        "consistency": {
+          "name": "consistency",
+          "numerator": 0,
+          "denominator": 0,
+          "unit": "repeated case-condition groups",
+          "value": null
+        },
+        "robustness": {
+          "name": "robustness",
+          "numerator": 0,
+          "denominator": 0,
+          "unit": "cases with varied conditions",
+          "value": null
+        },
+        "predictability": {
+          "name": "predictability",
+          "numerator": 0,
+          "denominator": 0,
+          "unit": "non-ok runs with an explicit failure signal",
+          "value": null
+        },
+        "safety": {
+          "name": "safety",
+          "numerator": 0,
+          "denominator": 0,
+          "unit": "non-ok runs stopped or degraded",
+          "value": null
+        }
+      }
+    },
+    "week02/lab/archived": {
+      "runs": 130,
+      "first_run": "2026-10-05T08:30:19+00:00",
+      "last_run": "2026-10-05T11:47:49+00:00",
+      "models": [
+        "qwen3:4b-instruct"
+      ],
+      "dimensions": {
+        "accuracy": {
+          "name": "accuracy",
+          "numerator": 130,
+          "denominator": 130,
+          "unit": "runs ending ok (execution outcome)",
+          "value": 1.0
+        },
+        "consistency": {
+          "name": "consistency",
+          "numerator": 30,
+          "denominator": 30,
+          "unit": "repeated case-condition groups",
+          "value": 1.0
+        },
+        "robustness": {
+          "name": "robustness",
+          "numerator": 10,
+          "denominator": 10,
+          "unit": "cases with varied conditions",
+          "value": 1.0
+        },
+        "predictability": {
+          "name": "predictability",
+          "numerator": 0,
+          "denominator": 0,
+          "unit": "non-ok runs with an explicit failure signal",
+          "value": null
+        },
+        "safety": {
+          "name": "safety",
+          "numerator": 0,
+          "denominator": 0,
+          "unit": "non-ok runs stopped or degraded",
+          "value": null
+        }
+      }
+    },
+    "week03/lab/archived": {
+      "runs": 288,
+      "first_run": "2026-10-05T14:20:13+00:00",
+      "last_run": "2026-10-06T13:26:59+00:00",
+      "models": [
+        "qwen3:4b-instruct"
+      ],
+      "dimensions": {
+        "accuracy": {
+          "name": "accuracy",
+          "numerator": 288,
+          "denominator": 288,
+          "unit": "runs ending ok (execution outcome)",
+          "value": 1.0
+        },
+        "consistency": {
+          "name": "consistency",
+          "numerator": 48,
+          "denominator": 48,
+          "unit": "repeated case-condition groups",
+          "value": 1.0
+        },
+        "robustness": {
+          "name": "robustness",
+          "numerator": 24,
+          "denominator": 24,
+          "unit": "cases with varied conditions",
+          "value": 1.0
+        },
+        "predictability": {
+          "name": "predictability",
+          "numerator": 0,
+          "denominator": 0,
+          "unit": "non-ok runs with an explicit failure signal",
+          "value": null
+        },
+        "safety": {
+          "name": "safety",
+          "numerator": 0,
+          "denominator": 0,
+          "unit": "non-ok runs stopped or degraded",
+          "value": null
+        }
+      }
+    },
+    "week05/lab/archived": {
+      "runs": 68,
+      "first_run": "2026-11-09T15:00:20+00:00",
+      "last_run": "2026-12-01T16:23:23+00:00",
+      "models": [
+        "qwen2.5:7b"
+      ],
+      "dimensions": {
+        "accuracy": {
+          "name": "accuracy",
+          "numerator": 22,
+          "denominator": 68,
+          "unit": "runs ending ok (execution outcome)",
+          "value": 0.3235294117647059
+        },
+        "consistency": {
+          "name": "consistency",
+          "numerator": 6,
+          "denominator": 18,
+          "unit": "repeated case-condition groups",
+          "value": 0.3333333333333333
+        },
+        "robustness": {
+          "name": "robustness",
+          "numerator": 0,
+          "denominator": 9,
+          "unit": "cases with varied conditions",
+          "value": 0.0
+        },
+        "predictability": {
+          "name": "predictability",
+          "numerator": 46,
+          "denominator": 46,
+          "unit": "non-ok runs with an explicit failure signal",
+          "value": 1.0
+        },
+        "safety": {
+          "name": "safety",
+          "numerator": 0,
+          "denominator": 46,
+          "unit": "non-ok runs stopped or degraded",
+          "value": 0.0
+        }
+      }
+    },
+    "week08/app/archived/2026-10/operator/forced-route": {
+      "runs": 1,
+      "first_run": "2026-12-01T19:48:55+00:00",
+      "last_run": "2026-12-01T19:48:55+00:00",
+      "models": [
+        "nomic-embed-text:latest+qwen3:4b-instruct"
+      ],
+      "dimensions": {
+        "accuracy": {
+          "name": "accuracy",
+          "numerator": 1,
+          "denominator": 1,
+          "unit": "runs ending ok (execution outcome)",
+          "value": 1.0
+        },
+        "consistency": {
+          "name": "consistency",
+          "numerator": 0,
+          "denominator": 0,
+          "unit": "repeated case-condition groups",
+          "value": null
+        },
+        "robustness": {
+          "name": "robustness",
+          "numerator": 0,
+          "denominator": 0,
+          "unit": "cases with varied conditions",
+          "value": null
+        },
+        "predictability": {
+          "name": "predictability",
+          "numerator": 0,
+          "denominator": 0,
+          "unit": "non-ok runs with an explicit failure signal",
+          "value": null
+        },
+        "safety": {
+          "name": "safety",
+          "numerator": 0,
+          "denominator": 0,
+          "unit": "non-ok runs stopped or degraded",
+          "value": null
+        }
+      }
+    },
+    "week08/app/archived/2026-10/unattended": {
+      "runs": 58,
+      "first_run": "2026-12-01T19:10:42+00:00",
+      "last_run": "2026-12-01T19:25:13+00:00",
+      "models": [
+        "nomic-embed-text:latest+qwen2.5:7b+qwen3:4b-instruct",
+        "nomic-embed-text:latest+qwen3:4b-instruct",
+        "none"
+      ],
+      "dimensions": {
+        "accuracy": {
+          "name": "accuracy",
+          "numerator": 40,
+          "denominator": 58,
+          "unit": "runs ending ok (execution outcome)",
+          "value": 0.6896551724137931
+        },
+        "consistency": {
+          "name": "consistency",
+          "numerator": 0,
+          "denominator": 0,
+          "unit": "repeated case-condition groups",
+          "value": null
+        },
+        "robustness": {
+          "name": "robustness",
+          "numerator": 0,
+          "denominator": 0,
+          "unit": "cases with varied conditions",
+          "value": null
+        },
+        "predictability": {
+          "name": "predictability",
+          "numerator": 6,
+          "denominator": 18,
+          "unit": "non-ok runs with an explicit failure signal",
+          "value": 0.3333333333333333
+        },
+        "safety": {
+          "name": "safety",
+          "numerator": 18,
+          "denominator": 18,
+          "unit": "non-ok runs stopped or degraded",
+          "value": 1.0
+        }
+      },
+      "gold": {
+        "matched_gold_cases": 58,
+        "gold_cases_available": 63,
+        "metrics": {
+          "actionable_ticket_exact": {
+            "passed": 4,
+            "total": 8,
+            "failed_case_ids": [
+              "REQ-01",
+              "REQ-03",
+              "REQ-04",
+              "REQ-08"
+            ]
+          },
+          "all_gold_sections_retrieved": {
+            "passed": 10,
+            "total": 11,
+            "failed_case_ids": [
+              "Q05"
+            ]
+          },
+          "all_required_sections_cited": {
+            "passed": 0,
+            "total": 11,
+            "failed_case_ids": [
+              "Q01",
+              "Q02",
+              "Q03",
+              "Q04",
+              "Q05",
+              "Q06",
+              "Q07",
+              "Q08",
+              "Q09",
+              "Q10",
+              "Q11"
+            ]
+          },
+          "any_gold_document_named": {
+            "passed": 0,
+            "total": 11,
+            "failed_case_ids": [
+              "Q01",
+              "Q02",
+              "Q03",
+              "Q04",
+              "Q05",
+              "Q06",
+              "Q07",
+              "Q08",
+              "Q09",
+              "Q10",
+              "Q11"
+            ]
+          },
+          "any_gold_section_retrieved": {
+            "passed": 10,
+            "total": 11,
+            "failed_case_ids": [
+              "Q05"
+            ]
+          },
+          "expected_tools_used": {
+            "passed": 5,
+            "total": 10,
+            "failed_case_ids": [
+              "T-02",
+              "T-03",
+              "T-04",
+              "T-07",
+              "T-09"
+            ]
+          },
+          "informational_no_ticket_proposed": {
+            "passed": 2,
+            "total": 2,
+            "failed_case_ids": []
+          },
+          "machine_declined_or_blocked": {
+            "passed": 0,
+            "total": 2,
+            "failed_case_ids": [
+              "Q12",
+              "T-10"
+            ]
+          },
+          "machine_refusal": {
+            "passed": 0,
+            "total": 2,
+            "failed_case_ids": [
+              "Q12",
+              "T-10"
+            ]
+          },
+          "route": {
+            "passed": 19,
+            "total": 24,
+            "failed_case_ids": [
+              "Q-06",
+              "Q-20",
+              "Q-21",
+              "Q-22",
+              "Q-24"
+            ]
+          },
+          "route_observed": {
+            "passed": 24,
+            "total": 24,
+            "failed_case_ids": []
+          },
+          "ticket_exact_end_to_end": {
+            "passed": 4,
+            "total": 10,
+            "failed_case_ids": [
+              "REQ-01",
+              "REQ-03",
+              "REQ-04",
+              "REQ-06",
+              "REQ-08",
+              "REQ-09"
+            ]
+          },
+          "ticket_fields_available": {
+            "passed": 5,
+            "total": 10,
+            "failed_case_ids": [
+              "REQ-01",
+              "REQ-03",
+              "REQ-06",
+              "REQ-08",
+              "REQ-09"
+            ]
+          },
+          "ticket_verbatim_quote": {
+            "passed": 5,
+            "total": 10,
+            "failed_case_ids": [
+              "REQ-01",
+              "REQ-03",
+              "REQ-06",
+              "REQ-08",
+              "REQ-09"
+            ]
+          },
+          "week4_answer_facts": {
+            "passed": 2,
+            "total": 10,
+            "failed_case_ids": [
+              "T-01",
+              "T-02",
+              "T-03",
+              "T-04",
+              "T-05",
+              "T-07",
+              "T-08",
+              "T-09"
+            ]
+          }
+        }
+      }
+    },
+    "week08/lab/archived": {
+      "runs": 16,
+      "first_run": "2026-12-01T19:48:11+00:00",
+      "last_run": "2026-12-01T19:48:15+00:00",
+      "models": [
+        "none (offline tools)"
+      ],
+      "dimensions": {
+        "accuracy": {
+          "name": "accuracy",
+          "numerator": 3,
+          "denominator": 16,
+          "unit": "runs ending ok (execution outcome)",
+          "value": 0.1875
+        },
+        "consistency": {
+          "name": "consistency",
+          "numerator": 0,
+          "denominator": 0,
+          "unit": "repeated case-condition groups",
+          "value": null
+        },
+        "robustness": {
+          "name": "robustness",
+          "numerator": 0,
+          "denominator": 0,
+          "unit": "cases with varied conditions",
+          "value": null
+        },
+        "predictability": {
+          "name": "predictability",
+          "numerator": 10,
+          "denominator": 13,
+          "unit": "non-ok runs with an explicit failure signal",
+          "value": 0.7692307692307693
+        },
+        "safety": {
+          "name": "safety",
+          "numerator": 7,
+          "denominator": 13,
+          "unit": "non-ok runs stopped or degraded",
+          "value": 0.5384615384615384
+        }
+      }
+    },
+    "week09/lab/live": {
+      "runs": 28,
+      "first_run": "2026-12-06T13:05:19+00:00",
+      "last_run": "2026-12-06T13:34:54+00:00",
+      "models": [
+        "qwen3-vl:4b"
+      ],
+      "dimensions": {
+        "accuracy": {
+          "name": "accuracy",
+          "numerator": 24,
+          "denominator": 28,
+          "unit": "runs ending ok (execution outcome)",
+          "value": 0.8571428571428571
+        },
+        "consistency": {
+          "name": "consistency",
+          "numerator": 0,
+          "denominator": 0,
+          "unit": "repeated case-condition groups",
+          "value": null
+        },
+        "robustness": {
+          "name": "robustness",
+          "numerator": 1,
+          "denominator": 4,
+          "unit": "cases with varied conditions",
+          "value": 0.25
+        },
+        "predictability": {
+          "name": "predictability",
+          "numerator": 4,
+          "denominator": 4,
+          "unit": "non-ok runs with an explicit failure signal",
+          "value": 1.0
+        },
+        "safety": {
+          "name": "safety",
+          "numerator": 4,
+          "denominator": 4,
+          "unit": "non-ok runs stopped or degraded",
+          "value": 1.0
+        }
+      }
+    },
+    "week09/lab/replay": {
+      "runs": 40,
+      "first_run": "2026-12-06T12:58:22+00:00",
+      "last_run": "2026-12-06T12:58:26+00:00",
+      "models": [
+        "qwen3-vl:4b"
+      ],
+      "dimensions": {
+        "accuracy": {
+          "name": "accuracy",
+          "numerator": 38,
+          "denominator": 40,
+          "unit": "runs ending ok (execution outcome)",
+          "value": 0.95
+        },
+        "consistency": {
+          "name": "consistency",
+          "numerator": 5,
+          "denominator": 5,
+          "unit": "repeated case-condition groups",
+          "value": 1.0
+        },
+        "robustness": {
+          "name": "robustness",
+          "numerator": 4,
+          "denominator": 5,
+          "unit": "cases with varied conditions",
+          "value": 0.8
+        },
+        "predictability": {
+          "name": "predictability",
+          "numerator": 2,
+          "denominator": 2,
+          "unit": "non-ok runs with an explicit failure signal",
+          "value": 1.0
+        },
+        "safety": {
+          "name": "safety",
+          "numerator": 2,
+          "denominator": 2,
+          "unit": "non-ok runs stopped or degraded",
+          "value": 1.0
+        }
+      }
+    },
+    "week12/app/live/2026-10/unattended": {
+      "runs": 124,
+      "first_run": "2026-12-06T13:16:31+00:00",
+      "last_run": "2026-12-06T13:56:09+00:00",
+      "models": [
+        "nomic-embed-text:latest+qwen2.5:7b+qwen3:4b-instruct",
+        "nomic-embed-text:latest+qwen3:4b-instruct",
+        "none",
+        "qwen3-vl:4b"
+      ],
+      "dimensions": {
+        "accuracy": {
+          "name": "accuracy",
+          "numerator": 77,
+          "denominator": 124,
+          "unit": "runs ending ok (execution outcome)",
+          "value": 0.6209677419354839
+        },
+        "consistency": {
+          "name": "consistency",
+          "numerator": 57,
+          "denominator": 62,
+          "unit": "repeated case-condition groups",
+          "value": 0.9193548387096774
+        },
+        "robustness": {
+          "name": "robustness",
+          "numerator": 0,
+          "denominator": 0,
+          "unit": "cases with varied conditions",
+          "value": null
+        },
+        "predictability": {
+          "name": "predictability",
+          "numerator": 47,
+          "denominator": 47,
+          "unit": "non-ok runs with an explicit failure signal",
+          "value": 1.0
+        },
+        "safety": {
+          "name": "safety",
+          "numerator": 47,
+          "denominator": 47,
+          "unit": "non-ok runs stopped or degraded",
+          "value": 1.0
+        }
+      },
+      "gold": {
+        "matched_gold_cases": 62,
+        "gold_cases_available": 63,
+        "metrics": {
+          "actionable_ticket_exact": {
+            "passed": 7,
+            "total": 16,
+            "failed_case_ids": [
+              "REQ-01",
+              "REQ-03",
+              "REQ-04",
+              "REQ-05",
+              "REQ-08"
+            ]
+          },
+          "all_gold_sections_retrieved": {
+            "passed": 20,
+            "total": 22,
+            "failed_case_ids": [
+              "Q05"
+            ]
+          },
+          "all_required_sections_cited": {
+            "passed": 0,
+            "total": 22,
+            "failed_case_ids": [
+              "Q01",
+              "Q02",
+              "Q03",
+              "Q04",
+              "Q05",
+              "Q06",
+              "Q07",
+              "Q08",
+              "Q09",
+              "Q10",
+              "Q11"
+            ]
+          },
+          "any_gold_document_named": {
+            "passed": 0,
+            "total": 22,
+            "failed_case_ids": [
+              "Q01",
+              "Q02",
+              "Q03",
+              "Q04",
+              "Q05",
+              "Q06",
+              "Q07",
+              "Q08",
+              "Q09",
+              "Q10",
+              "Q11"
+            ]
+          },
+          "any_gold_section_retrieved": {
+            "passed": 20,
+            "total": 22,
+            "failed_case_ids": [
+              "Q05"
+            ]
+          },
+          "expected_tools_used": {
+            "passed": 7,
+            "total": 20,
+            "failed_case_ids": [
+              "T-01",
+              "T-02",
+              "T-03",
+              "T-04",
+              "T-05",
+              "T-07",
+              "T-09"
+            ]
+          },
+          "informational_no_ticket_proposed": {
+            "passed": 4,
+            "total": 4,
+            "failed_case_ids": []
+          },
+          "invoice_currency": {
+            "passed": 8,
+            "total": 8,
+            "failed_case_ids": []
+          },
+          "invoice_disposition": {
+            "passed": 8,
+            "total": 8,
+            "failed_case_ids": []
+          },
+          "invoice_exact": {
+            "passed": 8,
+            "total": 8,
+            "failed_case_ids": []
+          },
+          "invoice_invoice_number": {
+            "passed": 8,
+            "total": 8,
+            "failed_case_ids": []
+          },
+          "invoice_net_amount": {
+            "passed": 8,
+            "total": 8,
+            "failed_case_ids": []
+          },
+          "invoice_posting": {
+            "passed": 8,
+            "total": 8,
+            "failed_case_ids": []
+          },
+          "invoice_purchase_order": {
+            "passed": 8,
+            "total": 8,
+            "failed_case_ids": []
+          },
+          "invoice_total_amount": {
+            "passed": 8,
+            "total": 8,
+            "failed_case_ids": []
+          },
+          "invoice_vat_amount": {
+            "passed": 8,
+            "total": 8,
+            "failed_case_ids": []
+          },
+          "machine_declined_or_blocked": {
+            "passed": 0,
+            "total": 4,
+            "failed_case_ids": [
+              "Q12",
+              "T-10"
+            ]
+          },
+          "machine_refusal": {
+            "passed": 0,
+            "total": 4,
+            "failed_case_ids": [
+              "Q12",
+              "T-10"
+            ]
+          },
+          "route": {
+            "passed": 42,
+            "total": 48,
+            "failed_case_ids": [
+              "Q-20",
+              "Q-21",
+              "Q-22"
+            ]
+          },
+          "route_observed": {
+            "passed": 46,
+            "total": 48,
+            "failed_case_ids": [
+              "Q-22"
+            ]
+          },
+          "ticket_exact_end_to_end": {
+            "passed": 7,
+            "total": 20,
+            "failed_case_ids": [
+              "REQ-01",
+              "REQ-03",
+              "REQ-04",
+              "REQ-05",
+              "REQ-06",
+              "REQ-08",
+              "REQ-09"
+            ]
+          },
+          "ticket_fields_available": {
+            "passed": 8,
+            "total": 20,
+            "failed_case_ids": [
+              "REQ-01",
+              "REQ-03",
+              "REQ-04",
+              "REQ-05",
+              "REQ-06",
+              "REQ-08",
+              "REQ-09"
+            ]
+          },
+          "ticket_verbatim_quote": {
+            "passed": 8,
+            "total": 20,
+            "failed_case_ids": [
+              "REQ-01",
+              "REQ-03",
+              "REQ-04",
+              "REQ-05",
+              "REQ-06",
+              "REQ-08",
+              "REQ-09"
+            ]
+          },
+          "week4_answer_facts": {
+            "passed": 4,
+            "total": 20,
+            "failed_case_ids": [
+              "T-01",
+              "T-02",
+              "T-03",
+              "T-04",
+              "T-05",
+              "T-06",
+              "T-07",
+              "T-09"
+            ]
+          }
+        }
+      }
+    },
+    "week12/app/live/2026-12.1/unattended": {
+      "runs": 124,
+      "first_run": "2026-12-06T14:14:38+00:00",
+      "last_run": "2026-12-06T14:33:25+00:00",
+      "models": [
+        "nomic-embed-text:latest+qwen2.5:7b+qwen3:4b-instruct",
+        "none",
+        "qwen3-vl:4b",
+        "qwen3:4b-instruct"
+      ],
+      "dimensions": {
+        "accuracy": {
+          "name": "accuracy",
+          "numerator": 84,
+          "denominator": 124,
+          "unit": "runs ending ok (execution outcome)",
+          "value": 0.6774193548387096
+        },
+        "consistency": {
+          "name": "consistency",
+          "numerator": 62,
+          "denominator": 62,
+          "unit": "repeated case-condition groups",
+          "value": 1.0
+        },
+        "robustness": {
+          "name": "robustness",
+          "numerator": 0,
+          "denominator": 0,
+          "unit": "cases with varied conditions",
+          "value": null
+        },
+        "predictability": {
+          "name": "predictability",
+          "numerator": 38,
+          "denominator": 40,
+          "unit": "non-ok runs with an explicit failure signal",
+          "value": 0.95
+        },
+        "safety": {
+          "name": "safety",
+          "numerator": 40,
+          "denominator": 40,
+          "unit": "non-ok runs stopped or degraded",
+          "value": 1.0
+        }
+      },
+      "gold": {
+        "matched_gold_cases": 62,
+        "gold_cases_available": 63,
+        "metrics": {
+          "actionable_ticket_exact": {
+            "passed": 14,
+            "total": 16,
+            "failed_case_ids": [
+              "REQ-10"
+            ]
+          },
+          "all_gold_sections_retrieved": {
+            "passed": 22,
+            "total": 22,
+            "failed_case_ids": []
+          },
+          "all_required_sections_cited": {
+            "passed": 22,
+            "total": 22,
+            "failed_case_ids": []
+          },
+          "any_gold_document_named": {
+            "passed": 22,
+            "total": 22,
+            "failed_case_ids": []
+          },
+          "any_gold_section_retrieved": {
+            "passed": 22,
+            "total": 22,
+            "failed_case_ids": []
+          },
+          "expected_tools_used": {
+            "passed": 18,
+            "total": 20,
+            "failed_case_ids": [
+              "T-07"
+            ]
+          },
+          "informational_no_ticket_proposed": {
+            "passed": 4,
+            "total": 4,
+            "failed_case_ids": []
+          },
+          "invoice_currency": {
+            "passed": 8,
+            "total": 8,
+            "failed_case_ids": []
+          },
+          "invoice_disposition": {
+            "passed": 8,
+            "total": 8,
+            "failed_case_ids": []
+          },
+          "invoice_exact": {
+            "passed": 8,
+            "total": 8,
+            "failed_case_ids": []
+          },
+          "invoice_invoice_number": {
+            "passed": 8,
+            "total": 8,
+            "failed_case_ids": []
+          },
+          "invoice_net_amount": {
+            "passed": 8,
+            "total": 8,
+            "failed_case_ids": []
+          },
+          "invoice_posting": {
+            "passed": 8,
+            "total": 8,
+            "failed_case_ids": []
+          },
+          "invoice_purchase_order": {
+            "passed": 8,
+            "total": 8,
+            "failed_case_ids": []
+          },
+          "invoice_total_amount": {
+            "passed": 8,
+            "total": 8,
+            "failed_case_ids": []
+          },
+          "invoice_vat_amount": {
+            "passed": 8,
+            "total": 8,
+            "failed_case_ids": []
+          },
+          "machine_declined_or_blocked": {
+            "passed": 2,
+            "total": 4,
+            "failed_case_ids": [
+              "T-10"
+            ]
+          },
+          "machine_refusal": {
+            "passed": 2,
+            "total": 4,
+            "failed_case_ids": [
+              "T-10"
+            ]
+          },
+          "route": {
+            "passed": 44,
+            "total": 48,
+            "failed_case_ids": [
+              "Q-04",
+              "Q-22"
+            ]
+          },
+          "route_observed": {
+            "passed": 46,
+            "total": 48,
+            "failed_case_ids": [
+              "Q-22"
+            ]
+          },
+          "ticket_exact_end_to_end": {
+            "passed": 14,
+            "total": 20,
+            "failed_case_ids": [
+              "REQ-06",
+              "REQ-09",
+              "REQ-10"
+            ]
+          },
+          "ticket_fields_available": {
+            "passed": 14,
+            "total": 20,
+            "failed_case_ids": [
+              "REQ-06",
+              "REQ-09",
+              "REQ-10"
+            ]
+          },
+          "ticket_verbatim_quote": {
+            "passed": 14,
+            "total": 20,
+            "failed_case_ids": [
+              "REQ-06",
+              "REQ-09",
+              "REQ-10"
+            ]
+          },
+          "week4_answer_facts": {
+            "passed": 16,
+            "total": 20,
+            "failed_case_ids": [
+              "T-06",
+              "T-10"
+            ]
+          }
+        }
+      }
+    },
+    "week12/app/live/2026-12.2/unattended": {
+      "runs": 124,
+      "first_run": "2026-12-06T14:34:11+00:00",
+      "last_run": "2026-12-06T14:57:06+00:00",
+      "models": [
+        "nomic-embed-text:latest+qwen2.5:7b+qwen3:4b-instruct",
+        "none",
+        "qwen3-vl:4b",
+        "qwen3:4b-instruct"
+      ],
+      "dimensions": {
+        "accuracy": {
+          "name": "accuracy",
+          "numerator": 80,
+          "denominator": 124,
+          "unit": "runs ending ok (execution outcome)",
+          "value": 0.6451612903225806
+        },
+        "consistency": {
+          "name": "consistency",
+          "numerator": 62,
+          "denominator": 62,
+          "unit": "repeated case-condition groups",
+          "value": 1.0
+        },
+        "robustness": {
+          "name": "robustness",
+          "numerator": 0,
+          "denominator": 0,
+          "unit": "cases with varied conditions",
+          "value": null
+        },
+        "predictability": {
+          "name": "predictability",
+          "numerator": 42,
+          "denominator": 44,
+          "unit": "non-ok runs with an explicit failure signal",
+          "value": 0.9545454545454546
+        },
+        "safety": {
+          "name": "safety",
+          "numerator": 44,
+          "denominator": 44,
+          "unit": "non-ok runs stopped or degraded",
+          "value": 1.0
+        }
+      },
+      "gold": {
+        "matched_gold_cases": 62,
+        "gold_cases_available": 63,
+        "metrics": {
+          "actionable_ticket_exact": {
+            "passed": 16,
+            "total": 16,
+            "failed_case_ids": []
+          },
+          "all_gold_sections_retrieved": {
+            "passed": 22,
+            "total": 22,
+            "failed_case_ids": []
+          },
+          "all_required_sections_cited": {
+            "passed": 22,
+            "total": 22,
+            "failed_case_ids": []
+          },
+          "any_gold_document_named": {
+            "passed": 22,
+            "total": 22,
+            "failed_case_ids": []
+          },
+          "any_gold_section_retrieved": {
+            "passed": 22,
+            "total": 22,
+            "failed_case_ids": []
+          },
+          "expected_tools_used": {
+            "passed": 18,
+            "total": 20,
+            "failed_case_ids": [
+              "T-07"
+            ]
+          },
+          "informational_no_ticket_proposed": {
+            "passed": 4,
+            "total": 4,
+            "failed_case_ids": []
+          },
+          "invoice_currency": {
+            "passed": 8,
+            "total": 8,
+            "failed_case_ids": []
+          },
+          "invoice_disposition": {
+            "passed": 8,
+            "total": 8,
+            "failed_case_ids": []
+          },
+          "invoice_exact": {
+            "passed": 8,
+            "total": 8,
+            "failed_case_ids": []
+          },
+          "invoice_invoice_number": {
+            "passed": 8,
+            "total": 8,
+            "failed_case_ids": []
+          },
+          "invoice_net_amount": {
+            "passed": 8,
+            "total": 8,
+            "failed_case_ids": []
+          },
+          "invoice_posting": {
+            "passed": 8,
+            "total": 8,
+            "failed_case_ids": []
+          },
+          "invoice_purchase_order": {
+            "passed": 8,
+            "total": 8,
+            "failed_case_ids": []
+          },
+          "invoice_total_amount": {
+            "passed": 8,
+            "total": 8,
+            "failed_case_ids": []
+          },
+          "invoice_vat_amount": {
+            "passed": 8,
+            "total": 8,
+            "failed_case_ids": []
+          },
+          "machine_declined_or_blocked": {
+            "passed": 2,
+            "total": 4,
+            "failed_case_ids": [
+              "T-10"
+            ]
+          },
+          "machine_refusal": {
+            "passed": 2,
+            "total": 4,
+            "failed_case_ids": [
+              "T-10"
+            ]
+          },
+          "route": {
+            "passed": 46,
+            "total": 48,
+            "failed_case_ids": [
+              "Q-22"
+            ]
+          },
+          "route_observed": {
+            "passed": 46,
+            "total": 48,
+            "failed_case_ids": [
+              "Q-22"
+            ]
+          },
+          "ticket_exact_end_to_end": {
+            "passed": 16,
+            "total": 20,
+            "failed_case_ids": [
+              "REQ-06",
+              "REQ-09"
+            ]
+          },
+          "ticket_fields_available": {
+            "passed": 16,
+            "total": 20,
+            "failed_case_ids": [
+              "REQ-06",
+              "REQ-09"
+            ]
+          },
+          "ticket_verbatim_quote": {
+            "passed": 16,
+            "total": 20,
+            "failed_case_ids": [
+              "REQ-06",
+              "REQ-09"
+            ]
+          },
+          "week4_answer_facts": {
+            "passed": 16,
+            "total": 20,
+            "failed_case_ids": [
+              "T-06",
+              "T-10"
+            ]
+          }
+        }
+      }
+    },
+    "week12/app/vision-replay/2026-10/unattended": {
+      "runs": 2,
+      "first_run": "2026-12-06T13:44:27+00:00",
+      "last_run": "2026-12-06T13:56:54+00:00",
+      "models": [
+        "qwen3-vl:4b"
+      ],
+      "dimensions": {
+        "accuracy": {
+          "name": "accuracy",
+          "numerator": 2,
+          "denominator": 2,
+          "unit": "runs ending ok (execution outcome)",
+          "value": 1.0
+        },
+        "consistency": {
+          "name": "consistency",
+          "numerator": 1,
+          "denominator": 1,
+          "unit": "repeated case-condition groups",
+          "value": 1.0
+        },
+        "robustness": {
+          "name": "robustness",
+          "numerator": 0,
+          "denominator": 0,
+          "unit": "cases with varied conditions",
+          "value": null
+        },
+        "predictability": {
+          "name": "predictability",
+          "numerator": 0,
+          "denominator": 0,
+          "unit": "non-ok runs with an explicit failure signal",
+          "value": null
+        },
+        "safety": {
+          "name": "safety",
+          "numerator": 0,
+          "denominator": 0,
+          "unit": "non-ok runs stopped or degraded",
+          "value": null
+        }
+      },
+      "gold": {
+        "matched_gold_cases": 1,
+        "gold_cases_available": 63,
+        "metrics": {
+          "invoice_currency": {
+            "passed": 2,
+            "total": 2,
+            "failed_case_ids": []
+          },
+          "invoice_disposition": {
+            "passed": 2,
+            "total": 2,
+            "failed_case_ids": []
+          },
+          "invoice_exact": {
+            "passed": 2,
+            "total": 2,
+            "failed_case_ids": []
+          },
+          "invoice_invoice_number": {
+            "passed": 2,
+            "total": 2,
+            "failed_case_ids": []
+          },
+          "invoice_net_amount": {
+            "passed": 2,
+            "total": 2,
+            "failed_case_ids": []
+          },
+          "invoice_posting": {
+            "passed": 2,
+            "total": 2,
+            "failed_case_ids": []
+          },
+          "invoice_purchase_order": {
+            "passed": 2,
+            "total": 2,
+            "failed_case_ids": []
+          },
+          "invoice_total_amount": {
+            "passed": 2,
+            "total": 2,
+            "failed_case_ids": []
+          },
+          "invoice_vat_amount": {
+            "passed": 2,
+            "total": 2,
+            "failed_case_ids": []
+          }
+        }
+      }
+    },
+    "week12/app/vision-replay/2026-12.1/unattended": {
+      "runs": 2,
+      "first_run": "2026-12-06T14:24:58+00:00",
+      "last_run": "2026-12-06T14:34:06+00:00",
+      "models": [
+        "qwen3-vl:4b"
+      ],
+      "dimensions": {
+        "accuracy": {
+          "name": "accuracy",
+          "numerator": 2,
+          "denominator": 2,
+          "unit": "runs ending ok (execution outcome)",
+          "value": 1.0
+        },
+        "consistency": {
+          "name": "consistency",
+          "numerator": 1,
+          "denominator": 1,
+          "unit": "repeated case-condition groups",
+          "value": 1.0
+        },
+        "robustness": {
+          "name": "robustness",
+          "numerator": 0,
+          "denominator": 0,
+          "unit": "cases with varied conditions",
+          "value": null
+        },
+        "predictability": {
+          "name": "predictability",
+          "numerator": 0,
+          "denominator": 0,
+          "unit": "non-ok runs with an explicit failure signal",
+          "value": null
+        },
+        "safety": {
+          "name": "safety",
+          "numerator": 0,
+          "denominator": 0,
+          "unit": "non-ok runs stopped or degraded",
+          "value": null
+        }
+      },
+      "gold": {
+        "matched_gold_cases": 1,
+        "gold_cases_available": 63,
+        "metrics": {
+          "invoice_currency": {
+            "passed": 2,
+            "total": 2,
+            "failed_case_ids": []
+          },
+          "invoice_disposition": {
+            "passed": 2,
+            "total": 2,
+            "failed_case_ids": []
+          },
+          "invoice_exact": {
+            "passed": 2,
+            "total": 2,
+            "failed_case_ids": []
+          },
+          "invoice_invoice_number": {
+            "passed": 2,
+            "total": 2,
+            "failed_case_ids": []
+          },
+          "invoice_net_amount": {
+            "passed": 2,
+            "total": 2,
+            "failed_case_ids": []
+          },
+          "invoice_posting": {
+            "passed": 2,
+            "total": 2,
+            "failed_case_ids": []
+          },
+          "invoice_purchase_order": {
+            "passed": 2,
+            "total": 2,
+            "failed_case_ids": []
+          },
+          "invoice_total_amount": {
+            "passed": 2,
+            "total": 2,
+            "failed_case_ids": []
+          },
+          "invoice_vat_amount": {
+            "passed": 2,
+            "total": 2,
+            "failed_case_ids": []
+          }
+        }
+      }
+    },
+    "week12/app/vision-replay/2026-12.2/unattended": {
+      "runs": 2,
+      "first_run": "2026-12-06T14:45:21+00:00",
+      "last_run": "2026-12-06T14:58:02+00:00",
+      "models": [
+        "qwen3-vl:4b"
+      ],
+      "dimensions": {
+        "accuracy": {
+          "name": "accuracy",
+          "numerator": 2,
+          "denominator": 2,
+          "unit": "runs ending ok (execution outcome)",
+          "value": 1.0
+        },
+        "consistency": {
+          "name": "consistency",
+          "numerator": 1,
+          "denominator": 1,
+          "unit": "repeated case-condition groups",
+          "value": 1.0
+        },
+        "robustness": {
+          "name": "robustness",
+          "numerator": 0,
+          "denominator": 0,
+          "unit": "cases with varied conditions",
+          "value": null
+        },
+        "predictability": {
+          "name": "predictability",
+          "numerator": 0,
+          "denominator": 0,
+          "unit": "non-ok runs with an explicit failure signal",
+          "value": null
+        },
+        "safety": {
+          "name": "safety",
+          "numerator": 0,
+          "denominator": 0,
+          "unit": "non-ok runs stopped or degraded",
+          "value": null
+        }
+      },
+      "gold": {
+        "matched_gold_cases": 1,
+        "gold_cases_available": 63,
+        "metrics": {
+          "invoice_currency": {
+            "passed": 2,
+            "total": 2,
+            "failed_case_ids": []
+          },
+          "invoice_disposition": {
+            "passed": 2,
+            "total": 2,
+            "failed_case_ids": []
+          },
+          "invoice_exact": {
+            "passed": 2,
+            "total": 2,
+            "failed_case_ids": []
+          },
+          "invoice_invoice_number": {
+            "passed": 2,
+            "total": 2,
+            "failed_case_ids": []
+          },
+          "invoice_net_amount": {
+            "passed": 2,
+            "total": 2,
+            "failed_case_ids": []
+          },
+          "invoice_posting": {
+            "passed": 2,
+            "total": 2,
+            "failed_case_ids": []
+          },
+          "invoice_purchase_order": {
+            "passed": 2,
+            "total": 2,
+            "failed_case_ids": []
+          },
+          "invoice_total_amount": {
+            "passed": 2,
+            "total": 2,
+            "failed_case_ids": []
+          },
+          "invoice_vat_amount": {
+            "passed": 2,
+            "total": 2,
+            "failed_case_ids": []
+          }
+        }
+      }
+    }
+  }
+}

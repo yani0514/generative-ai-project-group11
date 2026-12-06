@@ -1,4 +1,4 @@
-PROJECT_ROOT=C:\Users\yanis\AppData\Local\Temp\week08-hardened-6b74c5e985724e33af76f8663e3add69
+PROJECT_ROOT=<TEMP>\week08-hardened-6b74c5e985724e33af76f8663e3add69
 cd labs/week08
 python starter/01_survive.py
 fault                       search                fees     verdict

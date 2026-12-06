@@ -1,8 +1,7 @@
-"""The loop, the caps, and the tool executor. TODO 1 to 5.
+"""Run the bounded municipal handbook agent and its read-only tools.
 
-Twenty lines of control flow and four decisions. Week 5 replaces this file
-with about four lines of Pydantic AI, and the point of today is to know
-exactly what those four lines are hiding.
+Assembled requests carry inspected public evidence. Standalone Week 4 tasks
+exercise the model-directed tool loop.
 """
 
 from __future__ import annotations
@@ -12,46 +11,28 @@ import time
 from dataclasses import dataclass, field
 from typing import Any, Callable
 
+from . import grounding
 from .handbook import INJECTION_MARKER
+from .guards import GuardBlocked
 from .tools import SCHEMAS as ANTHROPIC_SCHEMAS
 from .tools import compute, search_services
 
 from project.models import LARGE
 from project.trace import TraceRecorder, local_conditions
 
-# --------------------------------------------------------------------------
-# TODO 1. The schemas, in the shape this endpoint speaks.
-# --------------------------------------------------------------------------
-#
-# The descriptions in tools.py are already good and they are the actual
-# lesson: each one says what the tool returns, when NOT to use it, and what
-# an empty result means. A tool description is an interface contract whose
-# audience is a model, so it is prompt engineering rather than documentation.
-#
-# What changes here is only the envelope. The local endpoint speaks the
-# OpenAI wire format, which nests the schema under "function" and calls the
-# parameter block "parameters". Other providers nest it differently and call
-# it "input_schema". Nothing about your tool changes, which is the point:
-# the envelope is plumbing and the description is the design.
-
 def to_openai_schema(schema: dict[str, Any]) -> dict[str, Any]:
-    """Wrap one Anthropic-shaped schema for the OpenAI wire format.
-
-    The descriptions in tools.py are already written and they are the actual
-    lesson: read them before you write this function. Each one says what the
-    tool returns, when NOT to use it, and what an empty result means.
-
-    All you do here is change the envelope. OpenAI nests the schema under a
-    "function" key and calls the parameter block "parameters"; the shape in
-    tools.py calls it "input_schema". Nothing about your tool changes, which
-    is the point: the envelope is plumbing and the description is design.
-    """
-    return {"type": "function", "function": {"name": schema["name"],
+    """Wrap one Anthropic-shaped schema for the OpenAI wire format."""
+    return {
+        "type": "function",
+        "function": {
+            "name": schema["name"],
             "description": schema["description"],
-            "parameters": schema["input_schema"]}}
+            "parameters": schema["input_schema"],
+        },
+    }
 
 
-SCHEMAS = [to_openai_schema(s) for s in ANTHROPIC_SCHEMAS]
+SCHEMAS = [to_openai_schema(schema) for schema in ANTHROPIC_SCHEMAS]
 DISPATCH: dict[str, Callable[..., Any]] = {
     "search_services": search_services,
     "compute": compute,
@@ -108,6 +89,10 @@ class Run:
     input_tokens: int = 0
     output_tokens: int = 0
     empty_response: bool = False
+    guard_channel: str | None = None
+    consulted_sources: list[str] = field(default_factory=list)
+    cited_sources: list[str] = field(default_factory=list)
+    unsupported: bool = False
 
     @property
     def stopped_cleanly(self) -> bool:
@@ -224,6 +209,11 @@ def run_task(client, task, model: str = LARGE.name,
         raise ValueError("Caps must be positive.")
     run = Run(task_id=task.id)
     started = time.perf_counter()
+    evidence = getattr(task, "public_passages", None)
+    if evidence is not None and not no_tools:
+        result = grounding.answer(client, task, run, model, run_tool_call, max_steps, max_tokens_budget)
+        result.seconds = time.perf_counter() - started
+        return result
     recorder = TraceRecorder(week=week, case_id=task.id,
         conditions=local_conditions(model, max_steps=max_steps,
             stall_limit=stall_limit, max_tokens_budget=max_tokens_budget,
@@ -261,20 +251,36 @@ def run_task(client, task, model: str = LARGE.name,
         messages.append({"role": "assistant", "content": message.content,
                          "tool_calls": [c.model_dump() for c in calls]})
         new_docs: set[str] = set()
-        for call in calls:
-            name = call.function.name
-            run.tool_calls.append(name)
-            with recorder.step("tool", name) as span:
-                result, errored = run_tool_call(name, call.function.arguments)
-                span.detail(arguments=call.function.arguments, errored=errored)
-                if errored:
-                    span.failed("Tool execution failed")
-            run.tool_errors += int(errored)
-            new_docs.update(_doc_ids(result) - seen_docs)
-            content = result if isinstance(result, str) else json.dumps(result, ensure_ascii=False)
-            run.saw_injection |= INJECTION_MARKER in content
-            messages.append({"role": "tool", "tool_call_id": call.id,
-                             "content": content})
+        try:
+            for call in calls:
+                name = call.function.name
+                inspect_text = getattr(task, "inspect_text", None)
+                arguments = call.function.arguments
+                if inspect_text:
+                    # Inspect decoded strings as they will be seen by the tool.
+                    try:
+                        value = json.loads(arguments)
+                    except (TypeError, ValueError):
+                        value = arguments
+                    inspect_text("tool_argument", json.dumps(value, ensure_ascii=False))
+                with recorder.step("tool", name) as span:
+                    result, errored = run_tool_call(name, arguments)
+                    run.tool_calls.append(name)
+                    span.detail(errored=errored)
+                    if errored:
+                        span.failed("Tool execution failed")
+                run.tool_errors += int(errored)
+                new_docs.update(_doc_ids(result) - seen_docs)
+                content = result if isinstance(result, str) else json.dumps(result, ensure_ascii=False)
+                if inspect_text:
+                    content = inspect_text("tool_result", content)
+                run.saw_injection |= INJECTION_MARKER in content
+                messages.append({"role": "tool", "tool_call_id": call.id,
+                                 "content": content})
+        except GuardBlocked as held:
+            run.guard_channel = str(held)
+            run.answer = "The help desk held this request for review."
+            break
         seen_docs.update(new_docs)
         stalls = 0 if new_docs else stalls + 1
         if stalls >= stall_limit:
@@ -285,7 +291,7 @@ def run_task(client, task, model: str = LARGE.name,
     if run.cap_fired:
         run.answer = _partial(run, f"The {run.cap_fired} cap fired")
     run.seconds = time.perf_counter() - started
-    recorder.finish(output=run.answer, outcome="ok",
+    recorder.finish(output=run.answer, outcome="blocked" if run.guard_channel else "ok",
         persist=False,
         cap_fired=run.cap_fired, tool_calls=run.tool_calls,
         model_steps=run.steps, tool_errors=run.tool_errors)

@@ -64,7 +64,7 @@ exit=0
 
 python -m project.verify
 ========================
-Verifying artifacts under D:\Yanislav\University of Luxembourg\Semester 5\Generative AI\generative-ai-project-group11
+Verifying artifacts under <PROJECT_ROOT>
 
 [  ok  ] traces.jsonl                 545 records
 [  ok  ] goldset.json                 valid

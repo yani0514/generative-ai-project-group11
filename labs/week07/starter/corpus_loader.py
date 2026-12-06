@@ -23,6 +23,7 @@ class Section:
     title: str
     section: str
     text: str
+    status: str = "current"
 
     @property
     def key(self) -> tuple[str, str]:
@@ -48,19 +49,20 @@ def load_sections(corpus: Path = CORPUS) -> list[Section]:
                     meta[k.strip()] = v.strip()
         doc_id = meta.get("doc_id", path.stem)
         title = meta.get("title", path.stem)
+        status = meta.get("status", "unspecified")
 
         section, buf = "(intro)", []
         for line in raw.splitlines():
             if line.startswith("## "):
                 if "".join(buf).strip():
                     out.append(Section(doc_id, title, section,
-                                       "\n".join(buf).strip()))
+                                       "\n".join(buf).strip(), status))
                 section, buf = line[3:].strip(), []
             else:
                 buf.append(line)
         if "".join(buf).strip():
             out.append(Section(doc_id, title, section,
-                               "\n".join(buf).strip()))
+                               "\n".join(buf).strip(), status))
     return out
 
 

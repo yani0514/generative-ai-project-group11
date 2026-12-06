@@ -1,0 +1,38 @@
+{
+  "conditions": {
+    "model": "qwen3-vl:4b",
+    "temperature": 0.0,
+    "context_length": 8192,
+    "max_output_tokens": 1024,
+    "run_date": "2026-12-06",
+    "source": "local Ollama",
+    "document": "INV-001",
+    "variant": "clean",
+    "architecture": "six fields in one call",
+    "think": false
+  },
+  "requested_fields": [
+    "invoice_number",
+    "purchase_order",
+    "currency",
+    "net_amount",
+    "vat_amount",
+    "total_amount"
+  ],
+  "http_status": 200,
+  "done_reason": "stop",
+  "content_length": 163,
+  "thinking_present": true,
+  "fields": {
+    "invoice_number": "INV-001-LU",
+    "purchase_order": "PO-2026-0431",
+    "currency": "EUR",
+    "net_amount": "1 280.80",
+    "vat_amount": "217.74",
+    "total_amount": "1 498.54"
+  },
+  "guard_failure": null,
+  "input_tokens": 2235,
+  "output_tokens": 482,
+  "elapsed_s": 60.121
+}

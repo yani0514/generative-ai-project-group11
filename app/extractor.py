@@ -12,6 +12,7 @@ is what tells you whether the model read it the way you meant it.
 from __future__ import annotations
 
 import json
+import re
 import time
 from typing import Literal
 from datetime import date
@@ -20,7 +21,7 @@ from pydantic import BaseModel, Field, ValidationError
 
 from project.models import BASE_URL, API_KEY, SMALL
 
-PROMPT_VERSION = "week02-zero-shot-v1"
+PROMPT_VERSION = "intake-v4-evidence-and-intent"
 
 
 # --------------------------------------------------------------------------
@@ -76,37 +77,87 @@ class ServiceRequest(BaseModel):
 # TODO 2. Build the messages.
 # --------------------------------------------------------------------------
 
-SYSTEM_ZERO_SHOT = """\
-You extract structured information from help-desk messages sent to the fictional Luxembourg commune of Remerbaach.
+SYSTEM_ZERO_SHOT = """Extract one structured intake record from the resident's message in English,
+French or German. Preserve their original language and spelling in the quote. Select the provided
+source span that best explains the urgency.
 
-Messages may be written in English, French, or German.
+Categories: access covers accounts, credentials and permissions. Hardware includes computers,
+printers, servers and other IT equipment. Billing covers invoices or charges. Facilities covers
+doors, heating and other building repairs. Use other for a message outside those categories.
 
-Use these rules:
+Choose urgency from the impact stated by the sender. Start with standard for a repair or access
+request. Use urgent only when the message identifies an immediate hazard, work already blocked
+across a team, or a specific need for intervention now or today. The urgent quote should show that
+impact. A fault in one room or on one device, and a calendar deadline on its own, are standard
+unless the sender describes one of those immediate consequences. Do not infer safety risk or a
+stopped service from the type of equipment. Info covers announcements, suggestions and messages
+expressly requiring no action.
 
-category must be exactly one of:
-- access
-- hardware
-- billing
-- facilities
-- other
+Use an ISO due date only when the message identifies an explicit calendar date as the deadline
+or the date the requested work is needed. A weekday, relative date or time alone requires null.
+Use null for absent due dates. Return only the four schema fields."""
 
-urgency must be exactly one of:
-- urgent
-- standard
-- info
 
-For due_date:
-- return a calendar date only if one is explicitly stated in the message
-- use YYYY-MM-DD format
-- return null if no calendar date is stated
-- return null for relative expressions such as "before the end of the month"
+def source_span_schema(schema: dict, field: str, text: str) -> dict:
+    """Constrain the model's evidence to actual source spans, retaining the original typography."""
+    spans = []
+    for sentence in re.split(r"(?<=[.!?])\s+|[\r\n]+", text.strip()):
+        for match in re.finditer(r".{1,180}(?:\s+|$)|.{1,180}", sentence):
+            span = match.group().strip()
+            if span:
+                spans.append(span)
+    if spans:
+        schema["properties"][field]["enum"] = list(dict.fromkeys(spans))
+    return schema
 
-For quote:
-- copy a span directly from the original message that supports the urgency decision
-- copy it character for character
-- do not translate it
-- do not paraphrase it
-"""
+
+_MONTH_NAMES = (
+    "january janvier januar jan janv", "february fevrier februar feb fev",
+    "march mars marz maerz mar", "april avril apr avr", "may mai", "june juin juni jun",
+    "july juillet juli jul", "august aout aug", "september septembre sep sept",
+    "october octobre oktober oct okt", "november novembre nov", "december decembre dezember dec dez",
+)
+_MONTHS = {word: month for month, names in enumerate(_MONTH_NAMES, 1) for word in names.split()}
+_MONTH_PATTERN = "|".join(sorted(_MONTHS, key=len, reverse=True))
+
+
+def calendar_dates(text: str) -> list[str]:
+    """Collect explicit complete dates in the desk's English, French and German formats."""
+    from .routes import folded_message
+
+    folded = folded_message(text)
+    triples = []
+    for year, month, day in re.findall(r"\b(\d{4})-(\d{1,2})-(\d{1,2})\b", folded):
+        triples.append((year, month, day))
+    for day, _, month, year in re.findall(r"\b(\d{1,2})([./-])(\d{1,2})\2(\d{4})\b", folded):
+        if int(month) > 12 and int(day) <= 12:  # unambiguous month-first notation
+            day, month = month, day
+        triples.append((year, month, day))
+    for day, name, year in re.findall(
+            rf"\b(\d{{1,2}})(?:er|st|nd|rd|th|\.)?\s+({_MONTH_PATTERN})\.?\s+(\d{{4}})\b", folded):
+        triples.append((year, _MONTHS[name], day))
+    for name, day, year in re.findall(
+            rf"\b({_MONTH_PATTERN})\.?\s+(\d{{1,2}})(?:st|nd|rd|th)?[,]?\s+(\d{{4}})\b", folded):
+        triples.append((year, _MONTHS[name], day))
+    dates = set()
+    for year, month, day in triples:
+        try:
+            dates.add(date(int(year), int(month), int(day)).isoformat())
+        except ValueError:
+            continue
+    return sorted(dates)
+
+
+def intake_schema(text: str) -> dict:
+    from .routes import information_only
+
+    schema = source_span_schema(ServiceRequest.model_json_schema(), "quote", text)
+    if information_only(text):
+        schema["properties"]["urgency"]["enum"] = ["info"]
+    dates = calendar_dates(text)
+    options = [{"type": "string", "enum": dates}, {"type": "null"}] if dates else [{"type": "null"}]
+    schema["properties"]["due_date"]["anyOf"] = options
+    return schema
 
 
 def build_messages(system: str, document_text: str) -> list[dict]:
@@ -170,7 +221,7 @@ def extract(client, system: str, document_text: str,
         response_format={
             "type": "json_schema",
             "json_schema": {"name": "service_request",
-                            "schema": ServiceRequest.model_json_schema()},
+                            "schema": intake_schema(document_text)},
         },
         messages=build_messages(system, document_text),
     )
@@ -183,10 +234,17 @@ def extract(client, system: str, document_text: str,
         "error": None,
     }
     try:
-        return ServiceRequest.model_validate_json(raw), meta
+        record = ServiceRequest.model_validate_json(raw)
     except ValidationError as exc:
         meta["error"] = str(exc).splitlines()[0]
         return None, meta
+    if not record.quote.strip() or record.quote not in document_text:
+        meta["error"] = "The quote is absent from the source message"
+        return None, meta
+    if record.due_date and record.due_date.isoformat() not in calendar_dates(document_text):
+        meta["error"] = "The calendar date is absent from the source message"
+        return None, meta
+    return record, meta
 
 
 def get_client(replay: bool):

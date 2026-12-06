@@ -12,7 +12,9 @@ for a system that runs with nobody present. With it, each week's job is to
 replace one stub, keeping its signature, rather than to invent an
 architecture.
 
-## Installing it
+## Installing the starter in a blank project
+
+The assembled project already includes the implemented stages. For this repository, follow the [application guide](../README.md). The copy commands below are for starting a separate project from the course archive.
 
 From the root of your project repository, next to `project/`, `labs/`,
 `artifacts/`, and `DECISIONS.md`:

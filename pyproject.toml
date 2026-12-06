@@ -11,11 +11,12 @@ build-backend = "setuptools.build_meta"
 name = "ai-agents-project"
 version = "0.1.0"
 description = "BPINFOR-132 project spine and assembled municipal help desk"
-requires-python = ">=3.10"
+requires-python = ">=3.11"
 dependencies = [
     "pydantic>=2.9,<3",
     "openai>=1.60",
-    "pydantic-ai-slim[openai]>=2.27",
+    "pydantic-ai-slim[openai]>=2.66,<3",
+    "Pillow>=11",
     "mcp==2.0.0rc1",
     "chromadb>=1.5",
     "langgraph>=1.2",
@@ -24,8 +25,9 @@ dependencies = [
 ]
 
 [tool.setuptools]
-packages = ["project", "app", "corpus", "labs.week06.starter", "labs.week07.starter", "labs.week07.corpus"]
+packages = ["project", "app", "corpus", "labs.week06.starter", "labs.week07.starter", "labs.week07.corpus", "labs.week09.starter", "labs.week09"]
 
 [tool.setuptools.package-data]
 "corpus" = ["*.md"]
 "labs.week07.corpus" = ["*.md"]
+"labs.week09" = ["fixtures/*.jsonl", "fixtures/image_sha256.json", "images/*.png", "images/ground_truth.json"]

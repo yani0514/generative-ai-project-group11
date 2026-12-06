@@ -1,6 +1,11 @@
 .git
 .venv
+.venv-judge
+.venv-ragas
+build/
+dist/
 __pycache__
 *.py[cod]
 *.egg-info
 .pytest_cache
+CODE WEEK1-11/

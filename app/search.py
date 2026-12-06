@@ -1,6 +1,7 @@
 """Public corpus and subject-scoped fact retrieval using the Week 7 index."""
 
 from functools import lru_cache
+import re
 
 from .chunking import Chunk, chunk_sections, load_chunks
 from .corpus_loader import Section
@@ -11,11 +12,49 @@ OVERLAP = 120
 MAX_FACT_DISTANCE = 0.35
 
 
+def current_chunks() -> list[Chunk]:
+    """Only material explicitly marked current is eligible for resident answers."""
+    return [chunk for chunk in load_chunks(CHUNK_SIZE, OVERLAP) if chunk.status == "current"]
+
+
 @lru_cache(maxsize=1)
 def public_index() -> DenseIndex:
     """Keep the fixed public corpus indexed across queries in this process."""
-    chunks = load_chunks(size=CHUNK_SIZE, overlap=OVERLAP)
+    chunks = current_chunks()
     return DenseIndex(chunks, name=f"public_{CHUNK_SIZE}_{OVERLAP}")
+
+
+def relocation_with_vehicle(query: str) -> bool:
+    """A move of residence with a vehicle raises two separate administrative questions."""
+    home = re.search(r"\b(?:moved (?:here|in|to)|moving (?:here|in|to)|relocat(?:ed|ing) (?:here|to)|"
+                     r"new(?:ly arrived)? resident|new home|new address|moving (?:house|home)|"
+                     r"déménag\w*|emménag\w*|umgezogen|umzug)\b", query, re.I)
+    vehicle = re.search(r"\b(car|vehicle|parking|voiture|auto|fahrzeug)\b", query, re.I)
+    return bool(home and vehicle)
+
+
+def service_queries(query: str) -> list[tuple[str, str, tuple[str, ...]]]:
+    """Break a relocation into service questions. All source IDs come from live retrieval."""
+    if relocation_with_vehicle(query):
+        return [
+            ("arrival", "new resident arrival declaration deadline after moving residence",
+             ("deadline", "days", "declaration")),
+            ("parking", "how to apply for a resident parking vignette with the vehicle application form",
+             ("form", "application", "submit")),
+        ]
+    return []
+
+
+def intent_passage(ranked: list[str], cues: tuple[str, ...]) -> str | None:
+    if not ranked:
+        return None
+    def relevance(item):
+        rank, passage = item
+        # A heading or an early sentence that answers the subquestion can
+        # distinguish an application procedure from a nearby eligibility page.
+        lead = passage[:550].casefold()
+        return sum(bool(re.search(r"\b" + cue, lead)) for cue in cues) - 0.25 * rank
+    return max(enumerate(ranked), key=relevance)[1]
 
 
 def public_search(query: str, k: int) -> list[str]:

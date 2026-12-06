@@ -1,4 +1,4 @@
-python -m app.run --batch --goldset "D:\Yanislav\University of Luxembourg\Semester 5\Generative AI\generative-ai-project-group11\artifacts\week08\application\small_batch\goldset.json"
+python -m app.run --batch --goldset "<PROJECT_ROOT>\artifacts\week08\application\small_batch\goldset.json"
 [12/01/26 20:09:44] INFO     HTTP Request: POST                 _client.py:1085
                              http://127.0.0.1:11434/v1/chat/com                
                              pletions "HTTP/1.1 200 OK"                        
@@ -30,7 +30,7 @@ python -m app.run --batch --goldset "D:\Yanislav\University of Luxembourg\Semest
 [12/01/26 20:10:16] INFO     HTTP Request: POST                 _client.py:1085
                              http://127.0.0.1:11434/v1/chat/com                
                              pletions "HTTP/1.1 200 OK"                        
-gold set: 3 cases, D:\Yanislav\University of Luxembourg\Semester 5\Generative AI\generative-ai-project-group11\artifacts\week08\application\small_batch\goldset.json, run 1 time(s), unattended
+gold set: 3 cases, <PROJECT_ROOT>\artifacts\week08\application\small_batch\goldset.json, run 1 time(s), unattended
 
 blocked 2  ok 1
 stubs: vision, checks

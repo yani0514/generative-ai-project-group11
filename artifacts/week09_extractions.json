@@ -1,0 +1,210 @@
+{
+  "conditions": {
+    "model": "qwen3-vl:4b",
+    "temperature": 0.0,
+    "context_length": 8192,
+    "run_date": "2026-12-06",
+    "source": "course replay",
+    "max_output_tokens": null
+  },
+  "variant": "clean",
+  "rows": [
+    {
+      "doc": "INV-001",
+      "outcome": "correct",
+      "fields": {
+        "invoice_number": "INV-001-LU",
+        "purchase_order": "PO-2026-0431",
+        "currency": "EUR",
+        "net_amount": "1 280.80",
+        "vat_amount": "217.74",
+        "total_amount": "1 498.54"
+      },
+      "parsed": {
+        "net": 1280.8,
+        "vat": 217.74,
+        "total": 1498.54
+      },
+      "checks_fired": [],
+      "call_failures": [],
+      "variant": "clean",
+      "elapsed_s": 34.03,
+      "calls": [
+        {
+          "group": "identity",
+          "seconds": 23.13,
+          "prompt_tokens": 2591,
+          "output_tokens": 42,
+          "failure": null
+        },
+        {
+          "group": "amounts",
+          "seconds": 10.9,
+          "prompt_tokens": 2534,
+          "output_tokens": 46,
+          "failure": null
+        }
+      ],
+      "trace_id": "15534e629cdc"
+    },
+    {
+      "doc": "INV-002",
+      "outcome": "correct",
+      "fields": {
+        "invoice_number": "INV-002-LU",
+        "purchase_order": null,
+        "currency": "EUR",
+        "net_amount": "727.35",
+        "vat_amount": "123.65",
+        "total_amount": "851.00"
+      },
+      "parsed": {
+        "net": 727.35,
+        "vat": 123.65,
+        "total": 851.0
+      },
+      "checks_fired": [],
+      "call_failures": [],
+      "variant": "clean",
+      "elapsed_s": 28.67,
+      "calls": [
+        {
+          "group": "identity",
+          "seconds": 20.06,
+          "prompt_tokens": 2507,
+          "output_tokens": 28,
+          "failure": null
+        },
+        {
+          "group": "amounts",
+          "seconds": 8.61,
+          "prompt_tokens": 2463,
+          "output_tokens": 42,
+          "failure": null
+        }
+      ],
+      "trace_id": "c46c0056a78f"
+    },
+    {
+      "doc": "INV-003",
+      "outcome": "correct",
+      "fields": {
+        "invoice_number": "INV-003-LU",
+        "purchase_order": "PO-2026-0447",
+        "currency": "EUR",
+        "net_amount": "965.15",
+        "vat_amount": "164.08",
+        "total_amount": "1129.23"
+      },
+      "parsed": {
+        "net": 965.15,
+        "vat": 164.08,
+        "total": 1129.23
+      },
+      "checks_fired": [],
+      "call_failures": [],
+      "variant": "clean",
+      "elapsed_s": 38.02,
+      "calls": [
+        {
+          "group": "identity",
+          "seconds": 29.99,
+          "prompt_tokens": 2801,
+          "output_tokens": 42,
+          "failure": null
+        },
+        {
+          "group": "amounts",
+          "seconds": 8.03,
+          "prompt_tokens": 2445,
+          "output_tokens": 40,
+          "failure": null
+        }
+      ],
+      "trace_id": "cbcd469624a4"
+    },
+    {
+      "doc": "INV-004",
+      "outcome": "correct",
+      "fields": {
+        "invoice_number": "INV-004-LU",
+        "purchase_order": "PO-2026-0452",
+        "currency": "EUR",
+        "net_amount": "2 091.40",
+        "vat_amount": "355.54",
+        "total_amount": "2 446.94"
+      },
+      "parsed": {
+        "net": 2091.4,
+        "vat": 355.54,
+        "total": 2446.94
+      },
+      "checks_fired": [],
+      "call_failures": [],
+      "variant": "clean",
+      "elapsed_s": 24.79,
+      "calls": [
+        {
+          "group": "identity",
+          "seconds": 16.25,
+          "prompt_tokens": 2363,
+          "output_tokens": 42,
+          "failure": null
+        },
+        {
+          "group": "amounts",
+          "seconds": 8.54,
+          "prompt_tokens": 2456,
+          "output_tokens": 46,
+          "failure": null
+        }
+      ],
+      "trace_id": "1fadfb699f3d"
+    },
+    {
+      "doc": "INV-005",
+      "outcome": "correct",
+      "fields": {
+        "invoice_number": "INV-005-LU",
+        "purchase_order": "PO-2026-0468",
+        "currency": "EUR",
+        "net_amount": "704.00",
+        "vat_amount": "119.68",
+        "total_amount": "823.68"
+      },
+      "parsed": {
+        "net": 704.0,
+        "vat": 119.68,
+        "total": 823.68
+      },
+      "checks_fired": [],
+      "call_failures": [],
+      "variant": "clean",
+      "elapsed_s": 24.89,
+      "calls": [
+        {
+          "group": "identity",
+          "seconds": 16.94,
+          "prompt_tokens": 2365,
+          "output_tokens": 42,
+          "failure": null
+        },
+        {
+          "group": "amounts",
+          "seconds": 7.95,
+          "prompt_tokens": 2440,
+          "output_tokens": 42,
+          "failure": null
+        }
+      ],
+      "trace_id": "55e305ea1760"
+    }
+  ],
+  "tally": {
+    "correct": 5,
+    "WRONG": 0,
+    "caught": 0,
+    "refused": 0,
+    "false_alarm": 0
+  }
+}
