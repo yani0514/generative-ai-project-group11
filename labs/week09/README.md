@@ -18,7 +18,7 @@ The first two commands also run against local Ollama when you omit `--replay`. T
 
 ## Try the printable invoice
 
-The fictional invoice INV-009-LU includes purchase order PO-2026-0042. The line items are EUR 75.00 and EUR 49.00. The expected net is EUR 124.00, VAT at 17% is EUR 21.08, and the total is EUR 145.08. [Printable PDF](sample-invoice.pdf) · [Image for live inference](sample-invoice.png)
+The fictional invoice INV-009-LU includes purchase order PO-2026-0042. The line items are EUR 75.00 and EUR 49.00. The expected net is EUR 124.00, VAT at 17% is EUR 21.08, and the total is EUR 145.08. [Printable PDF](sample-invoice.pdf) · [Digital PNG](sample-invoice.png)
 
 With Ollama running, read the supplied PNG through the application. A correct clean read qualifies for automatic posting in the simulation.
 
@@ -26,13 +26,19 @@ With Ollama running, read the supplied PNG through the application. A correct cl
 python -m app.run --unattended --image labs/week09/sample-invoice.png "Check this invoice."
 ```
 
-For the camera exercise, print the PDF, photograph the full page, and save the photo as `invoice.jpg` in the project root. Compare the photograph against the printed amounts across the six image variants.
+### Run the camera sweep
+
+The camera input is a photograph of the printed sample. The supplied 5712 × 4284 HEIC was decoded to upright 4284 × 5712 RGB and saved as a lossless WebP with metadata removed. The full frame and pixel values of the upright decode were retained. The `--truth` values come from the amounts checked on the printed page. [Photograph](images/INV-009-photo.webp)
+
+With local Ollama running, use a separate results directory for a fresh run.
 
 ```sh
-python labs/week09/starter/02_break.py --photo ./invoice.jpg --truth 124.00 21.08 145.08 --sweep
+photo_run_dir=$(mktemp -d)
+PROJECT_ROOT="$photo_run_dir" python labs/week09/starter/02_break.py \
+  --photo labs/week09/images/INV-009-photo.webp --truth 124.00 21.08 145.08 --sweep
 ```
 
-The photo results go to `artifacts/week09/photo_sweep.json`. Live course results also go under `artifacts/week09/`. Replay results use the original `artifacts/week09_*.json` paths. Each extraction row includes its trace ID.
+The reproduction writes `artifacts/week09/photo_sweep.json` and `artifacts/traces.jsonl` under `$photo_run_dir`. The saved evidence also includes a separate application trace for the clean photo. For another photo, supply an upright PNG, JPEG or WebP and replace the three `--truth` amounts with values checked on that page. [Saved sweep](../../artifacts/week09/photo_sweep.json) · [Saved photo traces](../../artifacts/week09/photo_traces.jsonl) · [Photo comparison](../../DECISIONS.md#photographed-invoice)
 
 ## Inspect the results
 
@@ -52,4 +58,14 @@ python -m pytest -q labs/week09/tests tests/test_invoice_and_guard_integration.p
 
 INV-001 goes to the Week 8 approval gate because of its total. INV-002 posts in the local simulation with a missing optional purchase order. Removing `--unattended` allows an operator to approve, reject or correct a held invoice. The app records the proposed and final fields at their respective steps.
 
-The original teaching sequence is available in the course pack. The project checklist identifies the remaining photographic comparison. [Week 9 handout](../../CODE%20WEEK1-11/Starte_code_week09/README.md) · [Project checklist](checklist.md)
+With Ollama running, repeat the photographed invoice's application check using live extraction in an isolated results directory.
+
+```sh
+photo_app_dir=$(mktemp -d)
+PROJECT_ROOT="$photo_app_dir" python -m app.run --unattended \
+  --image labs/week09/images/INV-009-photo.webp "Check this invoice."
+```
+
+The recorded live run posted EUR 145.08 in the local simulation when all fields passed validation. [Application evidence](../../artifacts/week09/photo_sweep.json)
+
+The original teaching sequence is in the Week 9 handout distributed with the course pack. [Project checklist](checklist.md)

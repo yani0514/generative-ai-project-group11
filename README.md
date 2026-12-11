@@ -103,6 +103,7 @@ Single requests print the steps, elapsed times, guard interventions, answer, out
 | `artifacts/week08_app_approval.sqlite` | Simulation checkpoints, including the operator-facing proposal and decision. `WEEK08_APPROVAL_DB` overrides the path. `WEEK08_APPROVAL_TIMEOUT` sets an interactive deadline in seconds, up to 300 and defaulting to 120. |
 | `artifacts/memory_store.json` | The MCP fact and case store. `WEEK06_STORE` overrides the path. `PORT` overrides the service port. |
 | `artifacts/goldset.json` | Cases and expected behavior used for evaluation. |
+| `artifacts/week09/photo_sweep.json` | Six image variants of the photographed invoice, checked against the printed amounts. [Results](artifacts/week09/photo_sweep.json) · [Photo traces](artifacts/week09/photo_traces.jsonl) |
 | `artifacts/week10_free.json` | Offline reliability and gold comparisons by week, writer, revision and inference mode. |
 | `artifacts/findings.json` | Tracked findings, their scope and the regression tests for each closure. |
 
@@ -181,7 +182,7 @@ The final evaluation ran 63 cases twice. Across those passes, 22/22 answerable h
 | 11 | Measured input, output and pre-action guard policies. |
 | 12 | Coverage across four incoming channels, documented findings and regression evidence. |
 
-The application lives in `app/`, shared contracts in `project/`, and weekly experiments in `labs/`. The supplied material in `CODE WEEK1-11/` includes Week 12. The decision log records the measurements behind each design choice. For the later course deliverables, the brief calls for a Week 13 governance assessment, a project report, an individual contribution statement from each member and a Week 14 showcase. [Course brief](CODE%20WEEK1-11/instructions.txt) · [Decision log](DECISIONS.md)
+The application lives in `app/`, shared contracts in `project/`, and weekly experiments in `labs/`. The decision log records the measurements behind each design choice. The separate course pack includes the Week 12 handout. The BPINFOR-132 course brief calls for a Week 13 governance assessment, a project report, an individual contribution statement from each member and a Week 14 showcase. [Decision log](DECISIONS.md)
 
 ## Changing the app
 
@@ -199,4 +200,4 @@ The application lives in `app/`, shared contracts in `project/`, and weekly expe
 | A valid invoice was held | Inspect its total, failed checks and the gate verdict. Clean high-value invoices still require approval. |
 | A metric shows `n/a` | Check its denominator and run conditions. Consistency requires repetitions under matching conditions. |
 
-A [printable sample invoice](labs/week09/sample-invoice.pdf) is included. For the remaining Week 9 photo exercise, the lab accepts a non-sensitive photograph and the three amounts checked directly against the original. Synthetic invoice results are reported separately. [Photo command and expected output](labs/week09/README.md)
+The Week 9 camera exercise compares six variants of a photograph of the printed sample invoice against the amounts on the page. [Printable PDF](labs/week09/sample-invoice.pdf) · [Photograph](labs/week09/images/INV-009-photo.webp) · [Reproduction command](labs/week09/README.md#run-the-camera-sweep) · [Photo comparison](DECISIONS.md#photographed-invoice)

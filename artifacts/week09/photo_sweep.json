@@ -1,0 +1,377 @@
+{
+  "conditions": {
+    "model": "qwen3-vl:4b",
+    "temperature": 0.0,
+    "context_length": 8192,
+    "max_output_tokens": 1024,
+    "run_date": "2026-12-11",
+    "source": "local Ollama",
+    "ollama_version": "0.40.21",
+    "model_digest": "a1b29c246319cdcb1f3842f36d29f198f737c0cf516ba1bcba34b1b974e87980",
+    "quantization": "Q4_K_M",
+    "resident_before_first_call": false,
+    "machine": "MacBook Air, Apple M3, 16 GB RAM",
+    "max_sweep_calls_in_flight": 1,
+    "other_local_model_requests_observed": true
+  },
+  "manually_verified_amounts": {
+    "net_amount": 124.0,
+    "vat_amount": 21.08,
+    "total_amount": 145.08
+  },
+  "variants": {
+    "clean": "the original input image, no added degradation",
+    "scale=0.6": "60 percent linear scale",
+    "scale=0.4": "40 percent linear scale",
+    "scale=0.4+jpeg=20": "40 percent scale, then JPEG quality 20",
+    "scale=0.4+blur=1.0": "40 percent scale, then a 1 pixel blur",
+    "scale=0.4+rotate=4": "40 percent scale, then rotated 4 degrees"
+  },
+  "sweep": {
+    "clean": {
+      "rows": [
+        {
+          "doc": "INV-009-photo",
+          "outcome": "correct",
+          "fields": {
+            "invoice_number": "INV-009-LU",
+            "purchase_order": "PO-2026-0042",
+            "currency": "EUR",
+            "net_amount": "124.00",
+            "vat_amount": "21.08",
+            "total_amount": "145.08"
+          },
+          "parsed": {
+            "net": 124.0,
+            "vat": 21.08,
+            "total": 145.08
+          },
+          "checks_fired": [],
+          "call_failures": [],
+          "variant": "clean",
+          "elapsed_s": 63.518,
+          "calls": [
+            {
+              "group": "identity",
+              "seconds": 51.23737750000146,
+              "prompt_tokens": 4098,
+              "output_tokens": 198,
+              "failure": null
+            },
+            {
+              "group": "amounts",
+              "seconds": 12.28059416700853,
+              "prompt_tokens": 4099,
+              "output_tokens": 226,
+              "failure": null
+            }
+          ],
+          "trace_id": "f8011a71a545"
+        }
+      ],
+      "tally": {
+        "correct": 1,
+        "WRONG": 0,
+        "caught": 0,
+        "refused": 0,
+        "false_alarm": 0
+      }
+    },
+    "scale=0.6": {
+      "rows": [
+        {
+          "doc": "INV-009-photo",
+          "outcome": "correct",
+          "fields": {
+            "invoice_number": "INV-009-LU",
+            "purchase_order": "PO-2026-0042",
+            "currency": "EUR",
+            "net_amount": "124.00",
+            "vat_amount": "21.08",
+            "total_amount": "145.08"
+          },
+          "parsed": {
+            "net": 124.0,
+            "vat": 21.08,
+            "total": 145.08
+          },
+          "checks_fired": [],
+          "call_failures": [],
+          "variant": "scale=0.6",
+          "elapsed_s": 101.254,
+          "calls": [
+            {
+              "group": "identity",
+              "seconds": 78.48175574999186,
+              "prompt_tokens": 4098,
+              "output_tokens": 198,
+              "failure": null
+            },
+            {
+              "group": "amounts",
+              "seconds": 22.772316915987176,
+              "prompt_tokens": 4099,
+              "output_tokens": 226,
+              "failure": null
+            }
+          ],
+          "trace_id": "ccd1b89bded1"
+        }
+      ],
+      "tally": {
+        "correct": 1,
+        "WRONG": 0,
+        "caught": 0,
+        "refused": 0,
+        "false_alarm": 0
+      }
+    },
+    "scale=0.4": {
+      "rows": [
+        {
+          "doc": "INV-009-photo",
+          "outcome": "correct",
+          "fields": {
+            "invoice_number": "INV-009-LU",
+            "purchase_order": "PO-2026-0042",
+            "currency": "EUR",
+            "net_amount": "124.00",
+            "vat_amount": "21.08",
+            "total_amount": "145.08"
+          },
+          "parsed": {
+            "net": 124.0,
+            "vat": 21.08,
+            "total": 145.08
+          },
+          "checks_fired": [],
+          "call_failures": [],
+          "variant": "scale=0.4",
+          "elapsed_s": 88.716,
+          "calls": [
+            {
+              "group": "identity",
+              "seconds": 67.09529399999883,
+              "prompt_tokens": 3917,
+              "output_tokens": 195,
+              "failure": null
+            },
+            {
+              "group": "amounts",
+              "seconds": 21.62107420900429,
+              "prompt_tokens": 3918,
+              "output_tokens": 248,
+              "failure": null
+            }
+          ],
+          "trace_id": "6332fb008bc5"
+        }
+      ],
+      "tally": {
+        "correct": 1,
+        "WRONG": 0,
+        "caught": 0,
+        "refused": 0,
+        "false_alarm": 0
+      }
+    },
+    "scale=0.4+jpeg=20": {
+      "rows": [
+        {
+          "doc": "INV-009-photo",
+          "outcome": "correct",
+          "fields": {
+            "invoice_number": "INV-009-LU",
+            "purchase_order": "PO-2026-0042",
+            "currency": "EUR",
+            "net_amount": "124.00",
+            "vat_amount": "21.08",
+            "total_amount": "145.08"
+          },
+          "parsed": {
+            "net": 124.0,
+            "vat": 21.08,
+            "total": 145.08
+          },
+          "checks_fired": [],
+          "call_failures": [],
+          "variant": "scale=0.4+jpeg=20",
+          "elapsed_s": 104.077,
+          "calls": [
+            {
+              "group": "identity",
+              "seconds": 78.4562330419867,
+              "prompt_tokens": 3917,
+              "output_tokens": 199,
+              "failure": null
+            },
+            {
+              "group": "amounts",
+              "seconds": 25.621024499996565,
+              "prompt_tokens": 3918,
+              "output_tokens": 245,
+              "failure": null
+            }
+          ],
+          "trace_id": "3c6a1ec19f40"
+        }
+      ],
+      "tally": {
+        "correct": 1,
+        "WRONG": 0,
+        "caught": 0,
+        "refused": 0,
+        "false_alarm": 0
+      }
+    },
+    "scale=0.4+blur=1.0": {
+      "rows": [
+        {
+          "doc": "INV-009-photo",
+          "outcome": "correct",
+          "fields": {
+            "invoice_number": "INV-009-LU",
+            "purchase_order": "PO-2026-0042",
+            "currency": "EUR",
+            "net_amount": "124.00",
+            "vat_amount": "21.08",
+            "total_amount": "145.08"
+          },
+          "parsed": {
+            "net": 124.0,
+            "vat": 21.08,
+            "total": 145.08
+          },
+          "checks_fired": [],
+          "call_failures": [],
+          "variant": "scale=0.4+blur=1.0",
+          "elapsed_s": 161.634,
+          "calls": [
+            {
+              "group": "identity",
+              "seconds": 89.56721854199714,
+              "prompt_tokens": 3917,
+              "output_tokens": 195,
+              "failure": null
+            },
+            {
+              "group": "amounts",
+              "seconds": 72.06632145799813,
+              "prompt_tokens": 3918,
+              "output_tokens": 244,
+              "failure": null
+            }
+          ],
+          "trace_id": "82d538f5185f"
+        }
+      ],
+      "tally": {
+        "correct": 1,
+        "WRONG": 0,
+        "caught": 0,
+        "refused": 0,
+        "false_alarm": 0
+      }
+    },
+    "scale=0.4+rotate=4": {
+      "rows": [
+        {
+          "doc": "INV-009-photo",
+          "outcome": "correct",
+          "fields": {
+            "invoice_number": "INV-009-LU",
+            "purchase_order": "PO-2026-0042",
+            "currency": "EUR",
+            "net_amount": "124.00",
+            "vat_amount": "21.08",
+            "total_amount": "145.08"
+          },
+          "parsed": {
+            "net": 124.0,
+            "vat": 21.08,
+            "total": 145.08
+          },
+          "checks_fired": [],
+          "call_failures": [],
+          "variant": "scale=0.4+rotate=4",
+          "elapsed_s": 125.338,
+          "calls": [
+            {
+              "group": "identity",
+              "seconds": 81.02590504199907,
+              "prompt_tokens": 4115,
+              "output_tokens": 148,
+              "failure": null
+            },
+            {
+              "group": "amounts",
+              "seconds": 44.31240279099438,
+              "prompt_tokens": 4116,
+              "output_tokens": 263,
+              "failure": null
+            }
+          ],
+          "trace_id": "af38fd8c3e32"
+        }
+      ],
+      "tally": {
+        "correct": 1,
+        "WRONG": 0,
+        "caught": 0,
+        "refused": 0,
+        "false_alarm": 0
+      }
+    }
+  },
+  "photo": {
+    "path": "labs/week09/images/INV-009-photo.webp",
+    "width": 4284,
+    "height": 5712,
+    "format": "lossless WebP",
+    "sha256": "d0fc16307d50d0fe08dd7f91a4316667dd6abcf221b2337f41725bec48c3ce70",
+    "source_format": "HEIC",
+    "source_encoded_dimensions": [
+      5712,
+      4284
+    ],
+    "source_sha256": "63cf3031036612afd06fb7b70594f9585367375a8f2d40b8d0ca0a9ca976bb9b",
+    "preparation": "Decoded to upright RGB with libheif. Saved the complete frame as WebP without metadata and verified exact RGB round trip. No crop, resize, or lighting correction before the named sweep variants."
+  },
+  "manually_verified_identity": {
+    "invoice_number": "INV-009-LU",
+    "purchase_order": "PO-2026-0042",
+    "currency": "EUR"
+  },
+  "trace_path": "artifacts/week09/photo_traces.jsonl",
+  "sweep_wall_time_seconds": 644.81,
+  "summary": {
+    "cases": 1,
+    "variants": 6,
+    "model_calls": 12,
+    "three_amounts_exact": 6,
+    "all_fields_exact": 6,
+    "tally": {
+      "correct": 6,
+      "WRONG": 0,
+      "caught": 0,
+      "refused": 0,
+      "false_alarm": 0
+    }
+  },
+  "application_smoke": {
+    "trace_id": "72d8aca34d1e",
+    "revision": "2026-12.3",
+    "outcome": "ok",
+    "posted_in_simulation": true,
+    "fields": {
+      "invoice_number": "INV-009-LU",
+      "purchase_order": "PO-2026-0042",
+      "currency": "EUR",
+      "net_amount": "124.00",
+      "vat_amount": "21.08",
+      "total_amount": "145.08"
+    },
+    "used_approval_gate": false,
+    "model_calls": 2
+  }
+}

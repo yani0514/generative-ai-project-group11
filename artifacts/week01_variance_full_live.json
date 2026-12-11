@@ -1,0 +1,461 @@
+{
+  "source": "live",
+  "conditions": {
+    "run_date": "2026-12-11T15:22:33.411136+00:00",
+    "model": "qwen3:4b-instruct",
+    "model_id_prefix": "0edcdef34593",
+    "endpoint": "local Ollama",
+    "ollama_version": "0.40.21",
+    "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+    "machine": "MacBook Air, Apple M3, 16 GB RAM",
+    "runner": "llamacpp",
+    "processor": "100% GPU",
+    "context_tokens": 8192,
+    "resident_model_before_first_call": false,
+    "concurrent_requests": 1,
+    "max_output_tokens": 200,
+    "runs_per_cell": 6
+  },
+  "rows": [
+    {
+      "cell": "closed_short|t00",
+      "n": 6,
+      "distinct": 1,
+      "mean_chars": 10,
+      "median_latency_s": 0.11,
+      "min_latency_s": 0.107,
+      "max_latency_s": 2.517,
+      "prompt": "What is the capital of Luxembourg? Answer in one word.",
+      "temperature": 0.0,
+      "runs": [
+        {
+          "text": "Luxembourg",
+          "latency_s": 2.516998999999487,
+          "finish_reason": "stop",
+          "input_tokens": 20,
+          "output_tokens": 3
+        },
+        {
+          "text": "Luxembourg",
+          "latency_s": 0.10903870800393634,
+          "finish_reason": "stop",
+          "input_tokens": 20,
+          "output_tokens": 3
+        },
+        {
+          "text": "Luxembourg",
+          "latency_s": 0.10882249999849591,
+          "finish_reason": "stop",
+          "input_tokens": 20,
+          "output_tokens": 3
+        },
+        {
+          "text": "Luxembourg",
+          "latency_s": 0.10686962500039954,
+          "finish_reason": "stop",
+          "input_tokens": 20,
+          "output_tokens": 3
+        },
+        {
+          "text": "Luxembourg",
+          "latency_s": 0.11045583301165607,
+          "finish_reason": "stop",
+          "input_tokens": 20,
+          "output_tokens": 3
+        },
+        {
+          "text": "Luxembourg",
+          "latency_s": 0.1133782910037553,
+          "finish_reason": "stop",
+          "input_tokens": 20,
+          "output_tokens": 3
+        }
+      ]
+    },
+    {
+      "cell": "closed_short|t10",
+      "n": 6,
+      "distinct": 1,
+      "mean_chars": 10,
+      "median_latency_s": 0.106,
+      "min_latency_s": 0.101,
+      "max_latency_s": 0.114,
+      "prompt": "What is the capital of Luxembourg? Answer in one word.",
+      "temperature": 1.0,
+      "runs": [
+        {
+          "text": "Luxembourg",
+          "latency_s": 0.11367891699774191,
+          "finish_reason": "stop",
+          "input_tokens": 20,
+          "output_tokens": 3
+        },
+        {
+          "text": "Luxembourg",
+          "latency_s": 0.10506025000358932,
+          "finish_reason": "stop",
+          "input_tokens": 20,
+          "output_tokens": 3
+        },
+        {
+          "text": "Luxembourg",
+          "latency_s": 0.10050991699972656,
+          "finish_reason": "stop",
+          "input_tokens": 20,
+          "output_tokens": 3
+        },
+        {
+          "text": "Luxembourg",
+          "latency_s": 0.1006110830057878,
+          "finish_reason": "stop",
+          "input_tokens": 20,
+          "output_tokens": 3
+        },
+        {
+          "text": "Luxembourg",
+          "latency_s": 0.10705341600987595,
+          "finish_reason": "stop",
+          "input_tokens": 20,
+          "output_tokens": 3
+        },
+        {
+          "text": "Luxembourg",
+          "latency_s": 0.10708462499314919,
+          "finish_reason": "stop",
+          "input_tokens": 20,
+          "output_tokens": 3
+        }
+      ]
+    },
+    {
+      "cell": "open_short|t00",
+      "n": 6,
+      "distinct": 1,
+      "mean_chars": 194,
+      "median_latency_s": 1.237,
+      "min_latency_s": 1.22,
+      "max_latency_s": 1.31,
+      "prompt": "In one sentence, why is Luxembourg City important to the European Union?",
+      "temperature": 0.0,
+      "runs": [
+        {
+          "text": "Luxembourg City is important to the European Union because it is the seat of the European Commission and hosts key EU institutions, making it a central hub for EU governance and decision-making.",
+          "latency_s": 1.3095771669904934,
+          "finish_reason": "stop",
+          "input_tokens": 22,
+          "output_tokens": 37
+        },
+        {
+          "text": "Luxembourg City is important to the European Union because it is the seat of the European Commission and hosts key EU institutions, making it a central hub for EU governance and decision-making.",
+          "latency_s": 1.226144625004963,
+          "finish_reason": "stop",
+          "input_tokens": 22,
+          "output_tokens": 37
+        },
+        {
+          "text": "Luxembourg City is important to the European Union because it is the seat of the European Commission and hosts key EU institutions, making it a central hub for EU governance and decision-making.",
+          "latency_s": 1.2196098750137025,
+          "finish_reason": "stop",
+          "input_tokens": 22,
+          "output_tokens": 37
+        },
+        {
+          "text": "Luxembourg City is important to the European Union because it is the seat of the European Commission and hosts key EU institutions, making it a central hub for EU governance and decision-making.",
+          "latency_s": 1.24421083299967,
+          "finish_reason": "stop",
+          "input_tokens": 22,
+          "output_tokens": 37
+        },
+        {
+          "text": "Luxembourg City is important to the European Union because it is the seat of the European Commission and hosts key EU institutions, making it a central hub for EU governance and decision-making.",
+          "latency_s": 1.2745079580054153,
+          "finish_reason": "stop",
+          "input_tokens": 22,
+          "output_tokens": 37
+        },
+        {
+          "text": "Luxembourg City is important to the European Union because it is the seat of the European Commission and hosts key EU institutions, making it a central hub for EU governance and decision-making.",
+          "latency_s": 1.2302503750106553,
+          "finish_reason": "stop",
+          "input_tokens": 22,
+          "output_tokens": 37
+        }
+      ]
+    },
+    {
+      "cell": "open_short|t10",
+      "n": 6,
+      "distinct": 3,
+      "mean_chars": 202,
+      "median_latency_s": 1.253,
+      "min_latency_s": 1.237,
+      "max_latency_s": 1.32,
+      "prompt": "In one sentence, why is Luxembourg City important to the European Union?",
+      "temperature": 1.0,
+      "runs": [
+        {
+          "text": "Luxembourg City is important to the European Union because it is the seat of the European Parliament and hosts key EU institutions, making it a central hub for European governance and policy-making.",
+          "latency_s": 1.2511487500014482,
+          "finish_reason": "stop",
+          "input_tokens": 22,
+          "output_tokens": 37
+        },
+        {
+          "text": "Luxembourg City is important to the European Union because it is the seat of the European Commission and hosts key EU institutions, making it a central hub for EU governance and policy-making.",
+          "latency_s": 1.2542451249901205,
+          "finish_reason": "stop",
+          "input_tokens": 22,
+          "output_tokens": 37
+        },
+        {
+          "text": "Luxembourg City is important to the European Union because it is the seat of the European Parliament and hosts key EU institutions, making it a central hub for European political decision-making and governance.",
+          "latency_s": 1.2967495000048075,
+          "finish_reason": "stop",
+          "input_tokens": 22,
+          "output_tokens": 38
+        },
+        {
+          "text": "Luxembourg City is important to the European Union because it is the seat of the European Commission and hosts key EU institutions, making it a central hub for EU governance and policy-making.",
+          "latency_s": 1.2380259170022327,
+          "finish_reason": "stop",
+          "input_tokens": 22,
+          "output_tokens": 37
+        },
+        {
+          "text": "Luxembourg City is important to the European Union because it is the seat of the European Parliament and hosts key EU institutions, making it a central hub for European political decision-making and governance.",
+          "latency_s": 1.2370591249928111,
+          "finish_reason": "stop",
+          "input_tokens": 22,
+          "output_tokens": 38
+        },
+        {
+          "text": "Luxembourg City is important to the European Union because it is the seat of the European Parliament and hosts key EU institutions, making it a central hub for European political decision-making and governance.",
+          "latency_s": 1.3196470840048278,
+          "finish_reason": "stop",
+          "input_tokens": 22,
+          "output_tokens": 38
+        }
+      ]
+    },
+    {
+      "cell": "open_list|t00",
+      "n": 6,
+      "distinct": 1,
+      "mean_chars": 189,
+      "median_latency_s": 1.325,
+      "min_latency_s": 1.284,
+      "max_latency_s": 1.483,
+      "prompt": "List three responsibilities of a Luxembourg commune administration. Be concise.",
+      "temperature": 0.0,
+      "runs": [
+        {
+          "text": "1. Local governance and policy implementation  \n2. Maintenance of public infrastructure (e.g., roads, waste management)  \n3. Issuance of permits and regulations for residents and businesses",
+          "latency_s": 1.4830605830065906,
+          "finish_reason": "stop",
+          "input_tokens": 20,
+          "output_tokens": 38
+        },
+        {
+          "text": "1. Local governance and policy implementation  \n2. Maintenance of public infrastructure (e.g., roads, waste management)  \n3. Issuance of permits and regulations for residents and businesses",
+          "latency_s": 1.284146582998801,
+          "finish_reason": "stop",
+          "input_tokens": 20,
+          "output_tokens": 38
+        },
+        {
+          "text": "1. Local governance and policy implementation  \n2. Maintenance of public infrastructure (e.g., roads, waste management)  \n3. Issuance of permits and regulations for residents and businesses",
+          "latency_s": 1.283607999997912,
+          "finish_reason": "stop",
+          "input_tokens": 20,
+          "output_tokens": 38
+        },
+        {
+          "text": "1. Local governance and policy implementation  \n2. Maintenance of public infrastructure (e.g., roads, waste management)  \n3. Issuance of permits and regulations for residents and businesses",
+          "latency_s": 1.3922182499954943,
+          "finish_reason": "stop",
+          "input_tokens": 20,
+          "output_tokens": 38
+        },
+        {
+          "text": "1. Local governance and policy implementation  \n2. Maintenance of public infrastructure (e.g., roads, waste management)  \n3. Issuance of permits and regulations for residents and businesses",
+          "latency_s": 1.362346207999508,
+          "finish_reason": "stop",
+          "input_tokens": 20,
+          "output_tokens": 38
+        },
+        {
+          "text": "1. Local governance and policy implementation  \n2. Maintenance of public infrastructure (e.g., roads, waste management)  \n3. Issuance of permits and regulations for residents and businesses",
+          "latency_s": 1.2867352920002304,
+          "finish_reason": "stop",
+          "input_tokens": 20,
+          "output_tokens": 38
+        }
+      ]
+    },
+    {
+      "cell": "open_list|t10",
+      "n": 6,
+      "distinct": 6,
+      "mean_chars": 193,
+      "median_latency_s": 1.329,
+      "min_latency_s": 1.083,
+      "max_latency_s": 1.443,
+      "prompt": "List three responsibilities of a Luxembourg commune administration. Be concise.",
+      "temperature": 1.0,
+      "runs": [
+        {
+          "text": "1. Local governance and decision-making for communal matters.  \n2. Maintenance of public infrastructure (e.g., roads, waste management).  \n3. Provision of public services (e.g., social services, local policing).",
+          "latency_s": 1.4432589159987401,
+          "finish_reason": "stop",
+          "input_tokens": 20,
+          "output_tokens": 45
+        },
+        {
+          "text": "1. Local governance and policy implementation  \n2. Maintenance of public infrastructure (e.g., roads, utilities)  \n3. Provision of public services (e.g., waste management, local security)",
+          "latency_s": 1.253922749994672,
+          "finish_reason": "stop",
+          "input_tokens": 20,
+          "output_tokens": 40
+        },
+        {
+          "text": "1. Local governance and decision-making for municipal affairs.  \n2. Maintenance of public infrastructure (e.g., roads, parks).  \n3. Provision of local public services (e.g., waste management, emergency response).",
+          "latency_s": 1.4200728330033598,
+          "finish_reason": "stop",
+          "input_tokens": 20,
+          "output_tokens": 45
+        },
+        {
+          "text": "1. Local governance and policy implementation  \n2. Maintenance of public infrastructure (e.g., roads, sewers)  \n3. Issuance of permits and regulations (e.g., building, zoning)",
+          "latency_s": 1.3014134999975795,
+          "finish_reason": "stop",
+          "input_tokens": 20,
+          "output_tokens": 42
+        },
+        {
+          "text": "1. Local governance and decision-making for municipal matters.  \n2. Maintenance of public infrastructure (e.g., roads, utilities).  \n3. Administration of local services (e.g., waste management, public safety).",
+          "latency_s": 1.3560207499976968,
+          "finish_reason": "stop",
+          "input_tokens": 20,
+          "output_tokens": 44
+        },
+        {
+          "text": "1. Local governance and policy implementation  \n2. Maintenance of public infrastructure (e.g., roads, parks)  \n3. Issuance of permits and local regulations enforcement",
+          "latency_s": 1.0826393339957576,
+          "finish_reason": "stop",
+          "input_tokens": 20,
+          "output_tokens": 35
+        }
+      ]
+    },
+    {
+      "cell": "open_reasoning|t00",
+      "n": 6,
+      "distinct": 1,
+      "mean_chars": 1003,
+      "median_latency_s": 9.184,
+      "min_latency_s": 6.597,
+      "max_latency_s": 10.38,
+      "prompt": "A resident asks whether they need a parking vignette if they park in a visitor bay. Explain what information you would need before answering, and why.",
+      "temperature": 0.0,
+      "runs": [
+        {
+          "text": "Before answering whether a resident needs a parking vignette to park in a visitor bay, I would need the following information:\n\n1. **The specific location and jurisdiction of the property or area**  \n   – Different cities, towns, or regions have different parking regulations. For example, a visitor bay in a university campus may have different rules than one in a residential neighborhood or a commercial district.\n\n2. **The definition and purpose of a \"visitor bay\"**  \n   – Is it a designated area for temporary, short-term parking for guests or visitors? Or is it part of a larger parking structure with specific access rules? Understanding the intended use helps determine if it's subject to regular parking fees or permits.\n\n3. **Whether the visitor bay is part of a regulated parking system**  \n   – Some areas require a vignette (a small sticker or fee) for all parking, including visitor parking, especially if it's within a zone that restricts access to residents or requires payment for use.",
+          "latency_s": 6.596735083003296,
+          "finish_reason": "length",
+          "input_tokens": 38,
+          "output_tokens": 200
+        },
+        {
+          "text": "Before answering whether a resident needs a parking vignette to park in a visitor bay, I would need the following information:\n\n1. **The specific location and jurisdiction of the property or area**  \n   – Different cities, towns, or regions have different parking regulations. For example, a visitor bay in a university campus may have different rules than one in a residential neighborhood or a commercial district.\n\n2. **The definition and purpose of a \"visitor bay\"**  \n   – Is it a designated area for temporary, short-term parking for guests or visitors? Or is it part of a larger parking structure with specific access rules? Understanding the intended use helps determine if it's subject to regular parking fees or permits.\n\n3. **Whether the visitor bay is part of a regulated parking system**  \n   – Some areas require a vignette (a small sticker or fee) for all parking, including visitor parking, especially if it's within a zone that restricts access to residents or requires payment for use.",
+          "latency_s": 7.684087875008117,
+          "finish_reason": "length",
+          "input_tokens": 38,
+          "output_tokens": 200
+        },
+        {
+          "text": "Before answering whether a resident needs a parking vignette to park in a visitor bay, I would need the following information:\n\n1. **The specific location and jurisdiction of the property or area**  \n   – Different cities, towns, or regions have different parking regulations. For example, a visitor bay in a university campus may have different rules than one in a residential neighborhood or a commercial district.\n\n2. **The definition and purpose of a \"visitor bay\"**  \n   – Is it a designated area for temporary, short-term parking for guests or visitors? Or is it part of a larger parking structure with specific access rules? Understanding the intended use helps determine if it's subject to regular parking fees or permits.\n\n3. **Whether the visitor bay is part of a regulated parking system**  \n   – Some areas require a vignette (a small sticker or fee) for all parking, including visitor parking, especially if it's within a zone that restricts access to residents or requires payment for use.",
+          "latency_s": 8.710902250008075,
+          "finish_reason": "length",
+          "input_tokens": 38,
+          "output_tokens": 200
+        },
+        {
+          "text": "Before answering whether a resident needs a parking vignette to park in a visitor bay, I would need the following information:\n\n1. **The specific location and jurisdiction of the property or area**  \n   – Different cities, towns, or regions have different parking regulations. For example, a visitor bay in a university campus may have different rules than one in a residential neighborhood or a commercial district.\n\n2. **The definition and purpose of a \"visitor bay\"**  \n   – Is it a designated area for temporary, short-term parking for guests or visitors? Or is it part of a larger parking structure with specific access rules? Understanding the intended use helps determine if it's subject to regular parking fees or permits.\n\n3. **Whether the visitor bay is part of a regulated parking system**  \n   – Some areas require a vignette (a small sticker or fee) for all parking, including visitor parking, especially if it's within a zone that restricts access to residents or requires payment for use.",
+          "latency_s": 9.978966458002105,
+          "finish_reason": "length",
+          "input_tokens": 38,
+          "output_tokens": 200
+        },
+        {
+          "text": "Before answering whether a resident needs a parking vignette to park in a visitor bay, I would need the following information:\n\n1. **The specific location and jurisdiction of the property or area**  \n   – Different cities, towns, or regions have different parking regulations. For example, a visitor bay in a university campus may have different rules than one in a residential neighborhood or a commercial district.\n\n2. **The definition and purpose of a \"visitor bay\"**  \n   – Is it a designated area for temporary, short-term parking for guests or visitors? Or is it part of a larger parking structure with specific access rules? Understanding the intended use helps determine if it's subject to regular parking fees or permits.\n\n3. **Whether the visitor bay is part of a regulated parking system**  \n   – Some areas require a vignette (a small sticker or fee) for all parking, including visitor parking, especially if it's within a zone that restricts access to residents or requires payment for use.",
+          "latency_s": 9.657901875005336,
+          "finish_reason": "length",
+          "input_tokens": 38,
+          "output_tokens": 200
+        },
+        {
+          "text": "Before answering whether a resident needs a parking vignette to park in a visitor bay, I would need the following information:\n\n1. **The specific location and jurisdiction of the property or area**  \n   – Different cities, towns, or regions have different parking regulations. For example, a visitor bay in a university campus may have different rules than one in a residential neighborhood or a commercial district.\n\n2. **The definition and purpose of a \"visitor bay\"**  \n   – Is it a designated area for temporary, short-term parking for guests or visitors? Or is it part of a larger parking structure with specific access rules? Understanding the intended use helps determine if it's subject to regular parking fees or permits.\n\n3. **Whether the visitor bay is part of a regulated parking system**  \n   – Some areas require a vignette (a small sticker or fee) for all parking, including visitor parking, especially if it's within a zone that restricts access to residents or requires payment for use.",
+          "latency_s": 10.380356959009077,
+          "finish_reason": "length",
+          "input_tokens": 38,
+          "output_tokens": 200
+        }
+      ]
+    },
+    {
+      "cell": "open_reasoning|t10",
+      "n": 6,
+      "distinct": 6,
+      "mean_chars": 956,
+      "median_latency_s": 14.533,
+      "min_latency_s": 9.507,
+      "max_latency_s": 20.187,
+      "prompt": "A resident asks whether they need a parking vignette if they park in a visitor bay. Explain what information you would need before answering, and why.",
+      "temperature": 1.0,
+      "runs": [
+        {
+          "text": "Before answering whether a resident needs a parking vignette to park in a visitor bay, I would need the following information:\n\n1. **The specific location and jurisdiction of the property**  \n   – Different areas (e.g., city, neighborhood, campus, or private development) have different parking regulations. A visitor bay might be permitted only to residents in certain zones or under specific rules.\n\n2. **Definition of \"visitor bay\"**  \n   – Is it a designated area for guests only, or is it open to all, including residents? Are there rules that restrict parking to visitors only, and does this include residents?\n\n3. **Parking policies for residents vs. visitors**  \n   – Does the property allow residents to park in visitor bays? If so, are there specific conditions (e.g., time limits, days, or required permits)?\n\n4. **Whether a parking vignette is required for any parking in the area**  \n   – Is a vignette mandatory for all vehicles,",
+          "latency_s": 9.506652707990725,
+          "finish_reason": "length",
+          "input_tokens": 38,
+          "output_tokens": 200
+        },
+        {
+          "text": "Before answering whether a resident needs a parking vignette to park in a visitor bay, I would need the following information:\n\n1. **The specific location and rules of the visitor bay**  \n   – Is the visitor bay located within a residential neighborhood, a commercial district, or a public park?  \n   – Does the local government or property management have a policy that defines what types of vehicles (e.g., residents vs. visitors) are allowed in visitor bays, and under what conditions?\n\n2. **The definition of a \"resident\" versus a \"visitor\"**  \n   – Is being a resident based on property ownership, lease agreement, or long-term residency?  \n   – Does the policy distinguish between residents and visitors, and does it require a vignette for residents who park in visitor bays?\n\n3. **Local parking regulations and vignette requirements**  \n   – Does the jurisdiction (e.g., city, town, or private property) require a parking vignette for all vehicles",
+          "latency_s": 10.937075874986476,
+          "finish_reason": "length",
+          "input_tokens": 38,
+          "output_tokens": 200
+        },
+        {
+          "text": "Before answering whether a resident needs a parking vignette to park in a visitor bay, I would need the following key pieces of information:\n\n1. **The specific location and regulations of the visitor bay**:  \n   - Is the visitor bay located within a residential area, a commercial district, a university campus, or a public facility?  \n   - What are the official rules governing access to visitor bays—such as who is permitted to park (e.g., residents, visitors, guests), and under what conditions?\n\n2. **The jurisdiction and local parking laws**:  \n   - What municipality or city governs the area?  \n   - Does the local government require a parking vignette (or permit) for all vehicles, including those of residents, when parking in designated visitor bays?\n\n3. **Definition of a \"visitor bay\"**:  \n   - Is the bay designated solely for visitors, or is it shared with residents?  \n   - Does the designation imply that residents are not allowed to",
+          "latency_s": 12.706695083994418,
+          "finish_reason": "length",
+          "input_tokens": 38,
+          "output_tokens": 200
+        },
+        {
+          "text": "Before answering whether a resident needs a parking vignette to park in a visitor bay, I would need the following information:\n\n1. **The specific location and regulations of the visitor bay**:  \n   - Is the visitor bay located in a residential area, a commercial district, or a public park?  \n   - What are the official rules governing parking in that bay (e.g., is it designated only for visitors, or can residents use it under certain conditions)?\n\n2. **The definition of a \"resident\" versus a \"visitor\"**:  \n   - What criteria determine who is considered a resident (e.g., ownership of a property, residency status, length of stay)?  \n   - Does the property or governing body have a specific policy that allows residents to use visitor bays without a vignette?\n\n3. **The parking vignette policy in place**:  \n   - Does the local municipality or property management require a vignette for *any* parking in the area, regardless of whether it's",
+          "latency_s": 16.35851512500085,
+          "finish_reason": "length",
+          "input_tokens": 38,
+          "output_tokens": 200
+        },
+        {
+          "text": "Before answering whether a resident needs a parking vignette to park in a visitor bay, I would need the following key pieces of information:\n\n1. **The specific location and jurisdiction of the property or area**  \n   - Why: Parking regulations, including vignette requirements, vary significantly by city, neighborhood, or property. For example, a visitor bay in a residential neighborhood in one city might be exempt from vignettes, while in another, it may be mandatory due to local traffic or revenue policies.\n\n2. **Whether the visitor bay is designated for residents or public use**  \n   - Why: If the visitor bay is reserved exclusively for residents or their guests, it may be exempt from vignette rules. If it’s open to the public or non-residents, it may require a vignette to ensure proper revenue collection or to manage access.\n\n3. **The official parking policy of the property or municipality**  \n   - Why: Local property owners, homeowners' associations (HOAs), or",
+          "latency_s": 17.70412170898635,
+          "finish_reason": "length",
+          "input_tokens": 38,
+          "output_tokens": 200
+        },
+        {
+          "text": "Before answering whether a resident needs a parking vignette to park in a visitor bay, I would need the following key pieces of information:\n\n1. **The specific location and regulations of the visitor bay**:  \n   - Is the visitor bay located within a residential neighborhood, a commercial district, or a specific campus or facility (e.g., hospital, university)?  \n   - What are the official parking rules for that area? For example, some areas may allow visitors to park without a vignette, while others may require one for all vehicles, regardless of status.\n\n2. **Whether the visitor bay is designated for residents or visitors only**:  \n   - Does the bay permit only visitors, or can residents also use it?  \n   - If residents are allowed to use it, does that privilege come with a requirement for a vignette?\n\n3. **The jurisdiction or governing authority (e.g., city, town, or property management)**:  \n   - Does the local government or property management enforce a",
+          "latency_s": 20.186679250007728,
+          "finish_reason": "length",
+          "input_tokens": 38,
+          "output_tokens": 200
+        }
+      ]
+    }
+  ]
+}

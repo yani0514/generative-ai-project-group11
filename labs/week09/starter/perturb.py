@@ -120,7 +120,7 @@ def apply_variant(source: str | Path, variant: str) -> Image.Image:
 def describe(variant: str) -> str:
     """One line of run conditions, for the report."""
     return {
-        "clean": "the original render, no degradation",
+        "clean": "the original input image, no added degradation",
         "scale=0.6": "60 percent linear scale",
         "scale=0.4": "40 percent linear scale",
         "scale=0.4+jpeg=20": "40 percent scale, then JPEG quality 20",
