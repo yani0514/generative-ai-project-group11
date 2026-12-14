@@ -27,6 +27,7 @@ else:
     from chunking import Chunk
 
 from project.models import EMBED, OLLAMA_URL
+from project.ollama_events import notify
 
 EMBED_MODEL = EMBED.name
 
@@ -50,9 +51,13 @@ def embed(texts: list[str], batch: int = 32) -> list[list[float]]:
             data=json.dumps({"model": EMBED_MODEL, "input": inputs}).encode(),
             headers={"Content-Type": "application/json"})
         try:
+            notify(request.full_url, EMBED_MODEL)
             with urllib.request.urlopen(request, timeout=180) as response:
+                if hasattr(response, "status"):
+                    notify(request.full_url, EMBED_MODEL, response.status)
                 body = json.load(response)
         except urllib.error.HTTPError as error:
+            notify(request.full_url, EMBED_MODEL, error.code)
             detail = error.read().decode(errors="replace")
             raise RuntimeError(f"Ollama embedding failed (HTTP {error.code}): {detail}") from error
         if "error" in body:

@@ -106,9 +106,15 @@ def client_for(spec: ModelSpec | str = SMALL):
     which keeps the "same client, different model" comparison one argument
     wide.
     """
-    from openai import OpenAI            # imported here so that
-    return OpenAI(base_url=BASE_URL,     # `python -m project.verify` works
-                  api_key=API_KEY)       # without the SDK installed
+    from openai import OpenAI
+    from . import ollama_events as events
+    if events.observer.get() is not None:
+        from openai import DefaultHttpxClient
+        http = DefaultHttpxClient(event_hooks={
+            "request": [events.before_chat], "response": [events.after_chat],
+        })
+        return OpenAI(base_url=BASE_URL, api_key=API_KEY, http_client=http)
+    return OpenAI(base_url=BASE_URL, api_key=API_KEY)
 
 def model_name(spec: ModelSpec | str) -> str:
     return spec.name if isinstance(spec, ModelSpec) else spec
@@ -118,6 +124,13 @@ def pydantic_ai_model(spec: ModelSpec | str = SMALL):
     """The same endpoint, wrapped for Pydantic AI. Week 5 onward."""
     from pydantic_ai.models.openai import OpenAIChatModel
     from pydantic_ai.providers.ollama import OllamaProvider
+    from . import ollama_events as events
+    if events.observer.get() is not None:
+        from openai import DefaultAsyncHttpxClient
+        http = DefaultAsyncHttpxClient(event_hooks={
+            "request": [events.before_async_chat], "response": [events.after_async_chat],
+        })
+        return OpenAIChatModel(model_name(spec), provider=OllamaProvider(base_url=BASE_URL, http_client=http))
     return OpenAIChatModel(model_name(spec),
                            provider=OllamaProvider(base_url=BASE_URL))
 

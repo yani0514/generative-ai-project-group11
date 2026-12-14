@@ -50,6 +50,34 @@ def print_stages() -> None:
         print(f"{name:<8}{s['week']:>5}   {state}")
 
 
+def print_result(trace) -> None:
+    """Display a single application run before reporting where its trace was saved."""
+    print_stages()
+    print()
+    for step in trace.steps:
+        tag = "stub" if step.detail.get("stub") else "    "
+        ok = "ok " if step.ok else "ERR"
+        hits = (f"   hits {step.detail['hits']}"
+                if "hits" in step.detail else "")
+        print(f"  {step.index:>2} {ok} {tag} {step.kind:<9} {step.name:<28}"
+              f"{step.latency_ms:>8.1f} ms{hits}")
+        if "public_preview" in step.detail:
+            preview = step.detail["public_preview"]
+            print(f"     memory.search (public synthetic corpus) hits={len(preview)}")
+            for heading in preview:
+                print(f"     {heading}")
+    for event in trace.notes.get("guards", []):
+        if event["action"] != "allow":
+            print(f"  guard {event['channel']}  {event['action']}  {event['rule']}")
+    print(f"\n{trace.output}\n")
+    print(f"outcome  {trace.outcome}")
+    print(f"case     {trace.case_id}   week {trace.week}   "
+          f"model {trace.conditions.model}")
+    print(f"mode     {trace.conditions.settings['inference']}")
+    if trace.notes.get("error"):
+        print(f"error    {trace.notes['error']}")
+
+
 def load_goldset(path: str | None) -> tuple[GoldSet, str]:
     """Your own gold set, or the newest reference copy you have unpacked."""
     if path:
@@ -171,30 +199,7 @@ def main(argv: list[str] | None = None) -> int:
                             subject=args.subject, image=args.image,
                             route=args.route, week=args.week,
                             unattended=args.unattended, variant=args.variant, vision_replay=replay)
-    print_stages()
-    print()
-    for step in trace.steps:
-        tag = "stub" if step.detail.get("stub") else "    "
-        ok = "ok " if step.ok else "ERR"
-        hits = (f"   hits {step.detail['hits']}"
-                if "hits" in step.detail else "")
-        print(f"  {step.index:>2} {ok} {tag} {step.kind:<9} {step.name:<28}"
-              f"{step.latency_ms:>8.1f} ms{hits}")
-        if "public_preview" in step.detail:
-            preview = step.detail["public_preview"]
-            print(f"     memory.search (public synthetic corpus) hits={len(preview)}")
-            for heading in preview:
-                print(f"     {heading}")
-    for event in trace.notes.get("guards", []):
-        if event["action"] != "allow":
-            print(f"  guard {event['channel']}  {event['action']}  {event['rule']}")
-    print(f"\n{trace.output}\n")
-    print(f"outcome  {trace.outcome}")
-    print(f"case     {trace.case_id}   week {trace.week}   "
-          f"model {trace.conditions.model}")
-    print(f"mode     {trace.conditions.settings['inference']}")
-    if trace.notes.get("error"):
-        print(f"error    {trace.notes['error']}")
+    print_result(trace)
 
     if trace.trace_id not in {t.trace_id for t in read_traces()}:
         print("FAIL: the trace was not read back from artifacts/traces.jsonl")

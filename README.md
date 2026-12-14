@@ -58,6 +58,12 @@ python -m app.run "The badge reader at the main entrance is broken. Please repai
 python -m app.run --unattended --image labs/week09/images/INV-002.png "Check this invoice."
 ```
 
+## Run the four showcase items
+
+For a numbered menu, run `python -m showcase --menu` or double-click [Test Menu.cmd](showcase/Test%20Menu.cmd). Choose **5** for the guided run or select any individual case.
+
+On Windows, double-click [Start Demo.cmd](showcase/Start%20Demo.cmd) and press Enter before each item. It uses the repository's `.venv` if available. With the environment activated, the equivalent command is `python -m showcase`. See the [showcase guide](showcase/README.md) for individual steps, saved rehearsal and evidence locations.
+
 ## What the app does
 
 **Handbook questions.** The app retrieves public passages, plans an answer, and can call its handbook search and calculator. Public corpus documents have an ID, version, status and named sections. Only current corpus material is eligible for resident answers. The answer path selects supporting passages and prints their document IDs in brackets. For a question spanning a move and a vehicle, it can search each service separately. The trace records the exact section labels in `agent.run_task` under `consulted_sources` and `cited_sources`. Read the corresponding document in `corpus/` to check the claim. The supplementary service handbook contains forms, office procedures and fee schedules. [Public corpus](corpus) · [Service handbook](app/handbook.py)
